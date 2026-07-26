@@ -1,0 +1,14 @@
+.env
+*.pem
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+.venv/
+__pycahce__/
+*.__pycahce__
+.pytest_cache/
+.ipynb_checkpoints
+.DS_Store
+implementation-plans/
