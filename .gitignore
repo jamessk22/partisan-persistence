@@ -6,9 +6,10 @@ data/
 *.db-shm
 *.sqlite3
 .venv/
-__pycahce__/
-*.__pycahce__
+__pycache__/
+*.pyc
 .pytest_cache/
 .ipynb_checkpoints
 .DS_Store
 implementation-plans/
+*.egg-info/
