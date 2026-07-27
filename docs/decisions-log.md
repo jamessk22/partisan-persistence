@@ -1,3 +1,462 @@
-## 7/26/26
+## 2026-07-26 - Package version notes
 - Python version: 3.12.5
 - Praw version 8.0.2
+
+## 2026-07-26 — Reddit Data API is closed to this project
+
+**Decision:** Stop pursuing Reddit Data API access. Reddit is removed as a viable data
+source for this project under its current policies. No further time is spent on app
+registration, and PRAW is removed from the Week 1 critical path.
+
+**Evidence.** Attempted to register a script-type app at `old.reddit.com/prefs/apps`
+(name `partisan-persistence`, redirect URI `http://localhost:8080`). The form rejected
+the submission and returned a pointer to the Responsible Builder Policy. Verified by
+reload that no app was created. Three policy documents, read the same day, explain why:
+
+- *Responsible Builder Policy* (updated 2026-06-05): access to Reddit data requires
+  explicit prior approval; the Researchers section states that research using Reddit
+  data collected outside the Reddit for Researchers (RFR) program violates the policy.
+  <https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy>
+- *Developer Platform & Accessing Reddit Data* (updated 2026-05-28), under "Can I
+  perform research using Reddit developer tools and services?": answers No, names RFR
+  as the only authorized avenue, and states that using developer tools or APIs for
+  academic research is a policy violation.
+  <https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data>
+- *Reddit for Researchers Program* (updated 2026-06-02): eligibility requires accredited
+  university affiliation, application from an institutional email address, an IRB or
+  equivalent ethics letter, and an institutional sponsor.
+  <https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program>
+
+**Alternatives considered:**
+
+- *Devvit (Reddit Developer Platform) as a collection vehicle* — rejected. The
+  Developer Platform FAQ names developer tools explicitly in its refusal of research
+  use. Independently, Devvit apps run inside subreddits and are installed by that
+  subreddit's moderators, so collection from communities I do not moderate is not
+  mechanically possible.
+- *Apply to RFR* — rejected as infeasible and, separately, as insufficient.
+  *Infeasible:* I have no accredited-institution affiliation or institutional email
+  address. The RFR FAQ further states that any individual requiring access to source
+  data must apply individually with their own institutional email, so even an approved
+  faculty sponsor could not supply me with data.
+  *Insufficient:* RFR delivers data through BigQuery Analytics Hub on a six-month
+  delay, excludes deleted and removed posts, mandates deletion at project end, and
+  prohibits redistribution. This is incompatible with three commitments already made
+  here — the trailing-12-month study window, Decision C (retain `[removed]` content
+  because dropping moderator-removed posts biases counts in the direction under study),
+  and the open-artifact deliverable in spec § 11.
+- *Third-party Reddit archives (e.g. Pushshift-derived datasets)* — rejected. Reddit's
+  policy language covers unauthorized third-party tools. A project whose central claim
+  is auditability cannot rest on a source its own documentation would have to describe
+  as policy-violating.
+
+**Consequences:** Spec hard rule 3 ("Reddit official API only") is void as written — it
+was drafted for a world in which that access existed. Week 1 Blocks 2, 4, and 5 are
+invalidated in their current form. The community-comparative leg of the project has no
+data source until a replacement platform is chosen. The Reddit-specific schema
+decisions from Block 1.1 (A–D) survive as design reasoning but their column-level
+specifics are now platform-dependent and provisional.
+
+**Note for the paper.** This closure is itself a documentable finding. Spec § 11
+deliverable 3 requires stating which platform terms I operated under; the answer is now
+that Reddit's terms made the study impossible for me, and would make it impossible for
+any unaffiliated researcher. That is a substantive point about who is permitted to
+study these platforms at all.
+
+## 2026-07-26 — Replacement-platform survey: Bluesky, Mastodon, and YouTube rejected
+
+**Decision:** Bluesky, Mastodon, and YouTube are each rejected as the replacement venue
+for the community-comparative leg. Telegram is retained as the leading candidate but is
+**not yet adopted** — see the pending-decision entry below.
+
+**Selection criteria.** A replacement must satisfy three properties simultaneously,
+because the research question requires all three: (1) ideologically opposed communities
+of comparable substance, (2) enough circulating misinformation for the dependent
+variable to be non-degenerate, and (3) open, legitimate access permitting corpus
+retention. Reddit satisfied all three, which is why it was chosen originally.
+
+**Alternatives considered:**
+
+- *Bluesky* — rejected on criteria 1 and 2, despite excellent access. The firehose and
+  Jetstream are free, unauthenticated, and support 72-hour replay. But a PLOS One
+  network study reports a lopsided user base — 60%+ of shared links to left-aligned
+  domains, ~20% centrist, ~8% right-leaning, 0.16% classified extreme right — leaving
+  no opposed community to compare against. The same literature reports ~0.14% of posts
+  containing questionable, propaganda, or fake-news domains, which would leave the
+  dependent variable near zero.
+  <https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0318034>
+- *Mastodon* — rejected on criterion 3. The API is free and spans 8,500+ instances, but
+  a 2025 study of fediverse data ethics found that many instance privacy policies
+  explicitly prohibit data collection for research, and that most surveyed studies
+  collected anyway. Honoring those policies means per-instance consent negotiation;
+  ignoring them is not available to this project. Political volume is also low and
+  fragmented across servers. <https://arxiv.org/abs/2505.07606>
+- *YouTube* — rejected on criterion 3, despite satisfying 1 and 2 well. The Data API is
+  official and free, the channel ecosystem is genuinely ideologically balanced, and
+  comment threads reproduce the reply-tree structure Reddit offered. But the API
+  Services developer policies require stored comment text to be deleted or refreshed
+  every 30 days. A longitudinal before/after corpus cannot be held under that rule. The
+  YouTube Research program lifts the restriction and is gated on academic affiliation
+  in the same way RFR is.
+  <https://developers.google.com/youtube/terms/developer-policies>
+
+**Consequences:** Of the platforms surveyed, only Telegram satisfies all three criteria
+at once. The survey also establishes a pattern worth stating in the paper: post-2023
+platform governance has made open misinformation research conditional on institutional
+affiliation, and the platforms that remain open are open partly because they are less
+studied.
+
+## 2026-07-26 — SUPERSEDED: Telegram as replacement venue; intervention-source reordering
+
+> **SUPERSEDED same day** by the X-primary decision below. Telegram was considered as the
+> *replacement* venue for Reddit; it is instead **deferred as a possible second venue**,
+> decided at a milestone rather than a date. The reasoning below — on ideological
+> asymmetry, the unit of circulation, and cross-platform identification — remains the
+> substance of what that later decision has to answer, which is why it is kept in full.
+
+**Status when written: NOT DECIDED.** Recorded so the reasoning is not lost and so the
+eventual decision is dated honestly rather than backfilled.
+
+**Leading option.** Telegram public channels as the circulation venue. DFRLab
+constructed a 5,955-channel dataset via Telegram's official API and found strong
+ideological homophily, with distinct clusters framing identical topics differently —
+close to this project's actual research question.
+<https://dfrlab.org/2022/03/23/understanding-telegrams-ecosystem-of-far-right-channels-in-the-us/>
+
+**Open problems that must be resolved before adoption:**
+
+1. *Ideological asymmetry.* The US left-wing Telegram ecosystem is thin relative to the
+   right-wing one, which risks reproducing the imbalance problem in new form. Candidate
+   responses: accept and statistically control; match channels on activity volume rather
+   than seeking equal counts; reframe the comparison axis (homogeneous vs. heterogeneous,
+   mainstream vs. fringe); or adopt a country-comparative framing, since non-US Telegram
+   ecosystems are more balanced (<https://arxiv.org/html/2504.19594v1>) at the cost of
+   language and domain expertise.
+2. *Unit of circulation.* Telegram channels are broadcast-plus-comments, not threaded
+   discussion. Circulation must be redefined in terms of forwards and channel-to-channel
+   propagation. The claim-matching pipeline is unaffected; the outcome metrics in
+   spec § 7.1 are not.
+3. *Cross-platform causal identification.* With circulation on Telegram and fact-checks
+   published elsewhere, the intervention and the venue are no longer the same platform.
+   Any effect estimate must argue that the fact-check plausibly reached the venue.
+
+**Provisional consequence — intervention-source reordering.** If Telegram is adopted,
+ClaimReview becomes the *primary* intervention source and X Community Notes is demoted
+to a robustness check. Reasoning: a ClaimReview-indexed rating from a fact-checking
+organization is a platform-agnostic public event with a date, and can plausibly
+propagate anywhere; a Community Note is an artifact attached to a specific tweet, whose
+causal reach into a Telegram channel is weak and hard to defend. The spec treats these
+two sources as roughly interchangeable. They are not, once the venue changes. Hard rule
+6 (fact-check dates are critical) is unaffected and arguably strengthened, since
+ClaimReview carries explicit review dates.
+
+**Anticipated method for community ideology labeling** (to be logged properly if
+adopted): domain-based ideology scoring — score each channel by the media domains it
+shares, against a published external media-bias dataset — supplemented by
+forward-network community detection and a hand-coded seed set with written criteria.
+This suits the project's framing rule: the ideological judgment lives in a citable
+external source a reviewer can inspect and dispute, rather than in my own judgment.
+Claimed as auditable, not as neutral.
+
+## 2026-07-26 — DECIDED: X-primary claim-linked design adopted; Telegram deferred
+
+**Status: ACCEPTED.** This entry was first written as PENDING — NOT DECIDED earlier the
+same working session, then amended once when the Community Notes audit disproved its
+original pre/post design, then accepted. That sequence is left visible on purpose: the
+design was adopted *after* measurement contradicted its first form, not before.
+
+**Decision:** The X-primary, claim-linked design below is the plan of record for the
+project. Reddit is closed; X Community Notes is the trigger source; the X API is used for
+targeted lookups only; the comparison is treated versus control.
+
+**Telegram is explicitly NOT part of this decision.** It is deferred as a possible second
+venue, to be decided separately. Until that entry is written, Telegram is not scope, and no
+work is scheduled against it.
+
+**The trigger is a milestone, not a date.** Deliberately so: a calendar window set now would
+be a guess made before any of the work exists, and the inputs to this decision are
+things I cannot know yet — what the pipeline actually looks like, what unforeseen changes it
+has needed, and how much time is genuinely left.
+
+> **Trigger — assess when the X-leg analysis is finishing, and not before.** Concretely:
+> effect estimation, valence moderation, and resurfacing analysis are done; robustness
+> checks have run against the frozen config; and no further data-science work on the X leg
+> is planned. That is the moment the question becomes answerable with evidence instead of
+> optimism.
+>
+> **What to weigh at that point:**
+>
+> 1. How much time actually remains before the paper deadline, measured then, not projected now.
+> 2. Whether a second hand-labeled evaluation set is affordable in that time — the matcher is
+>    validated on X text, and Telegram text is a different distribution.
+> 3. Whether the asymmetry, unit-of-circulation, and cross-platform identification problems
+>    in the superseded Telegram entry above have workable answers by then.
+> 4. What the project has actually become — including changes not yet foreseen, which there
+>    will be.
+>
+> **Decision rule.** If the remaining time cannot absorb the ingestion adapter, a second
+> evaluation set, collection, *and* analysis, the answer is no and Telegram becomes
+> separately published follow-on work. Deciding "no" is a real outcome and a good one; the X
+> leg is a complete paper alone.
+>
+> **Anti-drift clause.** Do not let this decision be made by default through silence. When
+> the trigger condition is met, write the entry — go or no-go — the same week. A deferral
+> that is never resolved is worse than either answer, because it leaves scope permanently
+> ambiguous.
+
+Revises the earlier Telegram entry by demoting Telegram from *replacement venue* to
+*deferred second perspective*.
+
+> **AMENDED same working session** (local date 2026-07-26; the audit run is stamped
+> 2026-07-27 UTC, which is why later-dated timestamps appear in an entry headed 07-26).
+> The original version of this entry
+> specified a pre/post panel design on noted posts. Measured results from the Community
+> Notes audit (`docs/community-notes-audit/community-notes-audit-results2.md`) showed that design is not
+> executable — publication lag is far shorter than the data-release lag. The design
+> section below is the corrected version; the superseded reasoning is preserved in the
+> "Superseded: pre/post panel" subsection so the correction is legible rather than
+> silent.
+
+### The design
+
+X becomes the primary data source. The X Community Notes public dataset is free and
+identifies which posts carry a correction and when. Rather than paying to search X
+broadly, I pay only to look up posts the free dataset has already flagged as relevant.
+
+**Treatment and control, not before and after.** Only ~11% of notes ever reach
+CURRENTLY_RATED_HELPFUL (322,178 of 2,915,814 measured). The other ~89% are notes
+someone wrote about a post that never became publicly visible. That yields a natural
+comparison:
+
+- **Treated:** post carried a note that reached CRH and was publicly displayed.
+- **Control:** post carried a note that was written but never published.
+
+Both groups were flagged as misleading by a human rater. Only one received the public
+correction. Comparing engagement trajectories across the two groups substitutes for the
+within-post pre-period that is not observable, and is a stronger identification strategy
+than the pre/post design it replaces.
+
+Collection follows from this: poll posts whose notes are written but not yet published.
+Most never publish and become controls; the minority that publish late become the
+treated group with a genuine pre-window. Nothing collected is wasted.
+
+### Superseded: pre/post panel on noted posts
+
+The original formulation tracked each noted post's `public_metrics` on a schedule and
+treated the note's visibility timestamp as an event partway along the engagement curve.
+**Measured and rejected.** Median lag from note written to first CRH is **0.3 days**
+(~7 hours); p75 is 0.7 days; only **7.6%** of published notes have a lag of 3+ days.
+The Community Notes data release itself lags ~2 days. So by the time the free dataset
+discloses a note, it has typically been publicly visible for over a day, and no
+pre-treatment observation exists for roughly 92% of published notes. The share with a
+usable lag has been stable since 2023 (8.2% in 2024, 7.2% in 2025, 7.6% in 2026), so
+this is a structural property, not a transient regression.
+
+The 7.6% slow-publishing subset remains usable as a narrow supplementary sample —
+roughly 700/month at current volume, ~4,200 over six months of collection — but those
+notes are the *contested* ones where raters struggled to converge. Any result restricted
+to them carries a selection bias toward ambiguous claims and must say so.
+
+The second venue is reached **through the claim, not in parallel**. Once a claim is
+identified on X, I look for the same claim on Telegram and in ClaimReview. The claim is
+the linking unit, so the same claim is observed under different structural conditions.
+This is one project with one instrument, not two studies stapled together.
+
+### Why the claim-linked form and not parallel studies
+
+An earlier version of this idea ran two venue-specific studies and compared the results.
+Rejected: comparing different claims across different venues confounds venue differences
+with claim differences. Holding the claim constant removes that confound.
+
+It also puts the instrument at the center. Recognizing that a Telegram forward and an X
+post express the same claim *is* semantic claim matching — the pipeline is not
+supporting infrastructure for this design, it is what makes the design possible. That is
+the strongest available demonstration of the portable-auditable-instrument claim, and it
+is the actual contribution.
+
+### What this costs the original research question
+
+The spec asks how fact-checking affects circulation differently *within* ideologically
+opposed communities. X has no bounded communities, so on the X leg that dimension is
+replaced by the political valence of the *claim* — left-coded vs. right-coded — scored
+by the same external media-bias domain method proposed for Telegram. The bounded-
+community version of the question survives only on the Telegram leg. The relevant
+literature term for the underlying contrast is **platform affordances**; the question
+becomes whether audience segregation conditions the effect of a correction.
+
+### Access constraints that produced this design
+
+- X pay-per-usage: \$0.005 per Post read, 2M reads/month cap, credits purchased upfront.
+  <https://docs.x.com/x-api/getting-started/pricing>
+- Pay-per-usage reaches **recent search only — a 7-day window**. Full-archive search is
+  Enterprise-gated at a reported ~\$42,000/month. Basic and Pro, the former middle tiers
+  carrying full-archive access, closed to new signups at the February 2026 cutover.
+  No purchase between \$100 and Enterprise buys history.
+- Consequence: a retrospective before/after design over a corpus is not available at any
+  price I can pay. The panel-on-known-posts design is a direct response to that limit,
+  not a preference.
+
+**Two access questions still unverified** (cheap to settle with ~\$5 of credits):
+whether `Counts: All` is genuinely callable on pay-per-usage — X's own price sheet lists
+it at \$0.010/request while secondary sources say full-archive is Enterprise-only — and
+whether Post lookup by ID returns posts older than 7 days, since lookup is not search.
+Either answer materially changes the budget. Do not design around assumptions here.
+
+### Cost model
+
+Deduplication is per-24h-UTC, so each weekly re-fetch is a fresh charge. A post tracked
+12 weeks costs ~\$0.06.
+
+| Tracked posts/day | Window | Approx. 180-day cost |
+| :--- | :--- | :--- |
+| 100 | 12 weeks | ~\$1,080 — over budget |
+| 20 | 8 weeks | ~\$144 — near budget |
+
+Budget ceiling is ~\$100. The design is therefore **selectivity-constrained**: how I
+choose which noted posts to track is a sampling decision with bias consequences, and it
+gets its own log entry the day the criteria are set.
+
+### Known problems, recorded now so they are not rediscovered later
+
+1. **Non-commensurable measures.** X yields post-level engagement over time; Telegram
+   yields forwards and channel-to-channel propagation. These are not one quantity.
+   Comparisons are limited to *direction* of effect, never magnitude or ratio. Decided
+   in advance specifically so it cannot be quietly relaxed later under reviewer pressure.
+2. **Non-identical treatments.** A Community Note is in-platform and attached to the
+   post; a ClaimReview fact-check is external. If a result fails to hold across venues,
+   venue and treatment are confounded. Partial mitigation: run ClaimReview as a secondary
+   intervention on the X leg to bridge the two.
+3. **Selection bias from the intersection.** Claims present on both X and Telegram are
+   plausibly the largest and most viral. Findings generalize to high-salience claims, not
+   to misinformation generally. State as a limitation; do not overclaim.
+4. **Thin intersection.** Claims noted on X ∩ present in the Telegram channel set ∩
+   covered by ClaimReview may total only a few dozen. Plan for a descriptive or
+   mixed-methods treatment rather than assuming inferential power.
+5. **No propagation direction.** Without X archive access I cannot establish whether a
+   claim reached X or Telegram first. Make no directional or causal-spread claims.
+6. **Deleted posts.** Noted posts are deleted at high rates and lookup returns nothing.
+   Record `deleted` distinctly from `fetch_failed` — deletion is an outcome, possibly the
+   most interesting one, and collapsing the two would destroy that signal.
+7. **Note written ≠ note visible.** A note is authored before it reaches Helpful status
+   and becomes public. The intervention timestamp is the visibility one. Under hard rule
+   6 this is the single most important field in the dataset; reading the wrong column
+   would silently invalidate every result.
+8. **Evaluation/analysis leakage.** Partition by *claim*, not only by date. If claims
+   used to tune thresholds reappear in the analysis set, the hard-rule-1 precision figure
+   is inflated on exactly the metric that gate exists to protect. Note also that the
+   spec fine-tunes pre-trained models rather than training from scratch, so what is
+   needed is a hand-labeled *evaluation* set, not training data.
+9. **Treatment can be withdrawn — confirmed, with the mechanism now known.** 22.8% of CRH
+   notes (73,531) leave published status. The corrected audit re-run shows this is almost
+   entirely **reversion to NEEDS_MORE_RATINGS** — the note stops being displayed — and
+   almost never a reversal of judgment: only 28 notes of 322,178 (0.009%) ever reach
+   `CURRENTLY_RATED_NOT_HELPFUL`. Treatment is therefore an *interval* with a duration,
+   not a flag, and duration is a usable dose variable rather than a nuisance. The 28
+   genuine reversals are too rare to model; note and exclude them.
+
+### Measured findings from the Community Notes audit
+
+Full results: `docs/community-notes-audit/community-notes-audit-results2.md` (snapshot 2026-07-26, run
+2026-07-27). Measured over 2,915,814 notes and 3,112,033 status-history rows.
+
+**Confirms the design is viable on volume.** ~9,000–10,000 notes reach CRH per month
+through 2026, trending up since mid-2025. 2,325,432 notes (~80%) carry the
+`MISINFORMED_OR_POTENTIALLY_MISLEADING` classification, so the relevant population is
+most of the dataset rather than a fringe of it.
+
+**Confirms repeat-noting is real.** Among published notes, 9,784 exact-duplicate
+clusters span more than one post, covering 37,367 posts; the largest single cluster
+spans 107 distinct posts. This is a *lexical floor* — exact and near-duplicate matching
+only, catching copy-paste and missing paraphrase — so the semantic rate is strictly
+higher. The circulation proxy has a measured foundation rather than an assumed one.
+Also relevant: 28.5% of noted posts carry more than one note.
+
+**Media notes are a free validation set.** 160,817 notes (5.5%) are media notes, which
+X applies to *every post containing the same image*. X has therefore already performed
+and published the "these distinct posts carry the same content" grouping. This is
+machine-labeled ground truth for the matcher's clustering stage, available at a scale
+hand-labeling cannot reach. It does not replace the hand-labeled evaluation set required
+by hard rule 1 — machine labels cannot validate a machine — but it can bootstrap
+threshold-setting and sharply reduce how much hand-labeling is needed to reach the gate.
+
+**Corrected re-run (`community-notes-audit-results2.md`, run 2026-07-27T03:44 UTC).** The
+schema-drift fault was a wrong column name in the audit script: the field is
+`mostRecentNonNMRStatus`, not `latestNonNMRStatus`. Fixed; the transition matrix now
+populates. **All other measured figures are identical across the two runs**, so the volume,
+lag, repeat-noting, and media-note findings above stand unchanged.
+
+The populated matrix, restricted to notes that ever reached CRH:
+
+| first → most recent (non-NMR) | CURRENTLY_RATED_HELPFUL | CURRENTLY_RATED_NOT_HELPFUL |
+|---|---|---|
+| CURRENTLY_RATED_HELPFUL | 322,150 | 28 |
+
+**Reading it correctly matters, because it appears to contradict the Tier table and does
+not.** `mostRecentNonNMRStatus` excludes NEEDS_MORE_RATINGS by construction, so a note that
+goes CRH → NMR still shows CRH as its most recent non-NMR status. Tier 3's 73,531 notes are
+therefore overwhelmingly notes that reverted to NMR — display withdrawn — rather than notes
+reversed on the merits. The two figures measure different events.
+
+**Status tiers, now trustworthy:**
+
+- **Tier 1 — locked CRH, clean onset: 230,709 (71.6% of CRH).** Permanent, unambiguous
+  treatment. **This is the primary-specification sample**, and at 230k it is not a
+  constraint.
+- Tier 2 — currently CRH but unlocked: 17,478 (5.4%).
+- Tier 3 — left CRH: 73,531 (22.8%). Not contaminated data; a **dose-response robustness
+  sample**, since display duration varies.
+- Excluded retro-lock artifact (2023-01-20): 460.
+
+**Correction to an earlier caution in this entry.** The first run's degenerate matrix was
+taken as grounds to distrust the whole Tier breakdown. That was too broad — the tiers were
+computed from a different column and were correct throughout. Only the matrix was affected.
+
+**Outstanding data-quality caveat:**
+
+- 210,708 notes (7.2%) still have no `NoteStatusHistory` row, and the re-run reports the
+  identical count. This is therefore **not** a truncated-download artifact that a fresh pull
+  fixes — it is either a real property of the published data or a join fault in the script.
+  Understand it before it silently removes 7% of the population from any status-derived
+  analysis.
+
+### Sequencing
+
+X first, Telegram second if at all, and never in parallel. Collection on X begins before
+the pipeline exists. Every layer above ingestion is written platform-agnostically from day
+one so a second venue would be an ingestion adapter rather than a rewrite — that
+constraint holds whether or not Telegram ever happens, because it is also what makes the
+instrument portable.
+
+**The Telegram decision is triggered by a milestone — completion of the X-leg analysis —
+not by a date.** See the trigger, criteria, decision rule, and anti-drift clause in the
+decision entry above. It is a genuinely open question, not a formality. **The X leg is a
+complete paper alone.** If Telegram never happens, nothing is lost except an extension.
+
+**Collect before building.** Code can be written in February; data from August cannot be
+collected in February. X changed its entire pricing model in February 2026, so continued
+access is not a safe assumption, and every week of collection banked is retained
+regardless of what X does next. This inverts the usual build-then-collect order
+deliberately.
+
+### Open implementation questions
+
+**These no longer gate the design decision — it is made.** They are unresolved
+implementation unknowns that shape budget and schedule, and each gets its own log entry
+when answered.
+
+- ~~Community Notes dataset schema and volume~~ — **DONE 2026-07-27.** Answered by the
+  audit above. Volume and repeat-noting confirmed; the pre/post design was disproved and
+  replaced.
+- ~~Schema drift on the status column~~ — **DONE 2026-07-27.** Wrong column name in the
+  audit script; corrected to `mostRecentNonNMRStatus`. Status tiers confirmed.
+- **Still open:** the 210,708 notes (7.2%) with no `NoteStatusHistory` row. Identical
+  across both runs, so not a download artifact. Determine whether this is a property of
+  the published data or a join fault before relying on any status-derived figure.
+- The two \$5 X API access tests: whether `Counts: All` is callable on pay-per-usage, and
+  whether Post lookup by ID returns posts older than 7 days. Both materially change the
+  budget; do not design around assumptions.
+- Whether the validation gate applies once or per-platform. It should be per-platform,
+  which means two hand-labeled sets — a material addition to the schedule, and criterion 2
+  of the Telegram trigger above. Moot if Telegram is declined.
+- Selection criteria for which unpublished-note posts enter the control pool. This is a
+  sampling decision with bias consequences and gets its own entry the day it is set.
