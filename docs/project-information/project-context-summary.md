@@ -1,6 +1,12 @@
 # Project context: Partisan Persistence (misinformation research)
 
-Context summary for this project. Everything below was decided in a prior planning conversation (July 2026).
+Context summary for this project. Everything in sections up to "Documents that exist" was decided in a prior planning conversation (July 2026) and is preserved as written.
+
+> **The plan changed materially on 2026-07-26/27.** Sections below describe the pre-pivot
+> plan. They are kept intact because this document's job is to record how the plan evolved,
+> and overwriting it would destroy exactly that. See **"How the plan evolved, part 2"** at
+> the end for what changed and why, and `docs/decisions-log.md` for the authoritative
+> current design. Anywhere this document and the decisions log disagree, the log wins.
 
 ## Who and why
 
@@ -60,11 +66,64 @@ Biggest flagged risks: scope creep in the data phase (hard scope: Reddit + Commu
 
 Reddit isn't representative of the general population; the study measures community behavior, not individual belief; matcher errors propagate (bounded by the validation set); subreddit ideology labels are a documented judgment call; never-fact-checked claims are invisible to the design; the pipeline is transparently biased, not unbiased.
 
+## How the plan evolved, part 2 (2026-07-26/27)
+
+**Reddit closed.** Attempting to register a script-type app failed: as of mid-2026 Reddit
+permits research use only through the Reddit for Researchers program, which requires
+accredited-university affiliation, an application from an institutional email address, an
+IRB or equivalent ethics letter, and an institutional sponsor. James has none of these, and
+the program's own FAQ prohibits an approved sponsor from sharing source data with a
+non-affiliated collaborator — so a mentor would not have solved it. Reddit's Developer
+Platform (Devvit) route was checked and is explicitly ruled out by the same policy. This is
+a policy wall, not a technical one, and there is no legitimate way around it.
+
+**Three replacements surveyed and rejected.** Bluesky has excellent open access but a
+lopsided user base (~60% left-aligned link sharing, ~8% right) and almost no misinformation
+(~0.14% questionable domains) — no opposed communities and a near-zero dependent variable.
+Mastodon's API is open but many instance policies explicitly prohibit research collection.
+YouTube fits the question well but its API terms require stored comment text to be deleted
+or refreshed every 30 days, so no longitudinal corpus can be held.
+
+**Adopted design (2026-07-26): X-primary, claim-linked.** The free X Community Notes dataset
+identifies which posts carry a correction and when; the paid X API is used only for targeted
+lookups of posts the free data already flagged, which avoids the cost of broad search.
+Telegram is **deferred, not scope** — a possible second perspective reached through claims
+that appear in both venues rather than as a parallel study, with the claim as the linking
+unit. **The Telegram decision is triggered by a milestone, not a date** — assess when the
+X-leg analysis is finishing (Phase 4 exit) and no further data-science work on it is planned.
+The criteria, decision rule, and an anti-drift clause are in the decisions-log entry; the
+short version is that "no, this becomes follow-on work" is a good outcome, and letting the
+question lapse unanswered is not.
+
+**Two hard constraints discovered by measurement, not assumed.** X pay-per-usage reaches
+only a 7-day search window; full-archive search is Enterprise-gated at a reported ~$42k/mo,
+so no retrospective corpus design is purchasable. And an audit of 2.9M Community Notes found
+median publication lag of ~0.3 days against a ~2-day data-release lag, meaning no
+pre-treatment window exists for ~92% of published notes. The before/after design was
+therefore replaced with a **treated/control** design: posts whose notes published, versus
+posts whose notes were written but never published (~89% of all notes).
+
+**Question, restated.** Does a public correction reduce circulation of a claim, and does
+that depend on the claim's political valence and on whether the audience is segregated?
+The literature term for the second conditional is *platform affordances*.
+
+**Standing lesson.** The risk that materialized — platform policy closing the primary source
+outright — was not on the original risk register. Two constraints now follow from it:
+everything above ingestion is written platform-agnostically, and collection starts before
+the pipeline is finished, so a future closure costs schedule rather than data.
+
 ## Documents that exist
 
-1. misinformation-persistence-project-spec.md — full spec with the detailed week-by-week implementation plan (Python/SQLite version).
-2. README.md — shareable general-audience description with a targeted feedback-request section, for gathering outside opinions.
+1. `docs/project-information/project-specs/partisan-persistence-project-spec.md` — original spec with the week-by-week plan. Partly superseded; carries section-level void markers.
+2. `README.md` — shareable general-audience description with a targeted feedback-request section, for gathering outside opinions.
+3. `docs/decisions-log.md` — the authoritative record. Overrides everything else.
+4. `docs/community-notes-audit/community-notes-audit.md` and `docs/community-notes-audit/community-notes-audit-results2.md` — what the Community Notes audit did, and what it measured.
 
 ## Current status
 
-Planning complete, nothing built yet. Next concrete step: Reddit API registration and the SQLite schema (week 1).
+**2026-07-27.** Repo, schema, and hashing exist. Reddit closed; replacements surveyed. **The
+X-primary claim-linked design is ACCEPTED**; Telegram deferred to a Phase 4 exit decision. The
+Community Notes audit is complete and forced one design change before adoption. Next: two $5
+X API access tests (is `Counts: All` callable on pay-per-usage; does post lookup by ID reach
+past 7 days), a clean audit re-run to resolve two data-quality caveats, then start
+collection. Spec v2 (`docs/project-information/project-specs/partisan-persistence-project-spec-v2.md`) is the spec of record.
