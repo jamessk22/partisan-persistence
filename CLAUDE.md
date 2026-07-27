@@ -11,7 +11,7 @@ A personal research project (NOT schoolwork) by James Skowronek studying whether
 ## Key files
 
 - `docs/decisions-log.md` — dated entries for every editorial and modeling choice. **A later entry overrides the spec.** Read this before planning or building anything. The 2026-07-26/27 entries carry the current design.
-- `docs/community-notes-audit/community-notes-audit-results2.md` — **the corrected run; use this one.** Measured over 2.9M notes: volume, publication lag, status tiers, repeat-noting. Read before proposing anything about the X leg. `...-results1.md` is the earlier run whose status-transition matrix was broken by a wrong column name; keep it, don't cite it.
+- `docs/community-notes-audit/community-notes-audit-results2.md` — **the corrected run (2026-07-27T03:44 UTC); use this one.** Measured over 2.9M notes: volume, publication lag, status tiers, repeat-noting. Read before proposing anything about the X leg. `...-results1.md` is the earlier run whose status-transition matrix was broken by a wrong column name; keep it, don't cite it.
 - `docs/community-notes-audit/community-notes-audit.md` — what the audit did and how.
 - **Two spec files exist. Read this before either.**
   - `docs/project-information/project-specs/partisan-persistence-project-spec-v2.md` — **the spec of record.** Adopted 2026-07-26. This is the file to plan from.
@@ -23,13 +23,13 @@ A personal research project (NOT schoolwork) by James Skowronek studying whether
 
 ## Active plan
 
-**`docs/implementation-plans/week-01-foundation.md`** (July 24–30, 2026) — repo setup plus spec Week 1. Blocks 2, 4, and 5 are void (Reddit-specific). Blocks 0, 1, 3, 6, 7 survive, though Block 1's schema is now provisional pending the X-leg table design. **Sealed 2026-07-26.**
+**`docs/implementation-plans/week-02-x-leg-foundation.md`** (July 26 – Aug 2, 2026) — **confirmed plan of record; revised 2026-07-27 to 19.5 h** after the commit backlog and the audit re-run landed. Nine blocks: A config repair and placeholder cleanup, B the two $5 X API access tests, C the audit's remaining orphan caveat, D X-leg schema redesign, E author hashing, F **Community Notes ingestion — the block not to cut**, G backups, H tests, I close-out.
 
-**A successor draft exists — `docs/implementation-plans/week-02-x-leg-foundation.md` (July 26 – Aug 2, DRAFT, 21 h).** It is not the plan of record until James confirms it; this pointer moves then.
+`week-01-foundation.md` is **sealed** (2026-07-26, closed early by the Reddit closure). Read it for the detail behind carryover blocks rather than expecting week-02 to repeat it.
 
 ## Current status
 
-**As of July 26, 2026:** Phase 0. The repivot to the X-primary claim-linked design is complete and documented, but **the build is at scaffold only** — `db/schema.sql`, `hashing.py`, `db.py`, and the tests are all empty placeholder files, and `research.db` has no tables. The audit script and the decisions log are the only substantive code and prose. Next action: the two $5 X API access tests, then the audit re-run, then Community Notes ingestion — collection outranks everything else.
+**As of July 27, 2026:** Phase 0. The repivot is complete, committed, and the corrected audit is in — but **the build is still at scaffold only**: `db/schema.sql`, `hashing.py`, `db.py`, and the tests are 0-byte placeholders and `research.db` has no tables. Next action: Block A of the active plan, because `config.py` still raises on import (Reddit vars, plus a `REDIT_USER_AGENT` typo) and everything downstream goes through it — then the two $5 X API access tests, then Community Notes ingestion. Collection outranks everything else.
 
 Detailed status lives in the `partisan-persistence-status` memory file. Keep this section to a few sentences — it loads at the start of every session, so detail belongs there, not here. It is refreshed automatically by the `project-status-sync` skill on Wednesdays and Sundays at 11pm; Sunday also drafts the next period's plan via `weekly-plan-builder`.
 

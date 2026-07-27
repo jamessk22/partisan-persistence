@@ -11,8 +11,8 @@ def _require(name: str) -> str:
         raise RuntimeError(f"Missing required env var: {name}. See .env.example")
     return v
 
-REDDIT_CLIENT_ID = _require("REDDIT_CLIENT_ID")
-REDDIT_CLIENT_SECRET = _require("REDDIT_CLIENT_SECRET")
-REDIT_USER_AGENT = _require("REDDIT_USER_AGENT")
-AUTHOR_HASH_SALT = _require("AUTHOR_HASH_SALT")
+X_BEARER_TOKEN = _require("X_BEARER_TOKEN")
+X_API_KEY = _require("X_API_KEY")
+X_API_SECRET = _require("X_API_SECRET")
+GOOGLE_FACT_CHECK_API_KEY = _require("GOOGLE_FACT_CHECK_API_KEY")
 DB_PATH = REPO_ROOT / os.getenv("DB_PATH", "data/research.db")
