@@ -11,6 +11,5 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints
 .DS_Store
-implementation-plans/
 *.egg-info/
 .claude/settings.local.json
