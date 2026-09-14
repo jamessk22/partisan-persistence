@@ -460,3 +460,73 @@ when answered.
   of the Telegram trigger above. Moot if Telegram is declined.
 - Selection criteria for which unpublished-note posts enter the control pool. This is a
   sampling decision with bias consequences and gets its own entry the day it is set.
+## 2026-09-14 — PENDING: X-primary design left; Reddit snope-function direction proposed, NOT DECIDED
+
+**Status: PENDING — NOT DECIDED.** This entry exists because a change of direction happened in
+practice over seven weeks without being logged, which hard rule 2 does not permit. It records the
+state accurately and leaves the decision itself open. **It is a draft of the record, not of my
+reasoning — the judgment paragraphs are mine to write or correct.**
+
+### What happened, from the repository record
+
+Work on the X-primary design stopped after 2026-07-27 (last commit `1e9024e`). Between 2026-07-28
+and 2026-08-24 the output was five documents rather than code: `reading-list.md`,
+`question-criteria.md` (now in `archive/`), `research-question-criteria.md`,
+`prior-work/starred-opportunities-review.md`, and `direction.md`. None were committed, and no log
+entry recorded that the X design had been set aside. The preceding entry is dated 2026-07-26.
+
+The build state is unchanged from that date: `db/schema.sql`, `src/pp/db.py`, `src/pp/hashing.py`,
+and both test files are 0-byte placeholders, and `research.db` has no tables. Under hard rule 8 the
+cost of the gap is that no collection ran during it.
+
+### The proposed direction
+
+Written up in full in `docs/direction.md`, which marks itself PROPOSED. In short: build the
+computational tooling that Parekh, Margolin & Ruths (2020) asked for in print, classifying the
+*function* of a fact-check citation against their six-category typology and their reported human
+agreement ceiling of Cohen's κ = 0.62, using public Reddit archives rather than the Data API.
+Instrument-primary. A second part attempts to rebuild their residual "Unspecified" category
+inductively.
+
+**Decision:** NOT DECIDED. The X-primary design from 2026-07-26 is not withdrawn by this entry and
+the direction above is not adopted by it. Both are held open pending the evidence named below.
+
+**Alternatives considered:**
+
+1. *Adopt the snope direction now.* Cleaner for the October 1 Winter Term proposal, and it matches
+   where the August work actually went. Rejected for the moment because the go/no-go pilot has not
+   run and three of its own listed prerequisites are unresolved.
+2. *Return to the X-primary design.* It is audited, viable, and the spec is written. Set aside in
+   August over a concern about contribution rather than feasibility, which is a real concern and
+   not one this entry resolves.
+3. *Hold both open pending R1.* Chosen, on the grounds that a five-hour pilot is cheap relative to
+   committing a three-week Winter Term to either.
+
+**Consequences:**
+
+- The spec of record is formally stale. `spec-v2-x-leg.md` is in `archive/` and nothing has
+  replaced it. `docs/START-HERE.md` carries the decided/open ledger until a spec v3 exists.
+- No implementation plan is active. Both files in `docs/plans/` describe the X leg.
+- The stack above ingestion is no longer settled. The spec's retrieval-and-NLI design was built for
+  claim *matching*; the proposed direction needs text *classification*. Carrying the old stack
+  forward unexamined would be exactly the drift `research-question-criteria.md` was written to
+  prevent.
+- One sub-decision is bundled here and also unlogged: `direction.md` states the primary
+  contribution is instrument rather than finding. `research-question-criteria.md` says explicitly
+  that this must be decided and logged rather than inherited. It gets its own entry when made.
+
+**What settles this, and by when:**
+
+- **R1, the five-hour de-risking pilot.** Rebuild roughly 100 target–snope pairs from Arctic Shift,
+  label them against the published codebook, run a zero-shot model on the same items. It measures
+  corpus reproducibility, my actual annotation rate, and the ceiling.
+- **The Ruths / Margolin email**, still unsent, which branches the annotation load between roughly
+  2 and 20 hours.
+- **The archive-legitimacy question**, which needs its own entry either way and is open in both
+  directions: four 2025–26 papers cite Arctic Shift with a standard citation form, and Reddit
+  requested removal of the Pushshift archive from Academic Torrents in July 2026. Precedent is not
+  permission.
+- **PNAS Nexus 2(3): pgad018**, unread, load-bearing for any claim about scale.
+
+Target date: **before 2026-10-01**, because the Winter Term independent proposal is due then and a
+proposal should not name a direction the log does not support.
