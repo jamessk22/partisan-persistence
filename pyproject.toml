@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pp"
 version = "0.0.0"
-description = "Partisan Persistence — claim-matching and community-comparative misinformation research pipeline"
+description = "Partisan Persistence — research instrument for how fact-checks are used in online conversation"
 requires-python = ">=3.12"
 dependencies = [
     "python-dotenv==1.2.2",

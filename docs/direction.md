@@ -1,8 +1,9 @@
 # Partisan Persistence — current direction
 
-**Status: PROPOSED, not decided.** Written 2026-08-17. Supersedes nothing yet; the X /
-Community Notes design in spec v2 is still the written plan of record until this is accepted or
-rejected. Nothing here is committed.
+**Status: PROPOSED, not decided.** Written 2026-08-17; last updated 2026-09-25. The 2026-09-14
+log entry holds both this direction and the X / Community Notes design open pending R1. The X
+design is set aside in practice; spec v2 is in `archive/` and no work is scheduled against it.
+Nothing here is committed.
 
 This document exists so the direction can be handed to someone else and criticized. If you are
 reading it as an outside reviewer: the section **"What could be wrong"** is the one worth your
@@ -128,24 +129,29 @@ Do (a) first. Its error analysis tells you whether (b) is tractable.
 
 ---
 
-## Decided vs. open
+## Stated preferences vs. open questions
 
-**Decided (by James):**
-- Contribution is ML / data science, not computational social science.
-- Reddit, via public archives, not live API.
-- Instrument-primary.
+**James's stated preferences — not logged, so not decisions yet** (see `START-HERE.md`, "Gaps in
+the log"):
+- The contribution is ML / data science, not computational social science.
+- Instrument-primary rather than finding-primary.
+- Reddit via public archives, not the live API. **This one conflicts with a logged decision:** the
+  2026-07-26 entry rejected Pushshift-derived archives. A PENDING entry dated 2026-09-25 reopens it.
 
 **Open — must be resolved before committing:**
-1. **Do Ruths/Margolin have the 2,125 labels, and will they share?** Branches annotation load
-   between ~2 h and ~20 h. Email not yet sent.
-2. **Is using Arctic Shift / Pushshift-derived archives acceptable?** Leaning yes — four 2025–26
-   papers cite Arctic Shift, and there is a standard citation form. But Reddit requested removal
-   of the Pushshift archive from Academic Torrents in July 2026. **Precedent is not permission.**
-   Needs a decisions-log entry either way.
-3. **Has this already been done?** Two scans done (see both sections below). Short answer: the
-   *construct* is unclaimed, the *neighbourhood* is crowded, and the differentiator now rests on
-   three things holding together at once. **Still unread and load-bearing: PNAS Nexus 2023
-   (pgad018), which covers 2016–2018 all-Reddit fact-check links.**
+1. **Are Arctic Shift / Pushshift-derived archives acceptable?** Logged as rejected on 2026-07-26;
+   reopened as PENDING on 2026-09-25, with James leaning yes. Evidence for: four 2025–26 papers
+   cite Arctic Shift with a standard citation form. Against: Reddit requested removal of the
+   Pushshift archive from Academic Torrents in July 2026, and the July entry's auditability
+   argument has not been answered. **Precedent is not permission.** Everything below depends on
+   this.
+2. **Do Ruths/Margolin have the 2,125 labels, and will they share?** Branches annotation load
+   between ~2 h and ~20 h. **Email sent 2026-09-25**; awaiting reply. Follow up if none by
+   2026-10-09 (see `START-HERE.md`, open item 3).
+3. **Has this already been done?** Two scans are complete (below). Short answer: the *construct*
+   is unclaimed, the *neighbourhood* is crowded, and the differentiator rests on three things
+   holding together. **Two load-bearing papers are still unread:** PNAS Nexus 2023 (pgad018) and
+   arXiv:2601.17601 ("Why They Link").
 4. Target venue — affects framing more than content.
 
 ---
@@ -168,71 +174,32 @@ Read this section first if you are reviewing.
    a threat and possibly an interesting finding.
 5. **Part (b) attempts what trained humans gave up on.** Modern models may do better. They may
    also not.
-6. **Reddit archive access could be withdrawn.** Download early.
+6. **The archive may be off-limits, or may disappear.** Off-limits if the 2026-07-26 rejection
+   stands; gone if access is withdrawn. Settle the first, then download early.
 
 ---
 
-## Prior-work scan (2026-08-17)
+## Prior-work findings
 
-Ten searches. **The space is not empty and not closed.** Findings, worst news first.
+From two scans on 2026-08-17 (ten searches, then a second pass against the sharpened direction),
+plus the 2026-08-11 starred-opportunities review. **The space is not empty and not closed.**
+Ordered by what still needs action.
 
-### Must read before committing — may already be part (a)
+### Still unread and load-bearing
 
-- **"Long Live Fine-Tuning: Task-Specific Transformers Outperform Zero-Shot LLMs for
-  Misinformation Response Classification on Reddit." arXiv:2606.04274 (2026).**
-  Misinformation *response* classification, on *Reddit*, fine-tuned encoders vs. zero-shot LLMs.
-  That is close to part (a)'s design. **Read this first.** If their taxonomy is the same
-  construct as the snoping typology, part (a) is largely done. If it is a different construct
-  (response to misinformation ≠ function of a fact-check citation), it becomes a strong
-  baseline and answers the pilot's central question in advance.
-- **"Corrective or Backfire: Characterizing and Predicting User Response to Social Correction."
-  *ACM Web Science 2024.*** DOI 10.1145/3614419.3644004.
+- **"Engagement with fact-checked posts on Reddit," *PNAS Nexus* 2(3): pgad018, 2023.**
+  Collected all Reddit posts and comments 2016–2018 and searched for links to PolitiFact, Snopes,
+  and the Washington Post Fact Checker. This retracted the first scan's claim that "twenty years
+  is unclaimed": the longitudinal claim narrows to "nobody has done **twenty** years, and nobody
+  has classified **function**." **Read before writing anything about scale.**
+- **"Why They Link: An Intent Taxonomy for Including Hyperlinks in Social Posts,"
+  arXiv:2601.17601 (Jan 2026).** A hyperlink-intent taxonomy — the nearest work to part (a) found
+  by the starred-opportunities review. If it already does fact-check-citation intent well, part
+  (a)'s shape changes. See `prior-work/starred-opportunities-review.md`, O2.
+- **"Corrective or Backfire: Characterizing and Predicting User Response to Social Correction,"
+  *ACM WebSci 2024*.** DOI 10.1145/3614419.3644004 · arXiv:2403.04852.
 
-### The task has a named neighborhood — position against it
-
-Snope-function classification is a cousin of **counterspeech strategy classification**, an
-established subfield with surveys and an ACL 2025 tutorial. Counter-misinformation reply
-taxonomies already exist (built on Twitter, with triples of misinformation / counter-reply /
-response-to-counter-reply). This is closely related to **stance detection** but distinct — the
-target is the *type of response*, not attitude toward an entity.
-
-Consequence: **part (a) is not a novel task type.** Its contribution narrows to this specific
-typology, this corpus, and this scale. That is thinner than it looked before this scan.
-
-- "NLP for Counterspeech against Hate: A Survey and How-To Guide." arXiv:2403.20103
-- "A Taxonomy of Response Strategies to Toxic Online Content." arXiv:2509.09921
-
-### Direct warning for part (b)
-
-**LLMs are documented as unreliable at inductive coding.** GPT-4 reached κ ≈ 0.71 applying an
-existing codebook (deductive), but when generating codes inductively, **only 31% of produced
-codes matched human-generated ones.** Part (b) is the inductive case — the hard one.
-
-Counterweight: LLM-assisted codebooks have been rated *more* comprehensive by independent
-reviewers, and LLMs show **higher internal consistency than human coders** on deductive tasks.
-That last point complicates the κ = 0.62 "ceiling" — consistency is not accuracy, but a model
-may be more self-consistent than the humans who produced its labels.
-
-- "Concept Induction: Analyzing Unstructured Text with High-Level Concepts Using LLooM."
-  arXiv:2404.12259 — an actual method for this, not a warning.
-- "Exploring Inductive and Deductive Qualitative Coding With AI" (Penn State)
-- "Data Plus Theory Equals Codebook: Leveraging LLMs for Human-AI Codebook Development" (JEDM)
-
-### What appears genuinely open
-
-- **Nobody has automated this specific typology.** No hits for snope-function classification.
-- **Parekh et al. has only ~6 citations in 6 years.** Read this honestly in both directions: the
-  extension space is uncontested, *and* the community has not treated the paper as important.
-  A low-citation base paper is easier to extend and harder to convince anyone to care about.
-
----
-
-## Second prior-work scan (2026-08-17, later session)
-
-Run against the sharpened direction rather than the original candidates. **Net effect: one major
-risk resolved in James's favour, one claim retracted, one new obligation.**
-
-### RESOLVED — the ceiling risk (this is the good news)
+### Read, and resolved in James's favour — the ceiling risk
 
 **"Long Live Fine-Tuning: Task-Specific Transformers Outperform Zero-Shot LLMs for Misinformation
 Response Classification on Reddit."** arXiv:2606.04274, June 2026. Lee, Tian, Brillantes,
@@ -245,45 +212,42 @@ Mihăiță & Rizoiu, University of Technology Sydney. <https://arxiv.org/abs/260
 
 Three consequences:
 
-1. **It is a different construct.** Theirs is *stance toward a claim* (is this comment spreading or
-   correcting it). Parekh's is *function of a fact-check citation* (correcting / answering a
-   request / unspecified / off-target). Related, not the same. **Part (a) survives.**
-2. **It pre-answers the pilot's central question.** Zero-shot LLMs do *not* saturate this class of
-   task — they lose to a fine-tuned encoder by 12 points, worst on the implicit, affective
-   category. Risk #1 under "What could be wrong" is substantially reduced.
-3. **It is an excellent methodological template and a citable baseline.** Their experimental design
-   — fine-tuned encoders vs. zero-shot across paradigms — is close to what part (a) needs.
+1. **It is a different construct.** Theirs is *stance toward a claim*. Parekh's is *function of a
+   fact-check citation* (correcting / answering a request / unspecified / off-target). Related,
+   not the same. **Part (a) survives.**
+2. **It pre-answers the pilot's central question.** Zero-shot LLMs lose to a fine-tuned encoder by
+   12 points, worst on the implicit, affective category.
+3. **It is a methodological template and a citable baseline.** Fine-tuned encoders vs. zero-shot
+   across paradigms is close to what part (a) needs.
 
 *Coincidence warning: their 0.62 macro-F1 and Parekh's 0.62 κ are unrelated quantities that happen
 to share a number. Do not conflate them in writing.*
 
-### RETRACTED — "twenty years is unclaimed" was too strong
+### The neighbourhood — position against it
 
-**"Engagement with fact-checked posts on Reddit," *PNAS Nexus* 2(3): pgad018, 2023** — already
-Tier 1 on the reading list, still unread — **collected all Reddit posts and comments 2016–2018 and
-searched for links to PolitiFact, Snopes, and the Washington Post Fact Checker.**
+Snope-function classification is a cousin of **counterspeech strategy classification**, an
+established subfield with surveys and an ACL 2025 tutorial. It is related to **stance detection**
+but distinct — the target is the *type of response*, not attitude toward an entity.
+Consequence: **part (a) is not a novel task type.** Its contribution narrows to this typology,
+this corpus, and this scale.
 
-That is all-of-Reddit fact-check link collection over three years. The longitudinal claim narrows
-from "nobody has done this" to "nobody has done **twenty** years, and nobody has classified
-**function**." Still a real differentiator, but a smaller one than the first scan claimed.
-**Read this paper before writing anything about scale.**
-
-Also confirming Candidate 1 is definitively closed: *"Political Bias and Factualness in News
-Sharing Across more than 100,000 Online Communities"* analysed **550 million Reddit links,
-2015–2019**, annotated with Media Bias/Fact Check ratings.
-
-### NEW OBLIGATION — the neighbourhood is bigger than the first scan found
+- "NLP for Counterspeech against Hate: A Survey and How-To Guide." arXiv:2403.20103
+- "A Taxonomy of Response Strategies to Toxic Online Content." arXiv:2509.09921
 
 Counter-misinformation reply research on Twitter has **large** public datasets:
 
 - **55,549 triples** of misinformation tweet / counter-reply / response-to-counter-reply, with a
-  response taxonomy — "Corrective or Backfire," *ACM WebSci 2024*, arXiv:2403.04852
+  response taxonomy — "Corrective or Backfire" (above)
 - **690,047 pairs** of misinformation tweets and counter-misinformation replies — "Characterizing
   and Predicting Social Correction on Twitter," arXiv:2303.08889
 - Corrective / neutral / backfire response prediction at F1 0.816
 
-A reviewer will ask: *why is a 2,125-item Reddit set interesting beside 690k Twitter pairs?*
-**Have the answer ready.** The defensible version:
+Also confirming Candidate 1 is closed: *"Political Bias and Factualness in News Sharing Across
+more than 100,000 Online Communities"* analysed **550 million Reddit links, 2015–2019**, annotated
+with Media Bias/Fact Check ratings.
+
+A reviewer will ask: *why is a 2,125-item Reddit set interesting beside 690k Twitter pairs?* The
+defensible answer:
 
 1. **Different construct** — function of a fact-check *citation*, not stance toward a claim or
    reaction to a correction.
@@ -294,7 +258,31 @@ A reviewer will ask: *why is a 2,125-item Reddit set interesting beside 690k Twi
 If those three do not hold up, the project is a small Reddit replication of a larger Twitter
 literature, and should be reconsidered.
 
-### Revised differentiator, one sentence
+### Direct warning for part (b)
+
+**LLMs are documented as unreliable at inductive coding.** GPT-4 reached κ ≈ 0.71 applying an
+existing codebook (deductive), but when generating codes inductively, **only 31% of produced
+codes matched human-generated ones.** Part (b) is the inductive case — the hard one.
+
+Counterweight: LLM-assisted codebooks have been rated *more* comprehensive by independent
+reviewers, and LLMs show **higher internal consistency than human coders** on deductive tasks.
+That complicates the κ = 0.62 "ceiling" — consistency is not accuracy, but a model may be more
+self-consistent than the humans who produced its labels.
+
+- "Concept Induction: Analyzing Unstructured Text with High-Level Concepts Using LLooM."
+  arXiv:2404.12259 — an actual method for this, not a warning.
+- "Exploring Inductive and Deductive Qualitative Coding With AI" (Penn State)
+- "Data Plus Theory Equals Codebook: Leveraging LLMs for Human-AI Codebook Development" (JEDM)
+
+### What appears genuinely open
+
+- **Nobody has automated this specific typology.** No hits for snope-function classification —
+  pending the two unread papers above.
+- **Parekh et al. has only ~6 citations in 6 years.** Read this both ways: the extension space is
+  uncontested, *and* the community has not treated the paper as important. A low-citation base
+  paper is easier to extend and harder to convince anyone to care about.
+
+### The differentiator, one sentence
 
 *Function classification of fact-check citations, on threaded scored discussions, across twenty
 years* — each of the three doing necessary work. Drop any one and a bigger existing paper covers it.
@@ -304,21 +292,24 @@ years* — each of the three doing necessary work. Drop any one and a bigger exi
 The strongest surviving contribution is a **dataset-and-benchmark paper**: a released,
 well-annotated corpus spanning twenty years, with baselines (fine-tuned vs. zero-shot), plus
 analysis of what makes the task hard. The classifier is the enabling instrument, not the
-headline; the longitudinal measurement is the demonstration. This framing survives everything
-above and stays ML/DS rather than computational social science.
+headline; the longitudinal measurement is the demonstration. This framing stays ML/DS rather than
+computational social science.
 
 ---
 
 ## Immediate next actions
 
-1. **Email Ruths (derek@derekruths.com) and Margolin (dm658@cornell.edu)** asking whether the
-   annotated dataset is available. Highest-value action; branches the whole plan.
-2. **5-hour de-risking pilot.** Rebuild ~100 target–snope pairs from r/politics 2016 out of
+1. ~~**Email Ruths and Margolin** asking whether the annotated dataset is available.~~
+   **Sent 2026-09-25** to derek.ruths@mcgill.ca (the address on his McGill page, replacing the
+   derekruths.com one listed here before) and dm658@cornell.edu. Asked them to forward to Deven
+   Parekh, the first author, if he holds the data. Awaiting reply.
+2. **Settle the archive question** by finishing the 2026-09-25 PENDING entry in
+   `decisions-log.md`. R1 depends on it.
+3. **Read PNAS Nexus pgad018 and arXiv:2601.17601.** About three hours; both could change part (a).
+4. **5-hour de-risking pilot (R1).** Rebuild ~100 target–snope pairs from r/politics 2016 out of
    Arctic Shift, label them against the published codebook, run a zero-shot LLM on the same
    items, compare. Tests corpus reproducibility, personal annotation rate, and the ceiling — all
    before committing 100+ hours.
-3. Prior-work scan (in progress).
-4. Log the archive-legitimacy decision in `docs/decisions-log.md`.
 
 ---
 
@@ -346,3 +337,5 @@ If a reviewer disagrees with something, this table says who to argue with.
 - `docs/research-question-criteria.md` — the standard this direction was tested against
 - `docs/reading-list.md` — what to read, tiered
 - `docs/decisions-log.md` — where this gets ratified or rejected
+- `docs/prior-work/starred-opportunities-review.md` — the seven opportunities this direction was chosen from
+- `docs/START-HERE.md` — the decided/open ledger

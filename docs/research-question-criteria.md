@@ -1,7 +1,7 @@
 # Research question criteria
 
 Written 2026-08-06, during the project reassessment; absorbed the earlier `question-criteria.md`
-on 2026-09-14. The standard a candidate research question
+(now `archive/question-criteria-superseded.md`) on 2026-09-14. The standard a candidate research question
 has to meet before it gets built on.
 
 This exists because the last design drifted — the question changed shape during the Reddit→X
@@ -130,7 +130,8 @@ A candidate must pass all five.
 
 ## Then four construct checks
 
-Folded in from the earlier `question-criteria.md` (2026-07-28), now in `archive/`. These are the
+Folded in from the earlier `question-criteria.md` (2026-07-28), now
+`archive/question-criteria-superseded.md`. These are the
 tests that catch a question which passes all five above and is still wrong.
 
 ### Construct validity — is the measure the thing it is named after?

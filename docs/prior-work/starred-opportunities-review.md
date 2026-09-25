@@ -1,5 +1,11 @@
 # Starred opportunities — Slaughter et al. and Parekh et al.
 
+> **Correction, 2026-09-25.** The ranking table below says the archived Reddit dumps are
+> "already in hand." They are not: no Reddit data has been collected. Whether Pushshift-derived
+> archives may be used at all is open — rejected in the decisions log on 2026-07-26 and reopened
+> as PENDING on 2026-09-25. The "Why They Link" paper flagged below as a must-read is now tracked
+> in `START-HERE.md` (open item 4) and `reading-list.md` (Tier 1B). Nothing else here is edited.
+
 Compiled 2026-08-11 from James's annotated PDFs of the two Tier 1 papers. Ten star marks were
 found. They collapse into **seven distinct opportunities**, because several stars sit on adjacent
 sentences describing the same gap.

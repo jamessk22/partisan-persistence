@@ -17,17 +17,18 @@ in online conversation. Long-term goal: a publishable paper and, beyond it, a tr
 consumer fact-checking tool.
 
 **The direction is in flux and this matters more than anything else in this file.** The X /
-Community Notes design was adopted in July 2026 and left during an August reassessment. The
+Community Notes design was adopted in July 2026 and set aside in practice during an August
+reassessment; the 2026-09-14 log entry formally holds it open pending R1. The
 proposed replacement — automated classification of fact-check citation *function* on Reddit public
 archives, built on Parekh, Margolin & Ruths (2020) — is written up in `docs/direction.md` and is
-**PROPOSED, not decided**. Anything in `docs/archive/` describes a superseded design; do not plan
-from it.
+**PROPOSED, not decided**. Anything in `docs/archive/` describes a superseded design or plan; do
+not plan from it.
 
 ## Current state
 
 Scaffold only. Last commit 2026-07-27. `db/schema.sql`, `src/pp/db.py`, `src/pp/hashing.py`, and
 both test files are 0-byte placeholders; `research.db` has no tables. There is **no active
-implementation plan** — both files in `docs/plans/` describe the abandoned X leg. Detail lives in
+implementation plan** — the two X-era plans are sealed in `docs/archive/plans/`. Detail lives in
 `docs/START-HERE.md`; keep this section to a few sentences.
 
 ## Stack
@@ -54,8 +55,9 @@ different problem. Do not carry the old stack forward as though it were decided;
    external actors. A choice not yet made is logged `PENDING` and explicitly marked NOT DECIDED,
    never backfilled to look settled. The log's honesty is what the auditability claim rests on.
 3. **Hard scope.** No ToS-violating collection, ever, and no source whose terms prohibit research
-   use. Reddit's *Data API* is closed to this project; whether public archives are acceptable is
-   **open** and needs an entry either way. Bluesky, Mastodon, and YouTube are rejected — do not
+   use. Reddit's *Data API* is closed to this project. Pushshift-derived public archives
+   (Arctic Shift) were **rejected in the 2026-07-26 entry** and reopened as PENDING on 2026-09-25;
+   until that entry is marked DECIDED, the rejection stands and nothing is collected from them. Bluesky, Mastodon, and YouTube are rejected — do not
    re-propose without new information. Telegram is deferred on a milestone trigger and is not
    scope. Push back hard on scope creep; this project has already lost one venue.
 4. **Privacy.** Author identifiers hashed at ingestion; usernames never stored or needed.
@@ -65,7 +67,8 @@ different problem. Do not carry the old stack forward as though it were decided;
    silently and invalidates everything downstream.
 7. **Backups.** Dated copies of the database; raw collected data cannot be regenerated.
 8. **Collect before building.** Data not collected now may be uncollectable later. Archive access
-   is under active pressure, so this rule currently points at starting the Arctic Shift download.
+   is under active pressure, so once the archive question (rule 3) is settled, this rule points at
+   starting the Arctic Shift download immediately.
 
 ## How to work with James here
 

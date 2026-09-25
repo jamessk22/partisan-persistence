@@ -1,3 +1,41 @@
+# Decisions log
+
+**This log outranks every other document in the repo**, including `CLAUDE.md`, `START-HERE.md`,
+and the specs. A later entry overrides an earlier one. Past entries are never rewritten; a changed
+mind gets a new entry that names the one it supersedes.
+
+Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives considered:** /
+**Consequences:**. First person where the entry is about James. A choice not yet made is logged
+`PENDING — NOT DECIDED`.
+
+## Index
+
+| Date | Status | Entry |
+|---|---|---|
+| 2026-07-26 | note | Package version notes *(informal, predates the format; PRAW has since been removed)* |
+| 2026-07-26 | DECIDED | Reddit Data API is closed to this project *(its rejection of third-party archives is being reopened — see 2026-09-25)* |
+| 2026-07-26 | DECIDED | Replacement-platform survey: Bluesky, Mastodon, and YouTube rejected |
+| 2026-07-26 | SUPERSEDED | Telegram as replacement venue; intervention-source reordering |
+| 2026-07-26 | DECIDED, set aside in practice | X-primary claim-linked design adopted; Telegram deferred |
+| 2026-09-14 | PENDING | X-primary design left; Reddit snope-function direction proposed |
+| 2026-09-25 | PENDING | Public Reddit archives: reopening the 2026-07-26 rejection |
+| 2026-09-25 | DECIDED | Documentation audit: corrections to the ledger and supporting docs |
+
+## Paths in older entries
+
+Entries written before the 2026-09-14 reorganization cite paths that have since moved. The entry
+text is left as written; use this map.
+
+| Cited as | Now at |
+|---|---|
+| `docs/community-notes-audit/…` | `docs/archive/community-notes-audit/…` |
+| `question-criteria.md` | `docs/archive/question-criteria-superseded.md` |
+| "the spec", spec § N, `partisan-persistence-project-spec-v2.md` | `docs/archive/spec-v2-x-leg.md` |
+| `partisan-persistence-project-spec.md` (v1) | `docs/archive/spec-v1-pre-reddit-closure.md` |
+| `implementation-plans/`, "Week 1 Blocks" | `docs/archive/plans/` |
+
+---
+
 ## 2026-07-26 - Package version notes
 - Python version: 3.12.5
 - Praw version 8.0.2
@@ -530,3 +568,84 @@ the direction above is not adopted by it. Both are held open pending the evidenc
 
 Target date: **before 2026-10-01**, because the Winter Term independent proposal is due then and a
 proposal should not name a direction the log does not support.
+
+## 2026-09-25 — PENDING: Public Reddit archives — reopening the 2026-07-26 rejection
+
+**Status: PENDING — NOT DECIDED.** Written because the repo's current documents described this
+question as never decided, when the log had in fact decided it: the 2026-07-26 entry "Reddit Data
+API is closed to this project" rejected third-party archives outright. Reopening a logged decision
+needs its own entry, and this is it.
+
+**What the 2026-07-26 entry decided.** Under *Alternatives considered*, it rejected
+"Third-party Reddit archives (e.g. Pushshift-derived datasets)" on the grounds that "Reddit's
+policy language covers unauthorized third-party tools. A project whose central claim is
+auditability cannot rest on a source its own documentation would have to describe as
+policy-violating."
+
+**Where I stand now.** I think that rejection was wrong, and I expect to end up using Arctic
+Shift. That is a lean, not a decision.
+
+> **To be written by James before this entry can be marked DECIDED:** why the 2026-07-26
+> reasoning no longer holds. Specifically, whether Arctic Shift counts as an "unauthorized
+> third-party tool" under the Responsible Builder Policy, and how the paper's auditability claim
+> survives using it. That second sentence of the July reasoning is the one a reviewer will quote
+> back.
+
+**Decision:** NOT DECIDED. Until a DECIDED entry supersedes it, the 2026-07-26 rejection is the
+standing record, and no collection from Pushshift-derived archives is scheduled against it.
+
+**Alternatives considered:**
+
+1. *Reverse the rejection.* Evidence for it: four 2025–26 papers cite Arctic Shift with a standard
+   citation form, and Pushshift supported 100+ papers in its first four years
+   (`reading-list.md`, "Reddit archive precedent"). The proposed direction in `direction.md`
+   depends on it.
+2. *Keep the rejection.* Evidence for it: Reddit requested removal of the Pushshift archive from
+   Academic Torrents in July 2026, and the July reasoning about auditability has not been
+   answered. Precedent is not permission.
+
+**Consequences:**
+
+- This is the blocking question for `direction.md` and for R1. Every Reddit-based candidate in
+  `prior-work/starred-opportunities-review.md` depends on it.
+- Hard rule 8 still points at downloading early. Downloading is not use, but the decision should
+  be written before the pilot, not after.
+
+## 2026-09-25 — Documentation audit: corrections to the ledger and supporting docs
+
+**Decision:** A consistency audit of every document in the repo found the following errors, which
+were corrected in place in the current (non-archived) documents. Archived documents were left
+unedited; their stale paths are mapped in `docs/archive/README.md` and at the top of this log.
+
+1. **The archive question was misstated as never decided.** `START-HERE.md`, `CLAUDE.md`, and
+   `direction.md` called Pushshift-derived archives "open," but the 2026-07-26 entry rejected them.
+   Corrected to say so; the reopening is the PENDING entry above.
+2. **`direction.md` listed three items as "Decided (by James)"** — ML/DS over computational social
+   science, Reddit via public archives, instrument-primary — none of which is logged, two of which
+   the same file or `START-HERE.md` lists as open. Relabelled as stated preferences, not decisions.
+3. **The X design's status was described three ways** ("left," "still the plan of record," "not
+   withdrawn"). Aligned to the 2026-09-14 entry: set aside in practice, formally held open.
+4. **`week-02-x-leg-foundation.md` still claimed to be the plan of record.** Sealed; both X-era
+   plans moved to `docs/archive/plans/`.
+5. **`START-HERE.md`'s "Decided" table cited the archived spec** for five rows, against its own
+   rule that every decided line cites a log entry. Split into logged decisions and standing rules
+   not yet logged.
+6. **The author-hashing scheme (salted HMAC-SHA256) was never logged.** It exists only as the
+   example entry inside the week-01 plan's instructions. Listed as a log gap, not backfilled here.
+7. **A must-read dropped out of every tracker.** arXiv:2601.17601 ("Why They Link"), which the
+   prior-work review says to read "before any of this is real," was missing from
+   `reading-list.md`, `direction.md`, and `START-HERE.md`. Added to all three.
+8. **The prior-work review stated that Reddit dumps were "already in hand."** No Reddit data has
+   been collected. Correction note added.
+9. **`reading-list.md`** was missing every source from the two 2026-08-17 prior-work scans; its
+   Nyhan citation gave the wrong volume; and its Parekh entry still asked for an author list that
+   `direction.md` already had. Fixed.
+10. **X-era code leftovers.** `src/pp/config.py` required X and Google Fact Check credentials at
+    import, and the audit script wrote to a folder that no longer exists. Fixed.
+
+**Alternatives considered:** Rewriting the affected log entries and archived files in place.
+Rejected: the log's value is that past entries stay as written, and the archive README promises
+the same for superseded documents.
+
+**Consequences:** `START-HERE.md` now carries a "Gaps in the log" list. Those gaps are real
+unlogged choices and should each get an entry the day they are actually decided.

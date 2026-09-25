@@ -3,11 +3,12 @@
 Assembled 2026-07-28, during the project reassessment. **Revised 2026-08-06**, after James read
 Slaughter et al. and most of Parekh et al., moved away from the Community Notes angle, and
 clarified that the intended contribution is CS / data science / ML rather than political science.
-Sections added on that date are marked. Ordered by **when to read it**, not by topic.
+Sections added on that date are marked. **Revised 2026-09-25**: added Tier 1B, the sources behind
+`direction.md`, and corrected two citations. Ordered by **when to read it**, not by topic.
 
 ## How to use this
 
-Tier 1 is what you read *before* drafting candidate research questions — these six will change
+Tier 1 is what you read *before* drafting candidate research questions — these seven will change
 what you write. Tier 2 is for narrowing a question once you have candidates. Tier 3 is method
 and instrument reading you don't need until a design is fixed.
 
@@ -39,7 +40,7 @@ access or email the author — authors send PDFs on request and almost always sa
 
 ## Tier 1 — read before drafting questions
 
-Six papers. These define what is already known, which is the only way to judge whether a
+Seven papers. These define what is already known, which is the only way to judge whether a
 candidate question is worth a year.
 
 ### 1. Slaughter, I., Peytavin, A., Ugander, J., & Saveski, M. "Community notes reduce engagement with and diffusion of false information online." *PNAS*, 18 Sept 2025. **[V]**
@@ -64,11 +65,12 @@ to misinformation," *PNAS*, DOI 10.1073/pnas.2524004122 **[V-partial]** —
 commentary on the paper you care most about is the cheapest possible way to find out what
 experts think its limitations are, which is where your question comes from.
 
-### 2. Parekh, D., et al. "Comparing Audience Appreciation to Fact-Checking Across Political Communities on Reddit." *Proceedings of the 12th ACM Conference on Web Science*, 2020. **[V-partial]** *(author surname from James's own reading, 2026-08-06 — confirm the full author list)*
+### 2. Parekh, D., Margolin, D., & Ruths, D. "Comparing Audience Appreciation to Fact-Checking Across Political Communities on Reddit." *Proceedings of the 12th ACM Conference on Web Science (WebSci '20)*, 2020. **[V]** *(full author list read from the paper, 2026-08-17 — see `direction.md`)*
 <https://dl.acm.org/doi/10.1145/3394231.3397904> · likely paywalled, check for author preprint
 
 The closest published work to your **original** idea. Compares how fact-checking is received
-across political subreddits.
+across political subreddits. **Now the base paper for the proposed direction** — `direction.md`
+has the key numbers, read from the paper.
 
 Extract: what exactly they measured (comment score as appreciation), which subreddits, what
 period. Pay attention to the gap between *reception of a fact-check* and *continued circulation
@@ -77,7 +79,8 @@ of the claim* — that gap is where your interest lives, and this paper does not
 ### 3. "Engagement with fact-checked posts on Reddit." *PNAS Nexus* 2(3): pgad018, 2023. **[V]**
 <https://academic.oup.com/pnasnexus/article/2/3/pgad018/7008465> · open
 
-The other closest paper. Reddit, fact-checks, engagement.
+The other closest paper. Reddit, fact-checks, engagement. **Still unread, and load-bearing** for
+any scale claim in `direction.md`: it collected all Reddit fact-check links 2016–2018.
 
 Extract: their unit of analysis, their fact-check source, and how they linked a fact-check to
 Reddit content. That linkage problem is your pipeline's whole job — see how someone else solved
@@ -94,7 +97,7 @@ Extract: the contrast with Community Notes. Different platform, different checke
 direction, very different magnitude. **Why?** If you can articulate why 8% and 46% are both
 right, you understand the moderator structure of this literature.
 
-### 5. Nyhan, B. "Why the backfire effect does not explain the durability of political misperceptions." *PNAS* 117(27), 2021. **[V]**
+### 5. Nyhan, B. "Why the backfire effect does not explain the durability of political misperceptions." *PNAS* 118(15): e1912440117, 2021. **[V-partial]** *(corrected 2026-09-25 from "117(27)"; volume 118 confirmed via the ADS record, issue number not separately checked)*
 <https://www.pnas.org/doi/10.1073/pnas.1912440117> · open
 
 This is the paper that corrects the intuition you started with. Corrections generally *do* move
@@ -135,6 +138,49 @@ early: your "claim matching" step is a **named task with existing benchmarks and
 which means you cannot claim novelty for the task itself — but it also means you have
 standardized evaluation, published baselines to compare against, and a venue that understands
 what you built. That is a far better position than inventing a task nobody can score.
+
+---
+
+## Tier 1B — sources behind the proposed direction (added 2026-09-25)
+
+Collected in the 2026-08-11 starred-opportunities review and the two 2026-08-17 prior-work scans,
+but never added here. `direction.md` has what each one means for the project. Tags reflect how
+they were found: titles and links surfaced in search, authors mostly unchecked.
+
+**Unread and load-bearing — read before R1:**
+
+- "Why They Link: An Intent Taxonomy for Including Hyperlinks in Social Posts." arXiv:2601.17601,
+  Jan 2026. **[V-partial]** — <https://arxiv.org/html/2601.17601>. Nearest work to part (a).
+- PNAS Nexus pgad018 — Tier 1 #3 above.
+
+**Closest ML neighbours:**
+
+- Lee, Tian, Brillantes, Mihăiță & Rizoiu. "Long Live Fine-Tuning: Task-Specific Transformers
+  Outperform Zero-Shot LLMs for Misinformation Response Classification on Reddit."
+  arXiv:2606.04274, 2026. **[V-partial]** — <https://arxiv.org/abs/2606.04274>. Read 2026-08-17;
+  different construct, usable baseline.
+- "Corrective or Backfire: Characterizing and Predicting User Response to Social Correction."
+  *ACM WebSci 2024*. DOI 10.1145/3614419.3644004 · arXiv:2403.04852 **[V-partial]**
+- "Characterizing and Predicting Social Correction on Twitter." arXiv:2303.08889 **[V-partial]**
+
+**Counterspeech — the named neighbourhood:**
+
+- "NLP for Counterspeech against Hate: A Survey and How-To Guide." arXiv:2403.20103 **[V-partial]**
+- "A Taxonomy of Response Strategies to Toxic Online Content." arXiv:2509.09921 **[V-partial]**
+
+**Inductive coding — for part (b):**
+
+- "Concept Induction: Analyzing Unstructured Text with High-Level Concepts Using LLooM."
+  arXiv:2404.12259 **[V-partial]**
+- "Exploring Inductive and Deductive Qualitative Coding With AI" (Penn State). **[K]** — find the
+  citation before using it.
+- "Data Plus Theory Equals Codebook: Leveraging LLMs for Human-AI Codebook Development." *JEDM*.
+  **[K]** — find the citation before using it.
+
+**Scale context:**
+
+- "Political Bias and Factualness in News Sharing Across more than 100,000 Online Communities."
+  **[K]** — 550M Reddit links 2015–2019; closes Candidate 1.
 
 ---
 

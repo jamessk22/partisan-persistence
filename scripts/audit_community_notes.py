@@ -3,7 +3,7 @@
 Audit instrument for the X Community Notes public dataset.
 
 This is a diagnostic, NOT pipeline code. It answers the open questions in
-docs/community-notes-audit.md section 7 so the platform decision can be made on
+docs/archive/community-notes-audit/community-notes-audit.md section 7 so the platform decision can be made on
 measured numbers instead of documentation. Nothing here should end up in src/pp.
 
 Usage:
@@ -12,7 +12,10 @@ Usage:
     python scripts/audit_community_notes.py --date 2026/07/25   # pin a snapshot date
 
 Downloads to data/raw/community_notes/<YYYY-MM-DD>/ and writes a report to
-docs/community-notes-audit-results.md.
+docs/archive/community-notes-audit/community-notes-audit-results.md.
+
+X-era, archived with the audit it served: the X design is set aside (decisions log
+2026-09-14). Kept so the audit stays reproducible.
 
 Only Notes and NoteStatusHistory are fetched (~1.3 GB). Ratings is 81 GB and is
 not needed for any question here.
@@ -41,7 +44,7 @@ MAX_PARTS = 40  # files are split; stop probing after this many misses in a row
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "data" / "raw" / "community_notes"
-REPORT = REPO / "docs" / "community-notes-audit" / "community-notes-audit-results.md"
+REPORT = REPO / "docs" / "archive" / "community-notes-audit" / "community-notes-audit-results.md"
 
 
 # ---------------------------------------------------------------- download
