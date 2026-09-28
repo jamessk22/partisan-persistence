@@ -1,7 +1,7 @@
 # Plans
 
-**No plan is active.** Do not write one until `direction.md` is ratified or rejected in
-`decisions-log.md` — a plan built on an unratified direction is wrong before it starts.
+**Active: `week-03-r1-pilot.md`** (R1, September 27 → October 4, 2026). **DRAFT** until James
+confirms it. The direction was adopted on 2026-09-27.
 
 Plans are named `week-NN-<slug>.md`. When a plan closes, seal it with a banner at
 the top and move it to `archive/plans/`.

@@ -69,7 +69,7 @@ experts think its limitations are, which is where your question comes from.
 <https://dl.acm.org/doi/10.1145/3394231.3397904> · likely paywalled, check for author preprint
 
 The closest published work to your **original** idea. Compares how fact-checking is received
-across political subreddits. **Now the base paper for the proposed direction** — `direction.md`
+across political subreddits. **Now the base paper for the adopted direction** — `direction.md`
 has the key numbers, read from the paper.
 
 Extract: what exactly they measured (comment score as appreciation), which subreddits, what
@@ -141,7 +141,7 @@ what you built. That is a far better position than inventing a task nobody can s
 
 ---
 
-## Tier 1B — sources behind the proposed direction (added 2026-09-25)
+## Tier 1B — sources behind the direction (added 2026-09-25; direction adopted 2026-09-27)
 
 Collected in the 2026-08-11 starred-opportunities review and the two 2026-08-17 prior-work scans,
 but never added here. `direction.md` has what each one means for the project. Tags reflect how

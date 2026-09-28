@@ -5,6 +5,10 @@
 > archives may be used at all is open — rejected in the decisions log on 2026-07-26 and reopened
 > as PENDING on 2026-09-25. The "Why They Link" paper flagged below as a must-read is now tracked
 > in `START-HERE.md` (open item 4) and `reading-list.md` (Tier 1B). Nothing else here is edited.
+>
+> **Update, 2026-09-27.** Arctic Shift is approved and O2 is adopted as the direction (see the
+> 2026-09-27 entries in `decisions-log.md`). "Why They Link" is now R1 kill criterion 4. The
+> first extract (r/politics, Sept–Dec 2016) was downloaded on 2026-09-27.
 
 Compiled 2026-08-11 from James's annotated PDFs of the two Tier 1 papers. Ten star marks were
 found. They collapse into **seven distinct opportunities**, because several stars sit on adjacent

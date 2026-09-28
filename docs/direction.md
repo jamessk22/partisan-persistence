@@ -1,9 +1,9 @@
 # Partisan Persistence — current direction
 
-**Status: PROPOSED, not decided.** Written 2026-08-17; last updated 2026-09-25. The 2026-09-14
-log entry holds both this direction and the X / Community Notes design open pending R1. The X
-design is set aside in practice; spec v2 is in `archive/` and no work is scheduled against it.
-Nothing here is committed.
+**Status: ADOPTED 2026-09-27**, with R1 kill criteria (see the 2026-09-27 entries in
+`decisions-log.md`). Written 2026-08-17; last updated 2026-09-27. If R1 meets any kill criterion,
+this direction gets a new log entry before any R2 work. The X / Community Notes design is the named
+fallback; spec v2 is in `archive/`.
 
 This document exists so the direction can be handed to someone else and criticized. If you are
 reading it as an outside reviewer: the section **"What could be wrong"** is the one worth your
@@ -129,30 +129,30 @@ Do (a) first. Its error analysis tells you whether (b) is tractable.
 
 ---
 
-## Stated preferences vs. open questions
+## Decided vs. open
 
-**James's stated preferences — not logged, so not decisions yet** (see `START-HERE.md`, "Gaps in
-the log"):
-- The contribution is ML / data science, not computational social science.
+**Decided on 2026-09-27** (`decisions-log.md`):
+- Reddit via public archives (Arctic Shift), not the live API. Supersedes the 2026-07-26 rejection.
+- This direction, with four R1 kill criteria: corpus reproducibility, annotation rate, a zero-shot
+  ceiling, and prior work.
 - Instrument-primary rather than finding-primary.
-- Reddit via public archives, not the live API. **This one conflicts with a logged decision:** the
-  2026-07-26 entry rejected Pushshift-derived archives. A PENDING entry dated 2026-09-25 reopens it.
 
-**Open — must be resolved before committing:**
-1. **Are Arctic Shift / Pushshift-derived archives acceptable?** Logged as rejected on 2026-07-26;
-   reopened as PENDING on 2026-09-25, with James leaning yes. Evidence for: four 2025–26 papers
-   cite Arctic Shift with a standard citation form. Against: Reddit requested removal of the
-   Pushshift archive from Academic Torrents in July 2026, and the July entry's auditability
-   argument has not been answered. **Precedent is not permission.** Everything below depends on
-   this.
+**Still a stated preference, not logged:** the contribution is ML / data science rather than
+computational social science. James's 2026-09-27 wording was "the ML side of computational social
+science."
+
+**Open:**
+1. **Usernames in the raw Arctic Shift files** — hard rule 4 against hard rule 7. Logged PENDING
+   2026-09-27. Settle before backing those files up.
 2. **Do Ruths/Margolin have the 2,125 labels, and will they share?** Branches annotation load
    between ~2 h and ~20 h. **Email sent 2026-09-25**; awaiting reply. Follow up if none by
-   2026-10-09 (see `START-HERE.md`, open item 3).
+   2026-10-09 (see `START-HERE.md`).
 3. **Has this already been done?** Two scans are complete (below). Short answer: the *construct*
    is unclaimed, the *neighbourhood* is crowded, and the differentiator rests on three things
    holding together. **Two load-bearing papers are still unread:** PNAS Nexus 2023 (pgad018) and
-   arXiv:2601.17601 ("Why They Link").
-4. Target venue — affects framing more than content.
+   arXiv:2601.17601 ("Why They Link"). Now R1 kill criterion 4.
+4. Corpus scope and the stack — see `START-HERE.md`.
+5. Target venue — affects framing more than content.
 
 ---
 
@@ -299,17 +299,14 @@ computational social science.
 
 ## Immediate next actions
 
-1. ~~**Email Ruths and Margolin** asking whether the annotated dataset is available.~~
-   **Sent 2026-09-25** to derek.ruths@mcgill.ca (the address on his McGill page, replacing the
-   derekruths.com one listed here before) and dm658@cornell.edu. Asked them to forward to Deven
-   Parekh, the first author, if he holds the data. Awaiting reply.
-2. **Settle the archive question** by finishing the 2026-09-25 PENDING entry in
-   `decisions-log.md`. R1 depends on it.
-3. **Read PNAS Nexus pgad018 and arXiv:2601.17601.** About three hours; both could change part (a).
-4. **5-hour de-risking pilot (R1).** Rebuild ~100 target–snope pairs from r/politics 2016 out of
-   Arctic Shift, label them against the published codebook, run a zero-shot LLM on the same
-   items, compare. Tests corpus reproducibility, personal annotation rate, and the ceiling — all
-   before committing 100+ hours.
+1. ~~**Email Ruths and Margolin**~~ **Sent 2026-09-25** to derek.ruths@mcgill.ca and
+   dm658@cornell.edu, asking them to forward to Deven Parekh if he holds the data. Awaiting reply;
+   follow up 2026-10-09 if none.
+2. ~~**Settle the archive question.**~~ **Decided 2026-09-27**: Arctic Shift approved.
+3. **R1**, now the active plan in `docs/plans/`. It includes reading PNAS Nexus pgad018 and
+   arXiv:2601.17601, rebuilding ~100 target–snope pairs from r/politics Sept–Dec 2016, labeling
+   them against the published codebook, and running a zero-shot LLM on the same items. It tests
+   the four kill criteria before 100+ hours are committed.
 
 ---
 
@@ -321,11 +318,15 @@ did not do.
 - **James:** the original interest in misinformation and correction; the decision to leave the
   Community Notes / X design; all three original candidate questions; the choice of ML/DS over
   computational social science; **the idea to treat the Unspecified category unsupervised rather
-  than forcing the two abandoned labels.**
+  than forcing the two abandoned labels.** On 2026-09-27: approving Arctic Shift; choosing its reasons
+  from Claude's four candidates and adding the fifth (Arctic Shift still operating); adopting the
+  direction before R1 rather than after it.
 - **Claude:** the criteria framework; the literature and data-landscape surveys; the correction
   that Candidate 2 should be supervised rather than unsupervised; identifying the κ ceiling and
   the seven-to-six category merge from the paper; the "prove the new typology by agreement gain"
-  framing; effort estimates.
+  framing; effort estimates. On 2026-09-27: the four candidate reasons for the Arctic
+  Shift decision (offered as options, all four chosen by James), the four R1 kill criteria, and
+  the drafts of the 2026-09-27 log entries.
 - **Parekh, Margolin & Ruths:** the typology, the corpus design, and both stated gaps.
 
 If a reviewer disagrees with something, this table says who to argue with.

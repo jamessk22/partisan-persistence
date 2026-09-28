@@ -13,13 +13,17 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | Date | Status | Entry |
 |---|---|---|
 | 2026-07-26 | note | Package version notes *(informal, predates the format; PRAW has since been removed)* |
-| 2026-07-26 | DECIDED | Reddit Data API is closed to this project *(its rejection of third-party archives is being reopened — see 2026-09-25)* |
+| 2026-07-26 | DECIDED | Reddit Data API is closed to this project *(its rejection of third-party archives is superseded — see 2026-09-27)* |
 | 2026-07-26 | DECIDED | Replacement-platform survey: Bluesky, Mastodon, and YouTube rejected |
 | 2026-07-26 | SUPERSEDED | Telegram as replacement venue; intervention-source reordering |
-| 2026-07-26 | DECIDED, set aside in practice | X-primary claim-linked design adopted; Telegram deferred |
-| 2026-09-14 | PENDING | X-primary design left; Reddit snope-function direction proposed |
-| 2026-09-25 | PENDING | Public Reddit archives: reopening the 2026-07-26 rejection |
+| 2026-07-26 | SUPERSEDED as the plan; named fallback | X-primary claim-linked design adopted; Telegram deferred *(see 2026-09-27)* |
+| 2026-09-14 | RESOLVED 2026-09-27 | X-primary design left; Reddit snope-function direction proposed |
+| 2026-09-25 | RESOLVED 2026-09-27 | Public Reddit archives: reopening the 2026-07-26 rejection |
 | 2026-09-25 | DECIDED | Documentation audit: corrections to the ledger and supporting docs |
+| 2026-09-27 | DECIDED | Arctic Shift public archives approved; supersedes the 2026-07-26 rejection |
+| 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback |
+| 2026-09-27 | DECIDED | The primary contribution is the instrument, not a finding |
+| 2026-09-27 | PENDING | Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7 |
 
 ## Paths in older entries
 
@@ -649,3 +653,186 @@ the same for superseded documents.
 
 **Consequences:** `START-HERE.md` now carries a "Gaps in the log" list. Those gaps are real
 unlogged choices and should each get an entry the day they are actually decided.
+
+## 2026-09-27 — DECIDED: Arctic Shift public archives approved; supersedes the 2026-07-26 rejection
+
+*Drafted by Claude from my answers in the 2026-09-27 session. **Review status: not yet reviewed
+by me.** I change this line once I have read and corrected the reasoning.*
+
+**Decision:** I approve Arctic Shift, the public successor archive to Pushshift, as a data source
+for this project. This supersedes the rejection of third-party Reddit archives in the 2026-07-26
+entry "Reddit Data API is closed to this project," and closes the 2026-09-25 PENDING entry. The
+rest of the 2026-07-26 entry stands: the Data API and Reddit for Researchers remain closed to me.
+
+**Why the 2026-07-26 reasoning no longer holds.** The July rejection rested on two sentences.
+
+1. *"Reddit's policy language covers unauthorized third-party tools."* The Responsible Builder
+   Policy and the Developer Platform terms govern people who access Reddit through its API and
+   developer tools. I do not. My one registration attempt on 2026-07-26 was rejected and no app
+   was created, so I hold no developer agreement with Reddit, and this project sends no requests
+   to Reddit's services. The source I collect from is Arctic Shift, which states its purpose as
+   making Reddit data accessible to researchers, publishes no terms prohibiting research use, and
+   runs a removal-request process. I accept that the policy's Researchers section says research on
+   Reddit data collected outside RFR violates it. My position is that this binds the parties to
+   that policy, and I am not one. That is my judgment, not a legal opinion, and the paper will say
+   so.
+2. *"A project whose central claim is auditability cannot rest on a source its own documentation
+   would have to describe as policy-violating."* This confused auditability with platform
+   approval. Auditability means a reader can see exactly where the data came from and check it.
+   The paper will name the source, the exact extracts and date ranges, the download dates, and
+   Reddit's stated policy, and it will state the tension openly. A disclosed tension is auditable.
+   The July reasoning treated it as disqualifying.
+
+Supporting reasons:
+
+- **Research precedent.** Pushshift supported 100+ papers in its first four years, and 2025–26
+  papers cite Arctic Shift in a standard form (`reading-list.md`, "Reddit archive precedent").
+  This is a disciplinary norm, not a legal safe harbor.
+- **No legitimate alternative exists for me.** RFR requires an accredited affiliation, an
+  institutional email, an ethics letter, and a sponsor. Public archives are the only route by which
+  an unaffiliated researcher can study Reddit at all. The 2026-07-26 "Note for the paper" still
+  applies, and the paper documents that barrier.
+- **Arctic Shift is still operating.** Reddit requested removal of the Pushshift archive from
+  Academic Torrents in July 2026, but as of 2026-08-26 Arctic Shift was still publishing monthly
+  updates, and I know of no action taken against it. This is evidence about access, not
+  permission. It is also the strongest argument for collecting now (hard rule 8).
+
+**Alternatives considered:**
+
+1. *Keep the rejection.* Leaves the project with no Reddit source and the proposed direction with
+   no data. The only remaining design would be the X leg.
+2. *Rely on Ruths / Margolin data alone.* What I asked them for is IDs plus labels. The comment
+   text would still have to come from an archive.
+3. *RFR through a sponsor.* Ruled out on 2026-07-26 and nothing has changed.
+
+**Consequences:**
+
+- Hard rule 3 in `CLAUDE.md` is reworded to match this entry.
+- **Collection started before this entry was written.** Earlier on 2026-09-27 I began downloading
+  r/politics posts and comments for 2016-09-01 to 2016-12-31 from Arctic Shift, for R1. Posts
+  finished (158,816 records, about 250 MB, about 18 minutes). Comments were still downloading at
+  the time of writing (about 420k records after 43 minutes). The 2026-09-25 entry held that
+  downloading is not use. The order is recorded here so it is not hidden.
+- **Two problems found in the posts file on 2026-09-27:**
+  (a) The latest post is 2016-12-30 23:53:08 UTC, so 2016-12-31 appears to be missing. The end
+  date was probably treated as exclusive. Parekh's window is Sept–Dec 2016, so that day needs to be
+  pulled again, and the comments file needs the same check once it finishes (hard rule 6).
+  (b) The raw files carry `author` fields, which conflicts with hard rule 4. This is not decided
+  here. See the PENDING entry below.
+- The paper needs a data-provenance section covering everything above.
+
+## 2026-09-27 — DECIDED: Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback
+
+*Drafted by Claude from my answers in the 2026-09-27 session. **Review status: not yet reviewed
+by me.***
+
+**Decision:** I adopt the direction in `direction.md`: automated classification of fact-check
+citation *function* on Reddit public archives, built on Parekh, Margolin & Ruths (2020). This
+resolves the 2026-09-14 PENDING entry. The X-primary claim-linked design (2026-07-26) stops being
+the plan and becomes the named fallback.
+
+**Why before R1, when the 2026-09-14 entry made R1 the gate.** The Winter Term proposal is due
+2026-10-01 and should name a direction the log supports. My commitment is also broader than this
+one design. I am certain I want a research project on the ML side of computational social science,
+and this is the best-grounded version of that I have. If R1 goes badly I expect to reshape it into
+something similar, not leave the area. So that R1 stays a real test, the results that would reopen this
+decision are written down now, before any pilot item is labeled.
+
+**R1 kill criteria.** Meeting any one of these requires a new log entry before any R2 work starts.
+It does not reverse the direction automatically. It forces the choice to be made again, on the
+record.
+
+1. **Corpus.** The snope count for r/politics, Sept–Dec 2016, rebuilt from Arctic Shift is more
+   than 20% off Parekh's reported r/politics count. Or fewer than 80% of the ~100 sampled snopes
+   have a recoverable target (parent text present, not `[deleted]` or `[removed]`).
+2. **Annotation.** My median labeling time is over 3 minutes per item after the first 25 items.
+   Planning assumed 30–60 seconds. At 3 minutes, the 300+ item validation set alone takes 15+
+   hours.
+3. **Ceiling.** A zero-shot LLM reaches κ ≥ 0.62 against my labels on the pilot items. On 100
+   single-annotated items this is a signal, not a measurement, but it would undercut the
+   instrument claim.
+4. **Prior work.** PNAS Nexus 2(3): pgad018 or arXiv:2601.17601 ("Why They Link") already
+   classifies the function of fact-check citations at scale.
+
+A reopening would weigh three options: reshaping within this direction (a different slice or a
+different typology), the X fallback, or another ML question from
+`prior-work/starred-opportunities-review.md`.
+
+**Alternatives considered:**
+
+1. *Keep both open until R1 finishes*, as the 2026-09-14 entry planned. Rejected: R1 is about
+   5 hours plus about 3 hours of reading, the proposal is due in four days, and a proposal naming
+   an undecided direction is exactly what that entry warned against.
+2. *Adopt with no kill criteria.* Rejected: R1 would become a formality, and the gate set on
+   2026-09-14 would have been skipped rather than replaced.
+3. *Withdraw the X design fully.* Rejected: it is audited and viable, and the Community Notes
+   snapshot already exists. Keeping it as a named fallback costs nothing.
+4. *Return to the X design.* Rejected. The August concern about contribution still stands.
+
+**Consequences:**
+
+- `direction.md` changes from PROPOSED to ADOPTED. No spec v3 exists yet, so `direction.md` and
+  `START-HERE.md` carry the design until one does.
+- The X-primary design and `archive/spec-v2-x-leg.md` are the fallback, not the plan. The 2.2 GB
+  Community Notes snapshot stays and still has no backup (hard rule 7).
+- R1 is the active work item and gets a plan in `docs/plans/`.
+- **Ruths / Margolin.** Emailed 2026-09-25 (derek.ruths@mcgill.ca, dm658@cornell.edu), asking for
+  the labeled pairs and for feedback on automating the typology, and asking them to forward it to
+  Deven Parekh. No reply as of 2026-09-27. If none arrives by 2026-10-09, follow up with Ruths
+  alone, then Margolin separately. R1 does not wait on it.
+- Not settled here: corpus scope, the stack, and the target venue.
+
+## 2026-09-27 — DECIDED: The primary contribution is the instrument, not a finding
+
+*Drafted by Claude from `direction.md` and my answers in the 2026-09-27 session. **Review status:
+not yet reviewed by me.***
+
+**Decision:** The paper's primary contribution is a validated instrument, a classifier that
+assigns snope function and reports its agreement with human labels next to the 0.62 human–human
+κ. The longitudinal measurement across Reddit is the demonstration, not the headline. This settles
+the sub-decision bundled into the 2026-09-14 entry and open item 6 in `START-HERE.md`.
+
+**Reasoning.** I want research on the ML side of computational social science, and the instrument
+is the ML contribution. The gap is documented rather than argued: Parekh, Margolin & Ruths said in
+print that they labeled by hand for lack of computational tooling and that further research needs
+it. An instrument's value also does not depend on the finding being new, which matters in a
+neighbourhood the prior-work scans found crowded (`reading-list.md`, Tier 2C).
+
+**Alternatives considered:**
+
+1. *Finding-primary.* The headline would be the long-run correction share, and the paper would be
+   judged as computational social science on the novelty of that finding, with the classifier as a
+   methods section. Rejected for the reasons above.
+2. *Co-equal.* Rejected. A paper with two headlines has to defend both, and hard rule 1 already
+   makes the instrument the thing that has to work first.
+
+**Consequences:** The validation gate becomes the paper's central result, not just a precondition.
+Part (b), the rebuilt Unspecified typology, stays secondary. Venue choice should favour ML or NLP
+venues that take applied instruments, which is still open.
+
+## 2026-09-27 — PENDING: Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7
+
+**Status: PENDING — NOT DECIDED.**
+
+**The problem.** Arctic Shift records include `author`, `author_flair_css_class`, and
+`author_flair_text`. Hard rule 4 says author identifiers are hashed at ingestion and usernames are
+never stored. Hard rule 7 says raw data is kept and backed up in dated copies. The files downloaded
+on 2026-09-27 already store usernames on disk. Every backup made before this is settled copies
+them again.
+
+**Decision:** NOT DECIDED.
+
+**Alternatives considered:**
+
+1. *Keep raw files unmodified, local only, never committed or shared; hash at database ingestion.*
+   Reword rule 4 to "usernames never enter the database or any derived or shared artifact." Keeps
+   byte-exact reproducibility against the source.
+2. *Rewrite the raw files with authors replaced by a salted HMAC before any backup, and discard
+   the originals after recording checksums.* Meets rule 4 as written. Loses the exact match with
+   the source files, which can only be downloaded again while Arctic Shift exists.
+3. *Keep hashed copies as the working and backup set, and hold one unmodified original offline.*
+   A middle path, but it still stores usernames.
+
+**Consequences:** Settle this before the first backup of the Arctic Shift files and before
+R2 ingestion. It also forces the author-hashing scheme (salted HMAC-SHA256, never logged) to get
+its own entry.

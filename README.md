@@ -5,9 +5,10 @@
 A research project on how fact-check citations function in online conversation, and what that
 looks like once it can be measured at scale rather than by hand.
 
-> **Status, September 2026.** The project's venue and design have changed twice, and the current
-> direction is proposed rather than settled. `docs/START-HERE.md` says exactly what is decided and
-> what is still open. Read that before treating anything below as final.
+> **Status, September 2026.** The project's venue and design have changed twice. The current
+> direction was adopted on 2026-09-27, subject to a short pilot (R1) whose failure conditions are
+> written down in advance. `docs/START-HERE.md` says exactly what is decided and what is still
+> open.
 
 ## The idea
 
