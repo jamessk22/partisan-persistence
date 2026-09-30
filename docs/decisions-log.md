@@ -23,7 +23,12 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-09-27 | DECIDED | Arctic Shift public archives approved; supersedes the 2026-07-26 rejection |
 | 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback |
 | 2026-09-27 | DECIDED | The primary contribution is the instrument, not a finding |
-| 2026-09-27 | PENDING | Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7 |
+| 2026-09-27 | RESOLVED 2026-09-29 | Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7 *(option 2, extended: only cleaned data is kept)* |
+| 2026-09-28 | PENDING | Hard rule 1 (validation gate) rewritten for classification: κ gate plus a Correction-class floor |
+| 2026-09-29 | DECIDED | R1 collection moves to an API script; all four months re-fetched after the browser tool was found to drop records |
+| 2026-09-29 | DECIDED | Author identifiers pseudonymized: HMAC-SHA256 truncated to 16 hex characters |
+| 2026-09-29 | DECIDED | Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING |
+| 2026-09-29 | PENDING | Usernames inside comment bodies: hard rule 4 cannot be met as written |
 
 ## Paths in older entries
 
@@ -836,3 +841,250 @@ them again.
 **Consequences:** Settle this before the first backup of the Arctic Shift files and before
 R2 ingestion. It also forces the author-hashing scheme (salted HMAC-SHA256, never logged) to get
 its own entry.
+
+## 2026-09-28 — PENDING: Hard rule 1 (validation gate) rewritten for classification
+
+*Drafted by Claude from my answers in the 2026-09-28 session. **Review status: not yet reviewed
+by me.***
+
+**Status: PENDING — NOT DECIDED.** I have chosen the shape of the new gate (option 3 below). The
+thresholds are not set, and the rule does not change until they are.
+
+**The problem.** Hard rule 1 in `CLAUDE.md` says no analysis runs until the instrument reaches
+≥90% precision on a 300+ item hand-labeled evaluation set. That bar comes from spec v1 §6
+(July 2026): *"Target precision above 90% before any analysis runs; false matches poison the time
+series."* It was written for the claim-matching pipeline, where the question was yes/no (is this
+post the debunked claim?) and precision could be raised by tightening the similarity and NLI
+thresholds. It carried through `project-context-summary.md`, spec v2, and `CLAUDE.md`, and came
+along unexamined when the direction changed on 2026-09-27. It was never logged.
+
+Under the adopted direction it does not fit:
+
+1. "Precision" is not defined for a six-category classifier until one picks per-class, macro, or
+   a single category.
+2. A classifier assigns every item a category. There is no threshold to trade recall for
+   precision without letting the model abstain.
+3. Human coders agreed at κ = 0.62. A model evaluated against labels that noisy is unlikely to
+   reach 90% precision across six classes, and the adopted direction already treats model–human
+   κ near 0.62 as at ceiling.
+
+**Proposed rule (option 3).** No analysis until both of these hold on a 300+ item held-out
+evaluation set, after which the configuration freezes and analysis runs only on the frozen
+version:
+
+- (a) **Agreement:** model–human Cohen's κ ≥ ___ , reported beside the 0.62 human–human κ.
+- (b) **Correction class:** precision ≥ ___ and recall ≥ ___ on the Correction category, because
+  the headline measurement is the correction share and errors there bias it directly.
+
+> **To be written by me before this entry can be marked DECIDED:** the three numbers above, and
+> whether the evaluation set is single- or double-coded. They are set **before R3 runs**, the
+> same way the R1 kill criteria were set before any item was labeled, so the gate cannot be
+> fitted to whatever the model scores.
+
+**Decision:** NOT DECIDED. Until a DECIDED entry supersedes it, hard rule 1 stands as written in
+`CLAUDE.md`. No analysis is scheduled before R3, so nothing is blocked yet.
+
+**Alternatives considered:**
+
+1. *Agreement gate only* (κ within a margin of 0.62). Matches the instrument claim, but a model
+   can reach an acceptable κ while being systematically wrong on the one category the headline
+   number depends on.
+2. *Correction-class gate only.* Protects the headline number, but says nothing about whether the
+   instrument works as a six-category classifier, which is the paper's primary contribution
+   (2026-09-27, instrument-primary).
+3. *Both.* Chosen as the shape of the rule.
+4. *Keep ≥90% overall precision.* Rejected: undefined for this task, and likely unreachable on
+   0.62-agreement labels for reasons unrelated to model quality.
+5. *Aim to beat 0.62.* Rejected as a gate. With reference labels at 0.62 agreement, a model far
+   above it more likely matches one coder's habits than outperforms people. The claim is
+   human-level reliability, not better-than-human.
+
+**Consequences:**
+
+- Once DECIDED, `CLAUDE.md` hard rule 1 and the standing-rules table in `START-HERE.md` are
+  reworded to match, and the rule stops being an unlogged standing rule.
+- Settle before R3. The roadmap's R3 card carries this as an open conflict until then.
+- The hard rule 1 references in archived documents (spec v1, spec v2, the Community Notes audit)
+  are left as written; they describe the matching design.
+
+## 2026-09-29 — DECIDED: R1 collection moves to an API script; all four months re-fetched after the browser tool was found to drop records
+
+*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: not yet reviewed
+by me.***
+
+**Decision:** I collect the whole R1 window again (r/politics comments and posts, 2016-09-01 to
+2016-12-31 inclusive) with a Python script against the Arctic Shift API: `/api/comments/search`
+and `/api/posts/search`, with `sort=asc`, `limit=auto`, and no `fields` filter, paging forward by
+`created_utc` in calendar-month chunks. The three files I downloaded with the browser tool on
+2026-09-27 and 2026-09-28 are replaced. They are used once more, as the reference for the match
+test, and then deleted. The plan is `docs/plans/r1-arctic-fetch.md`.
+
+**Why: the browser tool loses records without reporting it.** On 2026-09-29, the 70 minutes where
+my two browser-tool comment files overlap (2016-09-11 00:00 to 01:10 UTC) held 2,342 records
+common to both, 8 found only in the first file, and 1 only in the second. The API returns all 9.
+Seven were created in a second shared with other comments, which is the pattern of paging with
+`after=` the last timestamp: comments that fall past a page break inside the same second are
+skipped. The other two were created at exactly 00:00:00. The second file starts at 00:00:03,
+which is the pattern of an exclusive `after` at the start boundary. The loss in that sample is
+about 0.3%. I have not measured the loss rate across the whole files; the match test estimates it.
+This also explains the 2016-12-31 missing from the posts file (2026-09-27, consequence (a)).
+
+**Alternatives considered:**
+
+1. *Keep the browser-tool files and fetch only 2016-10-11 onward with the script.* Saves about
+   one night of downloading. Rejected: September to early October would keep a known silent loss,
+   and the corpus would need two collection methods disclosed with a known gap between them.
+2. *Keep using the browser tool.* Rejected for the loss above. It also has to be watched for
+   about 4.5 hours per month of comments.
+3. *Keyword search* (`body=snopes`). It times out on r/politics. On 2026-09-29 I got
+   `{"data": null, "error": "Timeout. Maybe slow down a bit"}`.
+4. *`/api/comments/tree`, one post at a time.* About 158k requests.
+
+**Consequences:**
+
+- **API behavior, probed 2026-09-29 and load-bearing for hard rule 6:** `after` and `before` are
+  both exclusive, so an inclusive start `S` is requested as `after=S-1`. The script re-requests
+  the last second it saw and de-duplicates on `id`, which prevents both losses above.
+- **The match test is defined for an incomplete reference.** The script re-fetches
+  2016-10-01 → 2016-10-02. Its ids must include every id in the browser-tool file. Every extra id
+  must be confirmed by querying its second alone. A second fetch with `limit=100` must give the
+  identical set. *Result: not yet run.* The number of extras is recorded here once it has run.
+- **Load on a volunteer-run server:** no more than two chunks at once, one second between
+  requests, a User-Agent that names the project and my GitHub profile, backoff on 429s and on
+  server timeouts, and a page size that drops to 100 after two timeouts in a row.
+- Block 1.1 counts, taken before the files are deleted: `r_politics_comments.jsonl` has 428,482
+  records, `r_politics_comments-sep-oct.jsonl` has 2,107,074, and `r_politics_posts.jsonl` has
+  158,816.
+
+## 2026-09-29 — DECIDED: Author identifiers pseudonymized: HMAC-SHA256 truncated to 16 hex characters
+
+*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: not yet reviewed
+by me.***
+
+**Decision:** Every `author` value becomes `author_hash` = HMAC-SHA256(key = `AUTHOR_HASH_SALT`,
+message = the username in UTF-8), truncated to the first 16 hex characters (64 bits). This covers
+`[deleted]` and bot accounts too; code that needs to recognize them hashes the known string with
+the same key. Null stays null. The hashing runs inside the cleaning step, so no username is ever
+written to the corpus. This is the author-hashing scheme that `START-HERE.md` lists as a gap in
+the log.
+
+**Alternatives considered:**
+
+1. *Drop `author` at collection.* Rejected. I need to link comments by the same author: to
+   cluster errors by author, since many comments from one person aren't independent; to detect
+   self-replies; and to filter bots. Dropping the field can't be undone once the raw data is gone.
+2. *The full 64-hex-character hash.* Rejected for size. For n distinct authors the chance of any
+   collision is about n²/2⁶⁵: roughly 3 × 10⁻⁶ at 10 million authors, and about 7 × 10⁻³ at 500
+   million. That is acceptable at any corpus size under discussion, and it should be revisited if
+   the corpus scope ever becomes all of Reddit.
+3. *An unkeyed SHA-256.* Rejected. Anyone could hash a known username and find that person's
+   comments.
+
+**Consequences:**
+
+- **This is pseudonymization, not anonymization.** Bodies are public, searchable text. The paper
+  says "pseudonymized" and makes no stronger claim (the spirit of hard rule 5).
+- **The key is permanent.** If it is lost or changed, later pulls can't be linked to this corpus.
+  It is backed up separately from the data before the first run, and it is never committed,
+  logged, or written in the manifest.
+- Once reviewed: the author-hashing gap in `START-HERE.md` is closed.
+
+## 2026-09-29 — DECIDED: Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING
+
+*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: not yet reviewed
+by me.***
+
+**Decision:** The script cleans each month as it is collected and stores **only** the cleaned
+result, as one zstd-compressed Parquet file per kind (comments, posts) per month, under
+`data/corpus/arctic_shift/<kind>/subreddit=politics/`. The raw `.jsonl` exists only while a chunk
+is in progress. It is deleted after its SHA-256 has been recorded and the Parquet file has been
+checked against it row by row. **The cleaning rules are fixed before the first run.** Changing
+one later means collecting again, if Arctic Shift still serves the data.
+
+**The rules** (the full tables, with the per-field evidence, are in the plan):
+
+- **Kept unchanged**
+  - comments: `id`, `body`, `link_id`, `parent_id`, `score`, `controversiality`,
+    `distinguished`, `stickied`, `gilded`
+  - posts: `id`, `title`, `selftext`, `url`, `domain`, `num_comments`, `score`, `gilded`,
+    `distinguished`, `locked`, `link_flair_text`, `link_flair_css_class`, plus `media` as JSON
+    text
+- **Transformed without loss**
+  - `author` → `author_hash` (previous entry)
+  - `created_utc` and `retrieved_on` → UTC timestamps
+  - `edited` → `is_edited` plus `edited_utc`
+- **Dropped, but only after every row passes a check that the field is derivable or constant.**
+  A single failure stops the run.
+  - both kinds: `name` (= prefix + `id`), `ups` (= `score`), `subreddit` and `subreddit_id`
+    (always politics / t5_2cneq; the subreddit moves to the folder path)
+  - comments: `permalink` (= `/r/politics/comments/{link_id}/{id}`)
+  - posts: `downs` (always 0), `is_self` (= `domain == "self.politics"`), and `archived`,
+    `contest_mode`, `hide_score`, `quarantine`, `saved`, `spoiler`, `stickied` (always false)
+- **Dropped, as a loss I chose**
+  - author flair on both kinds: user-written and possibly identifying. 16 of 300k comments have
+    it, and 4.7% of posts.
+  - posts: `permalink` (loses only the title slug), `over_18` (140 posts), `upvote_ratio`
+    (always 1 in this archive), `preview`, `post_hint`, `secure_media`, `media_embed`,
+    `secure_media_embed`, `thumbnail`
+- **No row is ever dropped.** Deleted and removed bodies are kept, since R1 criterion 1b measures
+  them, and bots are kept. A field Arctic Shift adds or removes stops the run, rather than being
+  dropped without notice.
+
+**What this resolves:** the 2026-09-27 PENDING on usernames in raw files, in favor of option 2 in
+an extended form. The raw files are never kept or backed up, and their checksums are. Options 1
+(keep raw, hash at ingestion) and 3 (keep one unmodified original offline) are rejected.
+
+**Alternatives considered:**
+
+1. *Two tiers: a raw zstd archive kept locally, plus the cleaned corpus.* Any rule could be
+   changed later without collecting again. Rejected: I don't have the disk to hold both once the
+   corpus reaches 50+ GB. For R1 alone both would fit (about 1 GB compressed raw), but I would
+   rather fix the rules now than build a layout I'd have to abandon at scale.
+2. *Raw JSONL in zstd, one frame per page, written during the fetch.* It is crash-safe, but it
+   costs bytes permanently and still leaves all the cleaning to be done afterwards.
+3. *Cleaned JSONL in zstd instead of Parquet.* Rejected: every analysis would have to parse every
+   line of JSON. Parquet lets me read only the columns I need and skip row groups by date.
+4. *Filtering rows in the script* (bots, deleted bodies, snopes only). Rejected: those choices
+   depend on the codebook (week-03 Block 2.3), which doesn't exist yet, and dropped rows could
+   never be recovered.
+
+**Consequences:**
+
+- **The cleaning code is now as load-bearing as the data.** A bug in it destroys information
+  permanently. That is why each dropped field is checked on every row, and why the Parquet file is
+  checked against the raw before the raw is deleted. It is also why a rule change means a new
+  entry here and new tests, never an edited check.
+- **Hard rule 7:** the corpus holds no usernames in any field, so it can be backed up, subject to
+  the body-usernames PENDING below. The browser-tool files are deleted once the corpus is verified,
+  and their checksums are recorded as superseded.
+- `pyarrow` becomes a dependency.
+- *Not decided:* the zstd level. It is set by measuring in the plan's Step 10 and logged then.
+- Once reviewed: `CLAUDE.md` hard rule 4 and `START-HERE.md` open item 1 are updated.
+
+## 2026-09-29 — PENDING: Usernames inside comment bodies: hard rule 4 cannot be met as written
+
+*Drafted by Claude from the 2026-09-29 session. **Review status: not yet reviewed by me.***
+
+**Status: PENDING — NOT DECIDED.**
+
+**The problem.** Hard rule 4 says usernames are never stored. The cleaned corpus hashes `author`,
+but it keeps `body`, `title`, and `selftext` as written, and those contain `/u/name` mentions,
+quoted replies, and people addressed by name. The same text goes into the week-03 labeling CSV
+(Block 4) and to a third-party model (Block 6). The week-03 plan wrongly says that text has no
+usernames.
+
+**Decision:** NOT DECIDED.
+
+**Alternatives considered:**
+
+1. *Reword hard rule 4* to "author identifiers are pseudonymized, and text is stored as written."
+   It is honest and costs nothing.
+2. *Mask `/u/name` patterns during cleaning.* It removes the explicit mentions, but not names in
+   plain text. It changes the text the classifier sees, and like every cleaning rule it is
+   permanent once the raw data is gone. **So it has to be decided before the first real run**,
+   or it can only ever be applied to the Parquet text afterwards.
+3. *Leave it as it is and disclose it in the paper.*
+
+**Consequences:** Settle this before the plan's Step 11 (the real runs), because option 2 changes
+the cleaning rules. Until it is settled, whether the corpus may be backed up is open too, and
+backing it up is the quickest way to meet hard rule 7.
