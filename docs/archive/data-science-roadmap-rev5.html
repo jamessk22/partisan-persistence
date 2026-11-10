@@ -1,0 +1,1766 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Data Science Project Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+:root {
+    --paper:      #F4F6F3;
+    --surface:    #FFFFFF;
+    --surface-2:  #EBEEE9;
+    --ink:        #161A18;
+    --ink-2:      #3A423E;
+    --muted:      #626C66;
+    --faint:      #8B948E;
+    --rule:       #DBDFD8;
+    --rule-soft:  #E7EAE4;
+
+    --pine:       #1F5741;
+    --pine-lift:  #2E8B65;
+    --ochre:      #9B6F14;
+    --brick:      #A8443A;
+
+    --chip-have-bg:    #DCEBE2;
+    --chip-have-fg:    #1B4F3B;
+    --chip-partial-bg: #F3E7CC;
+    --chip-partial-fg: #7A5609;
+    --chip-gap-bg:     #F5DCD8;
+    --chip-gap-fg:     #8E332A;
+
+    --pri-now-bg:   #F5DCD8;  --pri-now-fg:   #8E332A;
+    --pri-next-bg:  #F3E7CC;  --pri-next-fg:  #7A5609;
+    --pri-later-bg: #E4E8E2;  --pri-later-fg: #626C66;
+
+    --shadow: 0 1px 2px rgba(22,26,24,.05), 0 8px 24px -16px rgba(22,26,24,.18);
+
+    --measure: 68ch;
+    --s1: .35rem; --s2: .7rem; --s3: 1.1rem; --s4: 1.7rem;
+    --s5: 2.6rem; --s6: 4rem; --s7: 6rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --paper:      #101311;
+        --surface:    #181C1A;
+        --surface-2:  #1F2421;
+        --ink:        #E7EBE7;
+        --ink-2:      #C3CAC5;
+        --muted:      #98A29B;
+        --faint:      #6F7973;
+        --rule:       #2A302C;
+        --rule-soft:  #232825;
+
+        --pine:       #4FB088;
+        --pine-lift:  #6ECCA3;
+        --ochre:      #D6A245;
+        --brick:      #D9776A;
+
+        --chip-have-bg:    #17342A;
+        --chip-have-fg:    #7FD3AC;
+        --chip-partial-bg: #362C15;
+        --chip-partial-fg: #E0B463;
+        --chip-gap-bg:     #3A2320;
+        --chip-gap-fg:     #E59486;
+
+        --pri-now-bg:   #3A2320;  --pri-now-fg:   #E59486;
+        --pri-next-bg:  #362C15;  --pri-next-fg:  #E0B463;
+        --pri-later-bg: #232825;  --pri-later-fg: #98A29B;
+
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+    }
+}
+
+:root[data-theme="dark"] {
+    --paper:      #101311;
+    --surface:    #181C1A;
+    --surface-2:  #1F2421;
+    --ink:        #E7EBE7;
+    --ink-2:      #C3CAC5;
+    --muted:      #98A29B;
+    --faint:      #6F7973;
+    --rule:       #2A302C;
+    --rule-soft:  #232825;
+
+    --pine:       #4FB088;
+    --pine-lift:  #6ECCA3;
+    --ochre:      #D6A245;
+    --brick:      #D9776A;
+
+    --chip-have-bg:    #17342A;
+    --chip-have-fg:    #7FD3AC;
+    --chip-partial-bg: #362C15;
+    --chip-partial-fg: #E0B463;
+    --chip-gap-bg:     #3A2320;
+    --chip-gap-fg:     #E59486;
+
+    --pri-now-bg:   #3A2320;  --pri-now-fg:   #E59486;
+    --pri-next-bg:  #362C15;  --pri-next-fg:  #E0B463;
+    --pri-later-bg: #232825;  --pri-later-fg: #98A29B;
+
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -16px rgba(0,0,0,.6);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: "Source Serif 4", Charter, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.62;
+    margin: 0;
+    padding: 0 var(--s4) var(--s7);
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 60rem; margin: 0 auto; }
+
+h1, h2, h3, h4, .eyebrow, .chip, .pri, th, .mono {
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 6vw, 3.4rem);
+    font-weight: 700; line-height: 1.02; letter-spacing: -.025em;
+    color: var(--ink); margin: 0 0 var(--s3); text-wrap: balance;
+}
+h2 {
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+    font-weight: 700; letter-spacing: -.018em; line-height: 1.14;
+    color: var(--ink); margin: 0 0 var(--s3); text-wrap: balance;
+}
+h3 {
+    font-size: 1.14rem; font-weight: 600; letter-spacing: -.008em;
+    color: var(--ink); margin: 0 0 var(--s2); text-wrap: balance;
+}
+
+p { margin: 0 0 var(--s3); max-width: var(--measure); }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--pine); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--pine-lift); }
+a:focus-visible { outline: 2px solid var(--pine-lift); outline-offset: 3px; border-radius: 2px; }
+
+strong { font-weight: 600; color: var(--ink); }
+
+code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: .84em; background: var(--surface-2);
+    padding: .12em .38em; border-radius: 3px; color: var(--ink);
+}
+
+ul, ol { margin: 0 0 var(--s3); padding-left: 1.25em; max-width: var(--measure); }
+li { margin-bottom: var(--s1); }
+li::marker { color: var(--faint); }
+ul ul { margin: var(--s1) 0 0; }
+
+/* ---------- masthead ---------- */
+
+header.masthead {
+    padding: var(--s6) 0 var(--s5);
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: var(--s5);
+}
+.masthead .kicker {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--pine); display: block; margin-bottom: var(--s3);
+}
+.standfirst {
+    font-size: 1.2rem; line-height: 1.5; color: var(--muted);
+    max-width: 52ch; margin-bottom: var(--s4);
+}
+.meta-row {
+    display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: .74rem; color: var(--faint); letter-spacing: .04em;
+}
+.meta-row b { color: var(--ink); font-weight: 500; }
+
+/* ---------- sections ---------- */
+
+section { padding: var(--s5) 0 0; scroll-margin-top: .5rem; }
+section:has(> details.sec[open]) { padding-top: var(--s6); }
+
+.sec-head {
+    display: flex; align-items: baseline; gap: var(--s3);
+    margin-bottom: var(--s4); padding-bottom: var(--s2);
+    border-bottom: 1px solid var(--rule);
+}
+.sec-head .num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: .8rem; font-weight: 700; color: var(--pine);
+    letter-spacing: .06em; flex: none; padding-top: .2em;
+}
+.sec-head h2 { margin: 0; }
+
+/* section collapse */
+details.sec > summary.sec-head {
+    cursor: pointer;
+    list-style: none;
+    transition: border-color .15s ease;
+}
+details.sec > summary.sec-head::-webkit-details-marker { display: none; }
+details.sec > summary.sec-head::marker { content: ""; }
+details.sec > summary.sec-head::after {
+    content: "▾"; margin-left: auto; flex: none;
+    font-family: "JetBrains Mono", monospace; font-size: .8rem;
+    color: var(--faint); transition: transform .15s ease;
+    align-self: center;
+}
+details.sec[open] > summary.sec-head::after { transform: rotate(180deg); }
+details.sec:not([open]) > summary.sec-head {
+    margin-bottom: 0;
+    border-bottom-color: var(--rule-soft);
+}
+details.sec > summary.sec-head:hover { border-bottom-color: var(--pine); }
+details.sec > summary.sec-head:hover h2 { color: var(--pine); }
+details.sec > summary.sec-head:hover::after { color: var(--pine); }
+details.sec > summary.sec-head:focus-visible {
+    outline: 2px solid var(--pine-lift); outline-offset: 4px; border-radius: 2px;
+}
+
+.doc-controls {
+    display: flex; flex-wrap: wrap; gap: var(--s2);
+    margin-top: var(--s3);
+}
+.doc-controls .expand-all { margin-bottom: 0; }
+
+/* ---------- toc ---------- */
+
+nav.toc {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; padding: var(--s3) var(--s4); box-shadow: var(--shadow);
+}
+nav.toc ol {
+    list-style: none; padding: 0; margin: 0; max-width: none;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--s1) var(--s4); counter-reset: toc;
+}
+nav.toc li {
+    counter-increment: toc; margin: 0;
+    font-family: Archivo, sans-serif; font-size: .92rem;
+}
+nav.toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: "JetBrains Mono", monospace; font-size: .72rem;
+    color: var(--faint); margin-right: .7em;
+}
+nav.toc a { text-decoration: none; color: var(--ink-2); }
+nav.toc a:hover { color: var(--pine); text-decoration: underline; }
+
+/* ---------- callout ---------- */
+
+.callout {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-left: 3px solid var(--pine); border-radius: 3px;
+    padding: var(--s3) var(--s4); margin: 0 0 var(--s4);
+}
+.callout.urgent { border-left-color: var(--brick); }
+.callout p:last-child { margin-bottom: 0; }
+.callout .label {
+    font-family: "JetBrains Mono", monospace; font-size: .68rem;
+    text-transform: uppercase; letter-spacing: .13em;
+    color: var(--pine); display: block; margin-bottom: var(--s1);
+}
+.callout.urgent .label { color: var(--brick); }
+
+/* ---------- tables ---------- */
+
+.tw {
+    overflow-x: auto; margin: 0 0 var(--s4);
+    border: 1px solid var(--rule); border-radius: 4px; background: var(--surface);
+}
+table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 34rem; }
+th {
+    text-align: left; font-size: .68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+    padding: var(--s2) var(--s3); border-bottom: 1px solid var(--rule);
+    background: var(--surface-2); white-space: nowrap; vertical-align: bottom;
+}
+td {
+    padding: var(--s2) var(--s3); border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top; line-height: 1.45;
+}
+tr:last-child td { border-bottom: none; }
+td.tight { white-space: nowrap; }
+tr.dim td { color: var(--faint); }
+tr.dim td strong { color: var(--muted); }
+
+/* ---------- chips ---------- */
+
+.chip, .pri {
+    display: inline-block; font-size: .66rem; font-weight: 600;
+    letter-spacing: .07em; text-transform: uppercase;
+    padding: .18em .55em; border-radius: 3px; white-space: nowrap;
+}
+.chip.have    { background: var(--chip-have-bg);    color: var(--chip-have-fg); }
+.chip.partial { background: var(--chip-partial-bg); color: var(--chip-partial-fg); }
+.chip.gap     { background: var(--chip-gap-bg);     color: var(--chip-gap-fg); }
+.pri.now      { background: var(--pri-now-bg);      color: var(--pri-now-fg); }
+.pri.next     { background: var(--pri-next-bg);     color: var(--pri-next-fg); }
+.pri.later    { background: var(--pri-later-bg);    color: var(--pri-later-fg); }
+
+/* ---------- priority ledger ---------- */
+
+.ledger { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
+.led {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; padding: var(--s3) var(--s4);
+    box-shadow: var(--shadow); border-left-width: 4px; border-left-style: solid;
+}
+.led.r1 { border-left-color: var(--brick); }
+.led.r2 { border-left-color: var(--ochre); }
+.led.r3 { border-left-color: var(--rule); }
+.led-head {
+    display: flex; align-items: baseline; gap: var(--s3);
+    flex-wrap: wrap; margin-bottom: var(--s2);
+}
+.led-head .rank {
+    font-family: "JetBrains Mono", monospace; font-size: 1.5rem;
+    font-weight: 700; color: var(--faint); line-height: 1;
+}
+.led.r1 .rank { color: var(--brick); }
+.led.r2 .rank { color: var(--ochre); }
+.led-head h3 { margin: 0; }
+.led-head .when {
+    font-family: "JetBrains Mono", monospace; font-size: .7rem;
+    color: var(--faint); letter-spacing: .05em; margin-left: auto; white-space: nowrap;
+}
+.led .skills { font-size: .92rem; margin-bottom: 0; }
+.led.r3 h3 { color: var(--muted); }
+
+@media (max-width: 34rem) { .led-head .when { margin-left: 0; } }
+
+/* ---------- track cards ---------- */
+
+.tracks { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
+.track {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; padding: var(--s3) var(--s4); box-shadow: var(--shadow);
+}
+.track.muted-card { background: var(--surface-2); box-shadow: none; }
+.track-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s2);
+}
+.track-head h3 { margin: 0; }
+.track .why {
+    font-size: .88rem; color: var(--muted); font-style: italic;
+    margin-bottom: var(--s2); max-width: var(--measure);
+}
+.track ul { margin-bottom: 0; font-size: .93rem; }
+
+/* ---------- drills ---------- */
+
+.drills {
+    margin-top: var(--s3); padding-top: var(--s3);
+    border-top: 1px dashed var(--rule);
+}
+.drills .dl-label {
+    font-family: "JetBrains Mono", monospace; font-size: .64rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--pine); display: block; margin-bottom: var(--s2);
+}
+.track.muted-card .drills .dl-label { color: var(--muted); }
+.drills ol { list-style: none; padding: 0; margin: 0; max-width: none; display: grid; gap: var(--s2); }
+.drills li {
+    display: grid; grid-template-columns: 3.1rem 1fr; gap: var(--s2);
+    margin: 0; font-size: .89rem; line-height: 1.45;
+}
+.drills .t {
+    font-family: "JetBrains Mono", monospace; font-size: .68rem;
+    color: var(--faint); letter-spacing: .03em; padding-top: .32em;
+    font-variant-numeric: tabular-nums; text-align: right;
+}
+.drills b { color: var(--ink); font-weight: 600; }
+.drills .vis { color: var(--muted); font-style: italic; }
+@media (max-width: 30rem) {
+    .drills li { grid-template-columns: 1fr; gap: 0; }
+    .drills .t { text-align: left; padding-top: 0; }
+}
+
+.tier-band { display: flex; align-items: center; gap: var(--s3); margin: var(--s5) 0 var(--s3); }
+.tier-band .rule { flex: 1; height: 1px; background: var(--rule); }
+.tier-band .txt {
+    font-family: "JetBrains Mono", monospace; font-size: .7rem; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--pine);
+}
+.tier-band.b2 .txt { color: var(--ochre); }
+.tier-band.b3 .txt { color: var(--muted); }
+
+/* ---------- phase banner ---------- */
+
+.phase {
+    display: flex; align-items: baseline; gap: var(--s3); flex-wrap: wrap;
+    margin: var(--s6) 0 var(--s4); padding: var(--s2) var(--s3);
+    border-radius: 4px; background: var(--surface-2);
+    border-left: 4px solid var(--rule);
+}
+.phase.p1 { border-left-color: var(--brick); }
+.phase.p2 { border-left-color: var(--ochre); }
+.phase h3 { margin: 0; font-size: 1.05rem; }
+.phase .dl {
+    font-family: "JetBrains Mono", monospace; font-size: .72rem;
+    letter-spacing: .06em; color: var(--muted); margin-left: auto;
+}
+.phase.p1 .dl { color: var(--brick); font-weight: 700; }
+.phase.p2 .dl { color: var(--ochre); font-weight: 700; }
+@media (max-width: 34rem) { .phase .dl { margin-left: 0; } }
+
+/* ---------- projects ---------- */
+
+.proj { border-top: 2px solid var(--ink); padding-top: var(--s3); margin-bottom: var(--s5); }
+.proj.defer { border-top: 1px solid var(--rule); }
+.proj.defer h3 { color: var(--muted); }
+.proj-head {
+    display: flex; align-items: baseline; gap: var(--s3);
+    flex-wrap: wrap; margin-bottom: var(--s2);
+}
+.proj-head .pid {
+    font-family: "JetBrains Mono", monospace; font-weight: 700;
+    font-size: .8rem; color: var(--pine); letter-spacing: .06em;
+}
+.proj.defer .pid { color: var(--faint); }
+.proj-head h3 { margin: 0; font-size: 1.3rem; }
+.proj-head .when {
+    font-family: "JetBrains Mono", monospace; font-size: .7rem;
+    color: var(--faint); letter-spacing: .05em; margin-left: auto; white-space: nowrap;
+}
+.proj dl {
+    display: grid; grid-template-columns: max-content 1fr;
+    gap: var(--s1) var(--s3); margin: var(--s3) 0 0;
+    font-size: .92rem; align-items: baseline;
+}
+.proj dt {
+    font-family: "JetBrains Mono", monospace; font-size: .66rem;
+    text-transform: uppercase; letter-spacing: .1em;
+    color: var(--faint); padding-top: .25em;
+}
+.proj dd { margin: 0; }
+.proj dd ul { margin: 0; font-size: .95em; }
+
+@media (max-width: 34rem) {
+    .proj dl { grid-template-columns: 1fr; gap: var(--s1); }
+    .proj dt { margin-top: var(--s2); }
+    .proj-head .when { margin-left: 0; }
+}
+
+/* ---------- learning path disclosure ---------- */
+
+details.path {
+    margin-top: var(--s3);
+    border-top: 1px dashed var(--rule);
+}
+details.path summary {
+    cursor: pointer;
+    list-style: none;
+    font-family: "JetBrains Mono", monospace;
+    font-size: .68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .13em;
+    color: var(--pine);
+    padding: var(--s2) 0 0;
+    display: flex; align-items: center; gap: .6em;
+}
+details.path summary::-webkit-details-marker { display: none; }
+details.path summary::marker { content: ""; }
+details.path summary::before {
+    content: "▸"; display: inline-block;
+    transition: transform .15s ease; font-size: .9em;
+}
+details.path[open] summary::before { transform: rotate(90deg); }
+details.path summary:hover { color: var(--pine-lift); }
+details.path summary:focus-visible {
+    outline: 2px solid var(--pine-lift); outline-offset: 3px; border-radius: 2px;
+}
+.proj.defer details.path summary { color: var(--muted); }
+.path-body { padding: var(--s3) 0 var(--s2); }
+
+.lane { margin-bottom: var(--s4); }
+.lane:last-child { margin-bottom: 0; }
+.lane-label {
+    font-family: "JetBrains Mono", monospace; font-size: .64rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--faint); display: block; margin-bottom: var(--s2);
+    padding-bottom: var(--s1); border-bottom: 1px solid var(--rule-soft);
+}
+.lane > ul { margin: 0; font-size: .9rem; max-width: var(--measure); }
+.lane p { font-size: .9rem; margin-bottom: var(--s2); }
+.lane p:last-child { margin-bottom: 0; }
+
+ol.seq { list-style: none; padding: 0; margin: 0; max-width: none; display: grid; gap: var(--s2); }
+ol.seq > li {
+    display: grid; grid-template-columns: 1.5rem 2.6rem 1fr; gap: var(--s2);
+    margin: 0; font-size: .89rem; line-height: 1.45; align-items: start;
+}
+ol.seq .n {
+    font-family: "JetBrains Mono", monospace; font-size: .72rem; font-weight: 700;
+    color: var(--pine); padding-top: .2em; font-variant-numeric: tabular-nums;
+}
+ol.seq .t {
+    font-family: "JetBrains Mono", monospace; font-size: .68rem;
+    color: var(--faint); padding-top: .3em; text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+ol.seq b { color: var(--ink); font-weight: 600; }
+.ck {
+    display: block; margin-top: .3em; font-size: .93em;
+    color: var(--muted); font-style: italic;
+}
+.ck::before { content: "✓ "; color: var(--pine); font-style: normal; font-weight: 700; }
+@media (max-width: 32rem) {
+    ol.seq > li { grid-template-columns: 1.5rem 1fr; }
+    ol.seq .t { grid-column: 2; text-align: left; padding-top: 0; }
+    ol.seq > li > span:last-child { grid-column: 2; }
+}
+
+.gate {
+    background: var(--chip-gap-bg); color: var(--chip-gap-fg);
+    border-radius: 3px; padding: var(--s2) var(--s3);
+    font-size: .88rem; margin-bottom: var(--s3);
+}
+.gate b { color: inherit; font-weight: 700; }
+
+.expand-all {
+    font-family: "JetBrains Mono", monospace; font-size: .68rem;
+    text-transform: uppercase; letter-spacing: .1em;
+    background: var(--surface); color: var(--pine);
+    border: 1px solid var(--rule); border-radius: 3px;
+    padding: .45em .9em; cursor: pointer; margin-bottom: var(--s4);
+}
+.expand-all:hover { border-color: var(--pine); color: var(--pine-lift); }
+.expand-all:focus-visible { outline: 2px solid var(--pine-lift); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    details.path summary::before { transition: none; }
+}
+
+
+/* ---------- timeline ---------- */
+
+.timeline { display: grid; gap: 0; margin-bottom: var(--s4); }
+.tl-row {
+    display: grid; grid-template-columns: 9rem 1fr; gap: var(--s4);
+    padding: var(--s3) 0; border-bottom: 1px solid var(--rule-soft);
+}
+.tl-row:last-child { border-bottom: none; }
+.tl-when {
+    font-family: "JetBrains Mono", monospace; font-size: .76rem;
+    font-weight: 500; color: var(--ink); letter-spacing: .02em; line-height: 1.4;
+}
+.tl-when span { display: block; color: var(--faint); font-size: .68rem; font-weight: 400; margin-top: .2em; }
+.tl-body p { margin-bottom: var(--s1); }
+.tl-body p:last-child { margin-bottom: 0; }
+.tl-body .load {
+    font-family: "JetBrains Mono", monospace; font-size: .7rem;
+    color: var(--muted); letter-spacing: .03em;
+}
+.tl-row.hard { background: linear-gradient(90deg, var(--chip-gap-bg), transparent 60%); }
+.tl-row.hard .tl-when { color: var(--brick); }
+.tl-row.soft { background: linear-gradient(90deg, var(--chip-partial-bg), transparent 60%); }
+.tl-row.soft .tl-when { color: var(--ochre); }
+.tl-row.far .tl-when, .tl-row.far .tl-body { color: var(--muted); }
+
+@media (max-width: 40rem) { .tl-row { grid-template-columns: 1fr; gap: var(--s1); } }
+
+/* ---------- cut list ---------- */
+
+.cut { background: var(--surface-2); border-radius: 4px; padding: var(--s3) var(--s4); }
+.cut ul { columns: 2; column-gap: var(--s4); margin-bottom: 0; max-width: none; }
+.cut li { break-inside: avoid; font-size: .92rem; }
+@media (max-width: 36rem) { .cut ul { columns: 1; } }
+
+footer {
+    margin-top: var(--s7); padding-top: var(--s3);
+    border-top: 1px solid var(--rule);
+    font-family: "JetBrains Mono", monospace;
+    font-size: .72rem; color: var(--faint); letter-spacing: .04em;
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- rev. 4 additions ---------- */
+
+:root { --tabular: tabular-nums; }
+
+.wrap { padding-block: 0; }
+
+/* Status panel */
+.standing {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-top: 3px solid var(--pine); border-radius: 4px;
+    box-shadow: var(--shadow);
+    padding: var(--s4); margin: 0 0 var(--s4);
+}
+.standing-head {
+    display: flex; align-items: baseline; flex-wrap: wrap;
+    gap: var(--s2) var(--s3); margin-bottom: var(--s3);
+}
+.standing-head h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.6rem); }
+.standing-head .asof {
+    font-family: "JetBrains Mono", monospace; font-size: .7rem;
+    color: var(--faint); letter-spacing: .05em; margin-left: auto;
+}
+.standing-grid {
+    display: grid; gap: var(--s4);
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+}
+.standing-grid > div { min-width: 0; }
+.eyebrow {
+    font-family: "JetBrains Mono", monospace; font-size: .64rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--pine); display: block; margin-bottom: var(--s2);
+    padding-bottom: var(--s1); border-bottom: 1px solid var(--rule-soft);
+}
+.eyebrow.warn { color: var(--brick); }
+.active-item h3 { margin-bottom: var(--s1); }
+.active-item h3 a { color: var(--ink); text-decoration: none; }
+.active-item h3 a:hover { color: var(--pine); text-decoration: underline; }
+.active-item p { font-size: .93rem; margin-bottom: var(--s2); }
+.active-item .costline {
+    font-size: .88rem; color: var(--ink-2);
+    background: var(--chip-partial-bg); border-radius: 3px;
+    padding: var(--s2) var(--s3); margin: var(--s2) 0 0;
+}
+.active-item .costline b { color: var(--chip-partial-fg); }
+
+ul.dates { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); max-width: none; }
+ul.dates li {
+    display: grid; grid-template-columns: 5.2rem 1fr; gap: var(--s2);
+    margin: 0; font-size: .9rem; line-height: 1.4;
+}
+ul.dates .d {
+    font-family: "JetBrains Mono", monospace; font-size: .74rem;
+    color: var(--ink); font-weight: 500; padding-top: .12em;
+    font-variant-numeric: tabular-nums;
+}
+ul.dates li.hard .d { color: var(--brick); font-weight: 700; }
+
+ul.status { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: var(--s2); max-width: none; }
+ul.status:last-child { margin-bottom: 0; }
+ul.status li {
+    display: grid; grid-template-columns: 5.4rem 1fr; gap: var(--s2);
+    margin: 0; font-size: .88rem; line-height: 1.45; align-items: start;
+}
+ul.status .chip { justify-self: start; margin-top: .15em; }
+
+/* timeline states */
+.tl-row.current { background: linear-gradient(90deg, var(--chip-have-bg), transparent 60%); }
+.tl-row.current .tl-when { color: var(--pine); font-weight: 700; }
+.tl-row.past .tl-when, .tl-row.past .tl-body { color: var(--faint); }
+.tl-row.past .tl-body strong { color: var(--muted); }
+.tl-row { padding-inline: var(--s2); }
+
+/* small tables inside cards */
+.tw.inset { margin: var(--s3) 0 0; }
+.tw.inset table { min-width: 28rem; }
+td.num { font-family: "JetBrains Mono", monospace; font-size: .78rem; color: var(--muted); white-space: nowrap; }
+td a { text-decoration: none; }
+td a:hover { text-decoration: underline; }
+
+.note {
+    font-size: .86rem; color: var(--muted); margin-top: var(--s2);
+}
+
+.conflict {
+    background: var(--chip-gap-bg); color: var(--chip-gap-fg);
+    border-radius: 3px; padding: var(--s2) var(--s3);
+    font-size: .88rem; line-height: 1.5;
+}
+.conflict b { color: inherit; font-weight: 700; }
+
+.proj { scroll-margin-top: .5rem; }
+.tl-body, .tl-when, .proj, .proj dd, .track, .led { min-width: 0; }
+.tw { max-width: 100%; }
+
+.track .read {
+    font-size: .86rem; color: var(--muted); margin: var(--s3) 0 0;
+    padding-top: var(--s2); border-top: 1px dashed var(--rule);
+}
+.track .read b {
+    font-family: "JetBrains Mono", monospace; font-size: .64rem;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--pine);
+    margin-right: .5em; font-weight: 700;
+}
+.track.muted-card .read b { color: var(--muted); }
+
+/* ---------- rev. 5 additions ---------- */
+h3.subhead { margin: var(--s5) 0 var(--s2); }
+td .note { display: block; margin: 0; font-size: .78rem; }
+.shelf > summary {
+    cursor: pointer; list-style: none;
+    font-family: "JetBrains Mono", monospace; font-size: .68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .13em; color: var(--muted);
+    display: flex; align-items: center; gap: .6em; padding: var(--s2) 0;
+}
+.shelf > summary::-webkit-details-marker { display: none; }
+.shelf > summary::marker { content: ""; }
+.shelf > summary::before { content: "▸"; display: inline-block; transition: transform .15s ease; }
+.shelf[open] > summary::before { transform: rotate(90deg); }
+.shelf > summary:hover { color: var(--pine); }
+.shelf > summary:focus-visible { outline: 2px solid var(--pine-lift); outline-offset: 3px; border-radius: 2px; }
+.shelf .proj { opacity: .85; }
+
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+    <span class="kicker">Data Science Roadmap · James Skowronek</span>
+    <h1>Data Science Project Roadmap</h1>
+    <p class="standfirst">You learned tabular supervised learning. Your next work is text classification and evaluation, on a research project that is now your main commitment. This page plans it against the hours you actually have.</p>
+    <div class="meta-row">
+        <span>Rev. <b>5</b> — research-first; hours budget</span>
+        <span>Updated <b>2026-10-13</b></span>
+        <span>Soft <b>Mar 31 or May 31 2027</b></span>
+    </div>
+</header>
+
+<!-- ============ NOW ============ -->
+<section id="now" class="standing" aria-labelledby="now-title">
+    <div class="standing-head">
+        <h2 id="now-title">Where things stand</h2>
+        <span class="asof">as of 2026-10-13</span>
+    </div>
+
+    <div class="standing-grid">
+        <div class="active-item">
+            <span class="eyebrow">Active now</span>
+            <h3><a href="#r1">R1 · fetch, clean, then label</a></h3>
+            <p>Oct 14 → about late November: roughly 22 h at 4–5 h a week. Nothing has been built yet.</p>
+            <p>First <code>docs/plans/r1-arctic-fetch.md</code> (~11 h, confirmed Sep 29), which replaces Block 1. Then Blocks 2–7 of <code>week-03-r1-pilot.md</code> (~11 h, still a draft).</p>
+            <p class="costline"><b>Start here:</b> the fetch plan's Step 0 is reviewing the four Sep 29 log entries. Settle the usernames-in-text question before Step 11, the real runs.</p>
+        </div>
+
+        <div>
+            <span class="eyebrow">Next dates</span>
+            <ul class="dates">
+                <li><span class="d">Late Nov</span><span>R1 verdict in the log. Pick the deadline version (<a href="#versions">see 01</a>)</span></li>
+                <li><span class="d">Before R2</span><span>Log corpus scope and the stack</span></li>
+                <li class="hard"><span class="d">Dec 19</span><span>Winter break starts: ~25 h a week, your biggest block so far</span></li>
+                <li><span class="d">Before R3</span><span>Fill in the hard rule 1 numbers</span></li>
+                <li class="hard"><span class="d">Jan 5–23</span><span>Winter Term evenings: ~35 h a week, except the Anguilla week</span></li>
+            </ul>
+        </div>
+
+        <div>
+            <span class="eyebrow">Changed since rev. 4</span>
+            <ul class="status">
+                <li><span class="chip partial">Logged</span><span>Sep 29: the browser downloads drop records (~0.3% in a sample), so all four months are re-fetched by an API script</span></li>
+                <li><span class="chip partial">Logged</span><span>Sep 29: authors pseudonymized (HMAC-SHA256, 16 hex characters); only a cleaned Parquet corpus is stored. Resolves the raw-file username question</span></li>
+                <li><span class="chip have">Done</span><span>Oct 13 prior-work scan: no direct competitor found. Claude's searching and reading; you haven't read the sources</span></li>
+                <li><span class="chip have">Done</span><span>Ruths / Margolin follow-up sent. No reply yet</span></li>
+                <li><span class="chip have">Changed</span><span>Alumni app shelved. Winter Term is another class; the project gets evenings only</span></li>
+            </ul>
+            <p class="note">"Logged" entries are drafted but not yet reviewed by you.</p>
+        </div>
+
+        <div>
+            <span class="eyebrow warn">Open and blocking</span>
+            <ul class="status">
+                <li><span class="chip gap">Review</span><span>The four Sep 29 entries. Fetch plan Step 0 needs this before any code runs</span></li>
+                <li><span class="chip gap">Pending</span><span>Usernames inside comment text (rule 4). Before fetch Step 11, since masking would change the cleaning rules</span></li>
+                <li><span class="chip gap">Unread</span><span>PNAS Nexus pgad018 and "Why They Link". Kill criterion 4, read in Block 2</span></li>
+                <li><span class="chip gap">Pending</span><span>Hard rule 1 numbers: κ gate and Correction-class floor. Before R3</span></li>
+                <li><span class="chip gap">Open</span><span>Corpus scope and the stack. Both gate R2</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<nav class="toc" aria-label="Contents">
+    <ol>
+        <li><a href="#timeline">Hours and timeline</a></li>
+        <li><a href="#items">Work items</a></li>
+        <li><a href="#skills">Skills and drills</a></li>
+        <li><a href="#scope">Out of scope</a></li>
+    </ol>
+</nav>
+
+<div class="doc-controls">
+    <button class="expand-all" type="button" id="toggleSections" aria-expanded="false">Expand all sections</button>
+</div>
+
+<!-- ============ 01 ============ -->
+<section id="timeline">
+    <details class="sec" open>
+    <summary class="sec-head"><span class="num">01</span><h2>Hours and timeline</h2></summary>
+
+    <p>One active project, one speculative pair, one shelved app. No hard deadlines. The plan below runs on your own hour estimates from Oct 13.</p>
+
+    <div class="ledger">
+        <div class="led r1">
+            <div class="led-head">
+                <span class="rank">1</span>
+                <h3>Partisan Persistence</h3>
+                <span class="pri now">Main project</span>
+                <span class="when">Soft · Mar 31 or May 31 2027</span>
+            </div>
+            <p class="skills"><strong>Direction (adopted 2026-09-27):</strong> automatically classify the <em>function</em> of a fact-check citation on Reddit, using the six-category cascade from Parekh, Margolin &amp; Ruths (2020), with data from Arctic Shift. <strong>Instrument-primary</strong>: the result is a classifier's κ against human labels, reported beside their 0.62 human–human κ.</p>
+            <p class="skills"><strong>DS content:</strong> streaming fetch and cleaning into Parquet · corpus reconstruction (scope still open) · <strong>multiclass text classification</strong> on a cascade · <strong>fine-tuned encoders vs zero-shot LLMs</strong> · macro-F1 under class imbalance · codebook design and annotation · <strong>unsupervised clustering</strong> for part (b), with the risk that clusters recover topic rather than function</p>
+        </div>
+
+        <div class="led r3">
+            <div class="led-head">
+                <span class="rank">2</span>
+                <h3>Paper → Question · Founder Game</h3>
+                <span class="pri later">Speculative</span>
+                <span class="when">~Oct 2027 · no commitment</span>
+            </div>
+            <p class="skills"><strong>DS content:</strong> entity resolution / author disambiguation · OpenAlex ETL at 480M works · grounded summarization with measured faithfulness · LLM-as-judge rubric design, consistency, golden sets · stochastic simulation and property-based testing · product analytics. <em>Skills here are deferred until one of these is actually committed to.</em></p>
+        </div>
+
+        <div class="led r3">
+            <div class="led-head">
+                <span class="rank">—</span>
+                <h3>Alumni Introductions</h3>
+                <span class="pri later">Shelved Oct 13</span>
+                <span class="when">CAC deadline dropped</span>
+            </div>
+            <p class="skills">Not started, and not enough time before Oct 26 next to the research. A1–A5 are kept under <a href="#shelved">Work items → Shelved</a> with their learning paths, in case you pick it up again.</p>
+        </div>
+    </div>
+
+    <h3 class="subhead">Hours you have</h3>
+    <div class="tw">
+    <table>
+        <thead><tr><th>Period</th><th>Per week</th><th>Total</th><th>What goes in it</th></tr></thead>
+        <tbody>
+            <tr><td>Oct 14 – Dec 18 <span class="note">term</span></td><td class="num">4–5 h</td><td class="num">~40–45 h</td><td><a href="#r1">R1</a> (~22 h), then R2's gate entries and the start of <a href="#r2">R2</a></td></tr>
+            <tr><td>Dec 19 – Jan 4 <span class="note">break</span></td><td class="num">~25 h</td><td class="num">~60 h</td><td>Most of R2. R3 drills. Labeling sittings if no labels arrive</td></tr>
+            <tr><td>Jan 5 – 23 <span class="note">Winter Term</span></td><td class="num">~35 h</td><td class="num">~70 h</td><td><a href="#r3">R3</a>, in the evenings. Two weeks; the Anguilla week is ~0</td></tr>
+            <tr><td>Jan 24 – Mar 31 <span class="note">term</span></td><td class="num">4–5 h</td><td class="num">~40–45 h</td><td>Writing, plus R4 if it fits (version A)</td></tr>
+            <tr><td>Apr 1 – May 31 <span class="note">term</span></td><td class="num">4–5 h</td><td class="num">~35–45 h</td><td>Version B only: R4 and more writing time</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p class="note">About 130 of the ~215 hours before April fall in the five weeks from Dec 19 to Jan 23. If you need more, break can stretch toward ~35 h a week (~85 h).</p>
+
+    <h3 class="subhead">Work left</h3>
+    <div class="tw">
+    <table>
+        <thead><tr><th>Item</th><th>Estimate</th><th>Basis</th></tr></thead>
+        <tbody>
+            <tr><td><a href="#r1">R1</a> fetch and clean</td><td class="num">~11 h</td><td><code>r1-arctic-fetch.md</code>, plus two unattended nights</td></tr>
+            <tr><td><a href="#r1">R1</a> Blocks 2–7</td><td class="num">~11 h</td><td><code>week-03-r1-pilot.md</code></td></tr>
+            <tr><td><a href="#r2">R2</a> corpus at scale</td><td class="num">30–40 h</td><td>~20 h roadmap × first-attempt multiplier</td></tr>
+            <tr><td>Your own labels, if none arrive</td><td class="num">12–20 h</td><td>~600 items at 30–60 s, per <code>direction.md</code>. R1 measures your real rate</td></tr>
+            <tr><td><a href="#r3">R3</a> classifier</td><td class="num">40–50 h</td><td>~25 h roadmap × multiplier</td></tr>
+            <tr><td><a href="#r4">R4</a> inductive typology</td><td class="num">30–40 h</td><td>~20 h roadmap × multiplier</td></tr>
+            <tr><td>Writing the paper</td><td class="num">30–40 h</td><td>A rough guess; nothing in the repo estimates it yet</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3 class="subhead" id="versions">Two versions of the soft deadline</h3>
+    <div class="tw">
+    <table>
+        <thead><tr><th></th><th>A · Mar 31 2027</th><th>B · May 31 2027</th></tr></thead>
+        <tbody>
+            <tr><td>Hours available</td><td>~215 h</td><td>~255 h</td></tr>
+            <tr><td>Scope</td><td>Part (a) complete: corpus, all three classifier arms, κ against 0.62. R4 only if R2 and R3 come in under estimate</td><td>Part (a) complete, plus R4</td></tr>
+            <tr><td>Fit on paper</td><td>R1–R3 plus labels (~100–135 h) fit before Jan 23 with ~40–70 h spare. Writing gets ~40–45 h at 4–5 h a week</td><td>Adds ~40 h after March for R4 or writing</td></tr>
+            <tr><td>Risk</td><td>No room for another slip the size of R1's. If one happens, fall back to the safe band: bounded corpus plus a TF-IDF baseline</td><td>A longer tail at 4–5 h a week, when momentum is hardest to keep</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p class="note">A suggestion, not a decision: choose at the R1 verdict. If R1 took more than ~30 h against its ~22 h estimate, the later estimates are probably low too, so pick B.</p>
+
+    <div class="timeline">
+        <div class="tl-row past">
+            <div class="tl-when">Sep 27 – Oct 13<span>done</span></div>
+            <div class="tl-body">
+                <p>Browser downloads of r/politics Sept–Dec 2016, found to drop records. <strong>Fetch-and-clean plan</strong> and four log entries (Sep 29). Hard rule 1 rewrite logged as pending (Sep 28). Prior-work scan (Oct 13). Ruths/Margolin follow-up sent. Alumni app shelved; Winter Term independent course not taken.</p>
+            </div>
+        </div>
+        <div class="tl-row current">
+            <div class="tl-when">Oct 14 – Dec 18<span>now · 4–5 h/wk</span></div>
+            <div class="tl-body">
+                <p><a href="#r1"><strong>R1</strong></a>: review the Sep 29 entries, build and run the fetch script, then Blocks 2–7. Verdict around late November. Then log corpus scope and the stack, and start <a href="#r2"><strong>R2</strong></a> on a bounded slice.</p>
+                <p class="load">At this pace, one skipped week costs about a quarter of a month's progress.</p>
+            </div>
+        </div>
+        <div class="tl-row soft">
+            <div class="tl-when">Dec 19 – Jan 4<span>break · ~25 h/wk</span></div>
+            <div class="tl-body">
+                <p>Most of R2. Do the R3 drills (Imbalance lab, Smallest possible fine-tune). If no labels have arrived, label in 30–45 minute sittings. Fill in the hard rule 1 numbers before R3 starts.</p>
+            </div>
+        </div>
+        <div class="tl-row soft">
+            <div class="tl-when">Jan 5 – 23<span>Winter Term · evenings</span></div>
+            <div class="tl-body">
+                <p><a href="#r3"><strong>R3 classifier</strong></a> in about 70 evening hours over two weeks. The glassworking class has the daytime, and the Anguilla week is off.</p>
+                <p class="load">Go in with R2 finished. Otherwise these evenings go to the corpus.</p>
+            </div>
+        </div>
+        <div class="tl-row soft">
+            <div class="tl-when">Jan 24 – Mar 31<span>term · 4–5 h/wk</span></div>
+            <div class="tl-body">
+                <p><strong>Version A:</strong> the write-up, plus <a href="#r4">R4</a> only if it was started in the Winter Term slack. <strong>Version B:</strong> R4, then writing.</p>
+            </div>
+        </div>
+        <div class="tl-row soft">
+            <div class="tl-when">Apr – May<span>version B only</span></div>
+            <div class="tl-body">
+                <p>Finish the write-up. Reserve the last three weeks for writing, not modeling.</p>
+            </div>
+        </div>
+        <div class="tl-row far">
+            <div class="tl-when">Later in 2027<span>open</span></div>
+            <div class="tl-body">
+                <p><strong>F1</strong> and <strong>F2</strong> if you want them. Revisit <strong>D1–D3</strong> only if Paper→Question or Founder Game moves from idea to commitment, and the Alumni app only if you choose to revive it. Decide those on purpose, not by drift.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="callout urgent">
+        <span class="label">The failure mode</span>
+        <p>The risk now is pace, not competing projects. The last two plans delivered about 2.5 hours each of 19.5 and 23.5 planned, and R1 has slipped two weeks. <strong>Most of the year's project hours sit in the five weeks from Dec 19 to Jan 23.</strong> Walk into them with R1 done and R2's decisions logged, or those weeks go to decisions and downloads instead of models.</p>
+    </div>
+    </details>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="items">
+    <details class="sec">
+    <summary class="sec-head"><span class="num">02</span><h2>Work items</h2></summary>
+
+    <p>Every piece of work on this page. Phase 1 is the research, where the practice and the deliverable are the same thing. Phase 2 is foundations and deferred work. The shelved app items are at the bottom. Each card has its timing, what gates it, when it's done, and a learning path. Drills are named here and described in <a href="#skills">Skills and drills</a>.</p>
+
+    <button class="expand-all" type="button" id="toggleAll" aria-expanded="false">Open all learning paths</button>
+
+    <div class="phase p2">
+        <h3>Phase 1 — the research</h3>
+        <span class="dl">Soft · Mar 31 or May 31 2027</span>
+    </div>
+
+    <div class="proj" id="r1">
+        <div class="proj-head"><span class="pid">R1</span><h3>The de-risking pilot</h3><span class="pri now">Active</span><span class="when">Oct 14 → late Nov · ~22 h</span></div>
+        <p>The go/no-go for the research. Build a clean corpus of r/politics, Sept–Dec 2016 (Parekh's exact window), label about 100 target–snope pairs against the published codebook, and run a zero-shot LLM on the same items. It tests four kill criteria before 100+ hours are committed.</p>
+        <dl>
+            <dt>Status</dt><dd>Nothing built yet. The browser downloads in <code>data/raw/</code> drop records, so <code>r1-arctic-fetch.md</code> (confirmed Sep 29) replaces Block 1 with an API script that stores only cleaned, author-hashed Parquet. Blocks 2–7 of <code>week-03-r1-pilot.md</code> follow; that plan is still a draft</dd>
+            <dt>Estimate</dt><dd>~11 h for fetch and clean, plus two unattended nights; ~11 h for Blocks 2–7. About five weeks at 4–5 h a week</dd>
+            <dt>Before code</dt><dd>Review the four Sep 29 log entries (fetch plan Step 0) and back up the hash key</dd>
+            <dt>Before real runs</dt><dd>Decide the usernames-in-text PENDING. Masking <code>/u/name</code> would change the cleaning rules, which become permanent once the raw pulls are deleted</dd>
+            <dt>Done when</dt><dd><code>docs/r1/results.md</code> marks all four criteria met or not met, and a dated log entry says the direction stands or is reopened. Pick the deadline version then (<a href="#versions">see 01</a>)</dd>
+        </dl>
+
+        <div class="tw inset">
+        <table>
+            <thead><tr><th>#</th><th>Kill criterion</th><th>Triggers if</th></tr></thead>
+            <tbody>
+                <tr><td class="num">1a</td><td>Snope count, r/politics Sept–Dec 2016</td><td>More than 20% off Parekh's r/politics count</td></tr>
+                <tr><td class="num">1b</td><td>Targets recoverable in the sample</td><td>Under 80% (parent missing, <code>[deleted]</code>, or <code>[removed]</code>)</td></tr>
+                <tr><td class="num">2</td><td>Your labeling speed</td><td>Median over 3 min/item after the first 25</td></tr>
+                <tr><td class="num">3</td><td>Zero-shot ceiling</td><td>Zero-shot κ ≥ 0.62 against your labels</td></tr>
+                <tr><td class="num">4</td><td>Prior work</td><td>pgad018 or "Why They Link" already classifies fact-check-citation function at scale. The Oct 13 scan found nothing; those two are still unread</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="note">Meeting a criterion doesn't reverse the direction automatically. It forces a new log entry before any R2 work, weighing three options: reshape within this direction, the X fallback, or another question from the starred-opportunities review.</p>
+
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Drill first:</strong> Bigger than RAM (2h) before the fetch script, and κ by hand (1h) before Block 6</li>
+                        <li><strong>Read:</strong> the fetch plan's "API facts" and "Design" sections. Both <code>after</code> and <code>before</code> are exclusive, which is what dropped records in the browser tool</li>
+                        <li><strong>The code is yours.</strong> The fetch plan gives signatures, rules, and tests, not implementations</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">5h</span><span><b>Fetch core</b> (fetch plan Steps 0–6): chunk constants, the overlap-by-one-second cursor, rate limits and retries, checkpointing, <code>fetch_chunk</code> against a fake API, and the CLI.<span class="ck">Resume tests pass against the fake API</span></span></li>
+                        <li><span class="n">2</span><span class="t">1.25h</span><span><b>Match test</b> (Steps 7–8). Nothing runs overnight until it passes.<span class="ck">Every browser-tool id is in the script's set, and every extra id is confirmed alone</span></span></li>
+                        <li><span class="n">3</span><span class="t">3.5h</span><span><b>Cleaning core and Parquet</b> (Steps 9–10): <code>hash_author</code>, the field rules, writing, and row-by-row verification against the raw pull.<span class="ck">A month goes from API to verified Parquet with one command</span></span></li>
+                        <li><span class="n">4</span><span class="t">1.25h</span><span><b>Real runs and checks</b> (Steps 11–12), over two nights. Then delete the old browser files and write the manifest.<span class="ck">Four months of posts and comments in <code>data/corpus/</code>, with provenance files</span></span></li>
+                        <li><span class="n">5</span><span class="t">3h</span><span><b>Read pgad018, "Why They Link", and Parekh's codebook</b> (Block 2). Write <code>docs/r1/codebook.md</code> in your own words.<span class="ck">Criterion 4 answered, and you know which published count is r/politics</span></span></li>
+                        <li><span class="n">6</span><span class="t">3.5h</span><span><b>Snope extraction, replication count, targets, and the ~100-pair sample</b> (Blocks 3–4), reading the Parquet corpus.<span class="ck">Criteria 1a and 1b measured</span></span></li>
+                        <li><span class="n">7</span><span class="t">3.5h</span><span><b>Label the pairs, timed, then run zero-shot</b> (Blocks 5–6). Freeze the prompt, model, and date before looking at κ.<span class="ck">Criteria 2 and 3 measured</span></span></li>
+                        <li><span class="n">8</span><span class="t">1h</span><span><b>Verdict and log entry</b> (Block 7).<span class="ck">A dated decision in the repo, not a vibe</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>If your snope count doesn't resemble Parekh's, that gap is the most important result of the pilot, not a bug to tune away. arXiv:2606.04274's methods section is the closest published protocol for the zero-shot comparison. If you change the prompt after seeing κ, it stops being zero-shot. If the Arctic Shift server times out, the fetch plan's decision rules say when to slow down and when to stop.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="proj" id="r2">
+        <div class="proj-head"><span class="pid">R2</span><h3>Corpus reconstruction at scale</h3><span class="when">late Nov → break · ~30–40 h</span></div>
+        <p>Scale R1's extraction from 100 pairs to a full corpus: streaming, chunked, idempotent, and re-runnable, with the full reporterslab.org fact-check site list. How big is still open. Full Reddit comment history is multiple terabytes compressed; per-subreddit Arctic Shift extracts are the version that fits one laptop.</p>
+        <dl>
+            <dt>Gated by</dt><dd>
+                <ul>
+                    <li>The R1 verdict entry</li>
+                    <li>Corpus scope: a bounded community set, or all of Reddit 2005–2025</li>
+                    <li>The stack entry (see R3), if R2's output format depends on it</li>
+                </ul>
+            </dd>
+            <dt>Forces</dt><dd>Compressed JSONL streaming, Parquet, URL extraction at scale, thread-structure reconstruction, deduplication, sampling</dd>
+            <dt>Done when</dt><dd>A reproducible pipeline producing a documented corpus with counts by year and community, and the pipeline re-runs cleanly from scratch</dd>
+        </dl>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Drill first, both of them:</strong> Bigger than RAM (2h) and Idempotency assertion (2h), before writing a line of pipeline code. A pipeline that dies at hour six and can't resume will cost you a week</li>
+                        <li><strong>Carries over from R1:</strong> <code>arctic_fetch.py</code>, <code>arctic_clean.py</code>, and the snope extraction. The month-by-month Parquet layout already scales; what grows is the number of chunks and the size of the site list</li>
+                        <li><strong>Read:</strong> Arctic Shift docs on file layout and field schemas. Filter only on <code>created_utc</code> (hard rule 6)</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">2h</span><span><b>Pull the reporterslab.org site list</b> and build the URL matcher.<span class="ck">Catches the sites Parekh dropped for appearing under 30 times in four months</span></span></li>
+                        <li><span class="n">2</span><span class="t">4h</span><span><b>Streaming extraction over one year</b> as a pilot slice.<span class="ck">Memory usage stays flat rather than growing with input size</span></span></li>
+                        <li><span class="n">3</span><span class="t">2h</span><span><b>Thread-structure reconstruction</b>: link each snope comment to the target it responds to.<span class="ck">Parent resolution handles both threaded replies and top-level comments</span></span></li>
+                        <li><span class="n">4</span><span class="t">3h</span><span><b>Scale to the chosen scope</b>, writing intermediate Parquet per year.<span class="ck">Any single year can be re-run in isolation without touching the others</span></span></li>
+                        <li><span class="n">5</span><span class="t">2h</span><span><b>Deduplication and idempotency assertions.</b><span class="ck">A second full run produces identical counts and checksums</span></span></li>
+                        <li><span class="n">6</span><span class="t">2h</span><span><b>Corpus report</b>: counts by year, community, and fact-check site.<span class="ck">Numbers in a form you could put straight into a paper</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>Checkpoint aggressively. Write per-year outputs so a crash costs one year, not the run. If throughput is the problem, profile before optimizing; the bottleneck is usually decompression or regex, and only one of those is worth tuning.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="proj" id="r3">
+        <div class="proj-head"><span class="pid">R3</span><h3>Classifier: baseline → fine-tuned → zero-shot</h3><span class="when">Winter Term evenings · ~40–50 h</span></div>
+        <p>Three arms in escalating order on the six-category cascade: TF-IDF + logistic regression, fine-tuned DistilBERT then RoBERTa, and a zero-shot LLM. Report macro-F1 and per-class F1, and report model–human κ beside the 0.62 human–human κ. Under the instrument-primary decision, this table is the paper's headline result.</p>
+        <dl>
+            <dt>Gated by</dt><dd>
+                <ul>
+                    <li><strong>Labels.</strong> Either Ruths/Margolin share the 2,125 (email sent Sep 25, follow-up sent, no reply as of Oct 13), or you annotate about 600 items yourself, roughly 12–20 h</li>
+                    <li><strong>The stack.</strong> The old spaCy + mpnet/FAISS + DeBERTa-NLI stack was built for claim matching. This is classification, so it needs its own log entry once R1 shows what the task needs</li>
+                </ul>
+            </dd>
+            <dt>Template</dt><dd>arXiv:2606.04274 (fine-tuned RoBERTa 0.62 macro-F1 vs 0.50 zero-shot on a related Reddit task) is the design to follow and a citable baseline</dd>
+            <dt>Done when</dt><dd>Three-plus arms in one table, a confusion matrix, and a written error analysis naming the two hardest categories and why. <strong>A model at 0.6–0.7 κ is at ceiling, not failing</strong></dd>
+        </dl>
+        <div class="conflict"><b>Pending, before R3.</b> Hard rule 1's ≥90% precision bar came from the old claim-matching design. A PENDING entry (2026-09-28) replaces it with two gates on a 300+ item held-out set: model–human κ ≥ ___, and precision ≥ ___ and recall ≥ ___ on the Correction class. Fill in the numbers before R3 runs, so the gate can't be fitted to whatever the model scores.</div>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Drill first, all three:</strong> Imbalance lab (2.5h), Read the model's mind (1h), Smallest possible fine-tune (3h). Break the training loop on a throwaway task rather than on your only corpus</li>
+                        <li><strong>Read:</strong> HuggingFace NLP Course chapters 1–3, the fine-tuning path, not the theory</li>
+                        <li><strong>Compute isn't a constraint:</strong> a base-size encoder on a few thousand examples runs on free Colab</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">2h</span><span><b>Fixed splits, stratified by category.</b> Hold out a test set you do not touch until step 6.<span class="ck">Split code is committed and deterministic, so anyone can reproduce your numbers</span></span></li>
+                        <li><span class="n">2</span><span class="t">2h</span><span><b>TF-IDF + logistic regression.</b> Report macro-F1 and per-class F1.<span class="ck">The baseline number exists <em>before</em> any transformer does</span></span></li>
+                        <li><span class="n">3</span><span class="t">1h</span><span><b>Inspect top coefficients per class.</b><span class="ck">Data-quality problems and label leakage surface here, for one hour of effort</span></span></li>
+                        <li><span class="n">4</span><span class="t">4h</span><span><b>Fine-tune DistilBERT, then RoBERTa.</b><span class="ck">They beat the baseline or they don't, and "they don't" is a publishable finding</span></span></li>
+                        <li><span class="n">5</span><span class="t">2h</span><span><b>Zero-shot LLM arm</b> on the identical test set.</span></li>
+                        <li><span class="n">6</span><span class="t">2h</span><span><b>Convert model–human agreement to κ</b> and report it beside the 0.62 human–human κ.<span class="ck">You compare κ with κ, not κ with their macro-F1, which shares the number 0.62 by coincidence</span></span></li>
+                        <li><span class="n">7</span><span class="t">3h</span><span><b>Read 50 errors</b> and write the taxonomy.<span class="ck">Two hardest categories named, with reasons a reviewer would accept</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>If fine-tuning underperforms TF-IDF, suspect your split or your label noise before your model. About 2,025 of the 2,125 original labels were single-coded, so the ceiling may be the data, not the architecture.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="proj" id="r4">
+        <div class="proj-head"><span class="pid">R4</span><h3>Inductive typology from clusters</h3><span class="pri later">Version B</span><span class="when">after R3 · ~30–40 h</span></div>
+        <p>Part (b). In version A it happens only if R2 and R3 leave slack before Jan 23. Cluster the Unspecified items, derive candidate categories, write a new codebook, and run a fresh inter-annotator agreement study on it. The deliverable is the κ comparison, not the clusters.</p>
+        <dl>
+            <dt>Input</dt><dd>The ~960 Unspecified items are Parekh's. You have them only if Ruths/Margolin share their labels. Otherwise R4 starts from your own Unspecified labels, which will be far fewer</dd>
+            <dt>The hazard</dt><dd>Clusters may split by topic rather than function. Build the test that tells them apart <em>before</em> interpreting any cluster. LLM inductive coding is documented at only 31% code match with humans</dd>
+            <dt>Forces</dt><dd>k-means, HDBSCAN, UMAP, silhouette, BERTopic, cluster validity, and a second round of codebook design</dd>
+            <dt>Done when</dt><dd>A new codebook with a measured κ, stated against 0.62. <strong>This claim is allowed to fail. That's what makes it a result</strong></dd>
+        </dl>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="gate"><b>The topic trap, staged (3h) is non-negotiable and comes first.</b> This project's central risk is that clusters split by subject matter rather than by conversational function: "tidy and meaningless," in your own words. Meet that failure on synthetic data where you control the answer, before you have any investment in the real clusters looking good.</div>
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Clustering is self-study now.</strong> Read ISLR chapter 12, then do UMAP lies too (90m) and k is ambiguous (2h)</li>
+                        <li><strong>Read:</strong> arXiv:2404.12259 (LLooM), an actual concept-induction method. Then the Penn State inductive/deductive coding paper for the 31%-match failure mode</li>
+                        <li><strong>Carries over from R1:</strong> codebook-writing experience. This time you write one from scratch rather than applying someone else's</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">2h</span><span><b>Embed the Unspecified items</b>, cluster with both k-means and HDBSCAN.</span></li>
+                        <li><span class="n">2</span><span class="t">3h</span><span><b>Run the topic-vs-function test before reading any cluster contents.</b><span class="ck">You know which dimension you recovered. If it's topic, stop and rethink</span></span></li>
+                        <li><span class="n">3</span><span class="t">3h</span><span><b>Read samples from each cluster</b> and name candidate categories.</span></li>
+                        <li><span class="n">4</span><span class="t">3h</span><span><b>Write the new codebook</b> with worked examples.</span></li>
+                        <li><span class="n">5</span><span class="t">4h</span><span><b>Fresh inter-annotator study</b>: you and a second annotator, on fresh items, compute κ.<span class="ck">Fresh items, not the ones the clusters were derived from</span></span></li>
+                        <li><span class="n">6</span><span class="t">2h</span><span><b>Compare against 0.62 and write it up honestly.</b><span class="ck">A failed claim is stated as a failed claim, which is still a result</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>If clusters recover topic, try clustering <em>within</em> a single topic to hold subject matter fixed, or embed only the structural part of each comment. If neither works, the honest write-up is that the Unspecified category resists inductive separation. That's a finding about the construct, and it answers the question Parekh et al. left open.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="phase">
+        <h3>Phase 2 — foundations and deferred work</h3>
+        <span class="dl">Opportunistic · no deadline</span>
+    </div>
+
+    <div class="proj defer" id="f1">
+        <div class="proj-head"><span class="pid">F1</span><h3>Exploratory analysis, written up</h3><span class="when">optional · ~14 h</span></div>
+        <p>No modeling. Rowing telemetry — your own data, a domain you know. Every figure answers a question stated above it and carries a written finding below it. 12–18 figures, three surprising findings, two documented data-quality problems.</p>
+        <dl>
+            <dt>Status</dt><dd>Closes your biggest measured gap, but serves neither prioritized project, and no class carries it anymore, so it costs its full ~14 h. Do it when you want it, never in place of research work</dd>
+        </dl>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Drill first:</strong> Datasaurus (1h), One chart five ways (2h), Missingness map (90m). Together they're the whole conceptual foundation</li>
+                        <li><strong>Read:</strong> Wilke, <em>Fundamentals of Data Visualization</em>, chapters 5–6 and 20–22</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">2h</span><span><b>Write 15 questions first</b>, before opening the data. Things you actually want to know about your rowing.<span class="ck">Questions exist in a file before any plotting happens</span></span></li>
+                        <li><span class="n">2</span><span class="t">3h</span><span><b>Load and reconcile</b> across session files — schema drift between sessions is guaranteed and is itself a finding.</span></li>
+                        <li><span class="n">3</span><span class="t">5h</span><span><b>One figure per question</b>, with the finding written underneath as you go, not afterward.<span class="ck">You never have an unlabeled plot sitting around</span></span></li>
+                        <li><span class="n">4</span><span class="t">2h</span><span><b>Cut the figures that answered nothing.</b><span class="ck">The document is shorter than your first draft</span></span></li>
+                        <li><span class="n">5</span><span class="t">2h</span><span><b>Write the three surprises</b> and the two data-quality problems you found.</span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>The discipline is question-first, not plot-first. If you can't state what a figure is supposed to answer, don't make it — that single rule is most of what separates exploratory analysis from a pile of charts.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="proj defer" id="f2">
+        <div class="proj-head"><span class="pid">F2</span><h3>Bulldozer rebuild</h3><span class="when">optional · summer or never</span></div>
+        <p>Rebuild the notebook properly: everything in a <code>Pipeline</code> with a custom transformer, <code>log1p</code> target, <code>TimeSeriesSplit</code>, <code>YearMade == 1000</code> handled, <code>Machine_Appendix.csv</code> joined, permutation vs impurity importance compared. Beat 0.245 validation RMSLE and check it against the leaderboard.</p>
+        <dl>
+            <dt>Status</dt><dd><strong>Demoted from rev. 1.</strong> It's a good project and it teaches real validation discipline, but no prioritized project needs tabular ML. Do it in the summer or not at all. If you do, fast.ai's <em>Intro to ML for Coders</em> is the companion</dd>
+        </dl>
+    </div>
+
+    <div class="proj defer" id="d1">
+        <div class="proj-head"><span class="pid">D1–D3</span><h3>Deferred: judge harness, simulation, entity resolution</h3><span class="when">only if a speculative project commits</span></div>
+        <p>An LLM-as-judge harness with rubric, consistency measurement, and golden-set agreement. A stochastic simulation with property-based invariant tests. An entity resolution pipeline with blocking and confidence scoring.</p>
+        <dl>
+            <dt>Status</dt><dd>All three are worth building — <em>when there's a project to build them for</em>. Starting them now means relearning them in a year. Revisit this section when Paper→Question or Founder Game moves from idea to commitment</dd>
+        </dl>
+        <details class="path">
+            <summary>If one commits, start here</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Entry points</span>
+                    <ul>
+                        <li><strong>LLM-as-judge</strong> — begin with the golden set, not the rubric. Hand-score 50 items yourself first; the rubric is then reverse-engineered from what you actually did, which is the only way it ends up matching human judgment. Then measure self-consistency across 10 repeated runs before measuring accuracy at all — a judge that disagrees with itself cannot agree with you</li>
+                        <li><strong>Entity resolution</strong> — begin with blocking, not matching. Get the candidate-pair count down to something tractable before designing a single similarity feature; naive all-pairs comparison on OpenAlex is not merely slow, it's impossible. Then set the threshold from the cost asymmetry: a wrong professor profile is far worse than a missing one</li>
+                        <li><strong>Simulation</strong> — begin with the invariants, not the dynamics. Write the property tests ("money conserves", "no unreachable state the debrief can't explain") before the transition functions, and let them constrain the design rather than audit it afterward</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">The common pattern</span>
+                    <p>All three start at the <em>evaluation</em> end rather than the implementation end — golden set before rubric, cost asymmetry before threshold, invariants before dynamics. That's the same habit A1 and A2 are teaching you now, which is why deferring these costs less than it looks.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+    <div class="phase" id="shelved">
+        <h3>Shelved — Alumni Introductions app</h3>
+        <span class="dl">Shelved 2026-10-13 · no deadline</span>
+    </div>
+    <p class="note">Kept as written in rev. 4 so nothing is lost if you pick it up again. The dates on these cards are from August and no longer apply.</p>
+    <details class="shelf">
+        <summary>Show A1–A5</summary>
+    <div class="proj" id="a1">
+        <div class="proj-head"><span class="pid">A1</span><h3>Retrieval evaluation harness</h3><span class="when">now → Sep 1 · ~12–15 h</span></div>
+        <p>Build semantic search over ~200 synthetic alumni profiles and <strong>prove whether it beats keyword search</strong>. Write 30+ realistic student questions, hand-label which profiles are genuinely relevant, then compare TF-IDF/BM25 against dense embeddings against a hybrid, scoring precision@3.</p>
+        <dl>
+            <dt>Why first</dt><dd>It answers a <em>go/no-go</em> your spec already commits to. Every week you build around dense retrieval before knowing this is a week at risk</dd>
+            <dt>Forces</dt><dd>Embeddings, cosine similarity, vector search, precision@k, labeled eval sets, baseline discipline</dd>
+            <dt>Done when</dt><dd>A results table with precision@3 for three methods over ≥30 labeled queries, a stated decision rule, and a synthetic profile generator reusable in the CAC demo video</dd>
+        </dl>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Drill first:</strong> Similarity disagreement lab (2h). Everything downstream rests on that intuition — do it before writing any retrieval code</li>
+                        <li><strong>Read:</strong> the <code>sentence-transformers</code> "Semantic Search" page, ~45 min. That is the entire required reading</li>
+                        <li><strong>You do not need:</strong> a database, a web framework, or the app's real schema. A1 runs in memory with NumPy. Resisting the urge to set up Postgres now is part of the exercise</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">2h</span><span><b>Generate ~200 synthetic profiles.</b> Grad year, field, current role, industry, and a free-text "what I can talk about." Make ~30 deliberately near-identical so ranking has to actually discriminate.<span class="ck">You cannot answer your own queries by keyword alone</span></span></li>
+                        <li><span class="n">2</span><span class="t">2h</span><span><b>Write 30+ student questions</b> in natural phrasing. Mix specific ("how do undergrads find biomedical research positions") with vague ("I want to do finance").<span class="ck">At least 5 have no good match — you need to know what "nothing relevant" looks like</span></span></li>
+                        <li><span class="n">3</span><span class="t">3h</span><span><b>Hand-label relevance</b>, graded 0/1/2. Write the rule down <em>before</em> labeling, not after.<span class="ck">The rule exists as a file, not as a memory</span></span></li>
+                        <li><span class="n">4</span><span class="t">2h</span><span><b>Lexical baseline.</b> <code>TfidfVectorizer</code> + cosine, then BM25 via <code>rank_bm25</code>.<span class="ck">First precision@3 number on the board</span></span></li>
+                        <li><span class="n">5</span><span class="t">2h</span><span><b>Dense retrieval.</b> <code>sentence-transformers</code>, start with <code>all-MiniLM-L6-v2</code>, NumPy cosine, still no database.<span class="ck">Second number, directly comparable to the first</span></span></li>
+                        <li><span class="n">6</span><span class="t">2h</span><span><b>Hybrid</b> via reciprocal rank fusion of the two rankings.<span class="ck">Third number</span></span></li>
+                        <li><span class="n">7</span><span class="t">1h</span><span><b>Random and popularity rankers</b> — this folds in the "Beat the dumbest thing" drill.<span class="ck">You know your margin over random, not just over keyword</span></span></li>
+                        <li><span class="n">8</span><span class="t">1h</span><span><b>Write the decision</b> and the threshold rule into the repo, before you are emotionally attached to a result.<span class="ck">The kill criterion is on paper and dated</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>sentence-transformers semantic-search docs for mechanics; BEIR paper §3 for evaluation design. If dense loses to BM25, that is a finding, not a bug — small corpora with distinctive vocabulary often favor lexical search.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="proj" id="a2">
+        <div class="proj-head"><span class="pid">A2</span><h3>Relevance annotation and agreement</h3><span class="when">late Aug → Sep · ~6–8 h</span></div>
+        <p>Write a codebook for "is this alumnus relevant to this request." Label 100 pairs yourself. Have your partner independently double-code 40. Compute Cohen's κ. Revise the codebook once based on the disagreements and re-measure.</p>
+        <dl>
+            <dt>Double duty</dt><dd>Produces A1's label set <em>and</em> teaches the methodology R1 and R3 depend on. Highest-leverage single item on this page after A1</dd>
+            <dt>Forces</dt><dd>Codebook design, chance-corrected agreement, annotation fatigue, why single-coded labels are suspect</dd>
+            <dt>Done when</dt><dd>A committed <code>codebook.md</code>, a labeled CSV, a κ figure, and one documented revision with before/after κ</dd>
+        </dl>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Drill first:</strong> κ by hand (1h). Do not skip this — you will misread every κ you compute for the next six months otherwise</li>
+                        <li><strong>Read:</strong> Landis &amp; Koch interpretation bands (~15 min), <code>cohen_kappa_score</code> docs (~10 min)</li>
+                        <li><strong>Carries over from A1:</strong> the labeled pairs. A2 formalizes what A1 did informally, so the two share a dataset</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">2h</span><span><b>Draft <code>codebook.md</code>.</b> What "relevant" means, three worked positive and three worked negative examples, and an explicit tie-breaking rule for the ambiguous middle.<span class="ck">A stranger could apply it without asking you a question</span></span></li>
+                        <li><span class="n">2</span><span class="t">3h</span><span><b>Label 100 pairs solo</b>, logging timestamps as you go.<span class="ck">You have a real items/hour figure, which R1 depends on later</span></span></li>
+                        <li><span class="n">3</span><span class="t">1h</span><span><b>Partner labels 40 of the same pairs</b>, blind, from the codebook alone — no verbal briefing, because the codebook is what has to work.<span class="ck">The codebook stood on its own, or it visibly didn't</span></span></li>
+                        <li><span class="n">4</span><span class="t">1h</span><span><b>Compute κ</b>, then read every disagreement individually.<span class="ck">You can name <em>why</em> each disagreement happened, not just how many there were</span></span></li>
+                        <li><span class="n">5</span><span class="t">1h</span><span><b>Revise the codebook</b> to address the top two causes of disagreement. Change the rules, not the labels.</span></li>
+                        <li><span class="n">6</span><span class="t">2h</span><span><b>Re-label a fresh 40</b> and recompute κ.<span class="ck">Before/after κ recorded — the revision either worked or it didn't, and both are informative</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>Your own Partisan Persistence doc's κ = 0.62 discussion — it is this exact methodology at larger scale, and reading it now means R1's version is a repeat rather than a first attempt.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="proj" id="a3">
+        <div class="proj-head"><span class="pid">A3</span><h3>Postgres schema to vector index</h3><span class="when">Sept, in situ · ~10 h</span></div>
+        <p>Learn this inside the app rather than as an exercise. Design the schema on paper first, load enough synthetic volume that indexes matter (10k+ rows), write ten genuine analytical queries, then add pgvector and row-level security.</p>
+        <dl>
+            <dt>Forces</dt><dd>Schema design, keys, joins, window functions, CTEs, indexing, <code>EXPLAIN</code>, RLS, vector indexes</dd>
+            <dt>Done when</dt><dd>A <code>schema.sql</code>, ten queries answering real questions (≥2 using window functions), an <code>EXPLAIN ANALYZE</code> showing an index in use, and a vector similarity query returning fast at 10k rows</dd>
+        </dl>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Do, don't skim:</strong> PostgreSQL Exercises, the joins and aggregates sections (~3h). SQL is not a reading subject</li>
+                        <li><strong>Drill first:</strong> Index or die (2h). It makes every later performance decision concrete instead of superstitious</li>
+                        <li><strong>Independent:</strong> needs nothing from A1 or A2, so it can run in parallel with them</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">1h</span><span><b>Draw the schema on paper.</b> Students, alumni, requests, matches, outcomes. Mark keys and cardinality before typing anything.<span class="ck">Every relationship is labeled one-to-many or many-to-many, deliberately</span></span></li>
+                        <li><span class="n">2</span><span class="t">2h</span><span><b>Write <code>schema.sql</code></b> with real constraints and foreign keys.<span class="ck">Bad data is rejected by the database, not by application code</span></span></li>
+                        <li><span class="n">3</span><span class="t">1h</span><span><b>Generate 10k+ synthetic rows</b> so that indexes actually matter.<span class="ck">An unindexed query is measurably slow — you can feel the difference</span></span></li>
+                        <li><span class="n">4</span><span class="t">3h</span><span><b>Ten analytical queries</b>, at least two using window functions. This folds in the Window function drill.<span class="ck">Each one answers a question you would genuinely ask the sponsor</span></span></li>
+                        <li><span class="n">5</span><span class="t">2h</span><span><b>Add indexes</b>, with <code>EXPLAIN ANALYZE</code> captured before and after.<span class="ck">The plan change is saved in a file, not just observed</span></span></li>
+                        <li><span class="n">6</span><span class="t">2h</span><span><b>pgvector</b>: extension, column, index. Start with ivfflat; move to hnsw only if it's slow.<span class="ck">Similarity query returns fast at 10k rows</span></span></li>
+                        <li><span class="n">7</span><span class="t">2h</span><span><b>RLS policies, then attack them</b> — this folds in the Break your own RLS drill.<span class="ck">A second client provably cannot read what it shouldn't</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>Supabase's RLS guide for policy syntax; the pgvector README for index selection. If <code>EXPLAIN</code> output is opaque, read it bottom-up — the innermost node runs first.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="proj" id="a4">
+        <div class="proj-head"><span class="pid">A4</span><h3>Structured intake extraction</h3><span class="when">Sept–Oct · ~8 h</span></div>
+        <p>Free-text student goal → topic, objective, desired perspective as constrained fields, with the original wording stored alongside. Build a labeled set of ~40 example requests including deliberately vague and out-of-scope ones, and track parse accuracy from day one.</p>
+        <dl>
+            <dt>Forces</dt><dd>JSON-schema-constrained generation, validation and retry, parse accuracy as a tracked metric, graceful refusal of vague input</dd>
+            <dt>Done when</dt><dd>Parse accuracy measured on the labeled set, and the vague-request rejection path demonstrably firing on the vague examples</dd>
+        </dl>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="lane">
+                    <span class="lane-label">Before you start</span>
+                    <ul>
+                        <li><strong>Read:</strong> your LLM provider's structured-output / JSON-schema documentation (~1h). That's the whole prerequisite</li>
+                        <li><strong>Independent:</strong> runs without A1–A3. Good filler work when you're blocked on something else</li>
+                        <li><strong>The mindset:</strong> this is an empirical loop, not a knowledge problem. You will not think your way to a good prompt — you will measure your way there</li>
+                    </ul>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">1h</span><span><b>Define the target schema</b>: topic, objective, desired perspective, timing, format. Every field explicitly nullable.<span class="ck">The schema says what "missing" looks like, not just what "present" looks like</span></span></li>
+                        <li><span class="n">2</span><span class="t">2h</span><span><b>Write 40 example requests</b> — 20 good, 20 adversarial. This folds in the Adversarial intake set drill: empty, sarcastic, multi-intent, out-of-scope, non-English.<span class="ck">The bad half is genuinely hostile, not just short</span></span></li>
+                        <li><span class="n">3</span><span class="t">1h</span><span><b>Hand-label the expected extraction</b> for all 40.<span class="ck">Ground truth exists before any prompt does</span></span></li>
+                        <li><span class="n">4</span><span class="t">2h</span><span><b>Three implementations</b> across the strictness ladder — free prompt, JSON mode, strict schema with retry.<span class="ck">A parse failure rate for each, on identical inputs</span></span></li>
+                        <li><span class="n">5</span><span class="t">1h</span><span><b>The vagueness gate</b>: the rule that rejects a request back to the student for sharpening.<span class="ck">Fires on your vague examples and stays silent on your good ones</span></span></li>
+                        <li><span class="n">6</span><span class="t">1h</span><span><b>Wire parse accuracy into a re-runnable script</b> so every future prompt change is measured rather than eyeballed.<span class="ck">One command prints the number</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>Nothing to read. If extraction is unreliable, the fix is almost always a sharper schema or a better example in the prompt — not a bigger model. Check whether your own hand-labels were consistent first; ambiguous ground truth looks exactly like a bad extractor.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <div class="proj" id="a5">
+        <div class="proj-head"><span class="pid">A5</span><h3>Pilot readout</h3><span class="when">Oct, post-launch · ~5 h</span></div>
+        <p>Analyze whatever the pilot produced: request-to-match coverage, response rate, completion rate, sponsor override rate, staff minutes per successful introduction. With cohort size beside every percentage and confidence intervals on anything you plan to claim.</p>
+        <dl>
+            <dt>Forces</dt><dd>Small-sample honesty, bootstrap confidence intervals, funnel analysis, resisting the urge to over-read n = 5</dd>
+            <dt>Done when</dt><dd>A readout that states what you cannot conclude as clearly as what you can — which is also the strongest thing a CAC submission can demonstrate</dd>
+        </dl>
+        <details class="path">
+            <summary>Learning path</summary>
+            <div class="path-body">
+                <div class="gate"><b>Do the drills before you see the data.</b> The n=5 simulator (2h) and Bootstrap by hand (90m) must come first — once you've looked at your own pilot numbers you are motivated rather than calibrated, and it becomes very hard to read them honestly.</div>
+                <div class="lane">
+                    <span class="lane-label">Build sequence</span>
+                    <ol class="seq">
+                        <li><span class="n">1</span><span class="t">1h</span><span><b>Write down every metric and its denominator</b> before computing anything.<span class="ck">You committed to the questions before seeing the answers</span></span></li>
+                        <li><span class="n">2</span><span class="t">2h</span><span><b>Compute the funnel</b>: requests → eligible → matched → introduced → scheduled → completed. Plus staff minutes per successful introduction, which your spec identifies as the metric that decides adoption.<span class="ck">Every stage has a count and a drop-off</span></span></li>
+                        <li><span class="n">3</span><span class="t">1h</span><span><b>Bootstrap a 95% interval on every rate.</b><span class="ck">Cohort size sits beside each percentage, as your spec demands</span></span></li>
+                        <li><span class="n">4</span><span class="t">1h</span><span><b>Write the "what I cannot conclude" section first</b>, then the findings.<span class="ck">The limits are stated as plainly as the results</span></span></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-label">When stuck</span>
+                    <p>Your own spec's success-criteria section already names what to measure. The hard part isn't the statistics — it's resisting the pull to present <em>n</em> = 4 as a percentage in a submission video.</p>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    </details>
+    </details>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="skills">
+    <details class="sec">
+    <summary class="sec-head"><span class="num">03</span><h2>Skills and drills</h2></summary>
+
+    <p>Status comes from all 11 notebooks in <code>sklearn-intro</code>, not from the course they follow. The short version: <strong>you know the scikit-learn API better than the bulldozer notebook's author does.</strong> <code>02x.ipynb</code> uses a fixed CV object so comparisons stay paired, reports mean ± std rather than a point estimate, and correctly concludes the tuned model wasn't actually better.</p>
+
+    <div class="tw">
+    <table>
+        <thead><tr><th>Capability</th><th>Status</th><th>Needed by</th><th>When</th><th>Note</th></tr></thead>
+        <tbody>
+            <tr><td>Honest experiment reporting</td><td class="tight"><span class="chip have">Solid</span></td><td>everything</td><td class="tight">—</td><td>Your strongest transferable habit</td></tr>
+            <tr><td>fit/transform separation and why</td><td class="tight"><span class="chip have">Solid</span></td><td><a href="#r3">R3</a></td><td class="tight">—</td><td>You wrote the leakage explanation yourself in <code>01</code></td></tr>
+            <tr><td>Binary classification metrics</td><td class="tight"><span class="chip have">Solid</span></td><td><a href="#r3">R3</a></td><td class="tight">—</td><td>Needs extending to multiclass</td></tr>
+            <tr><td>Estimator API, Pipeline, CV, search</td><td class="tight"><span class="chip have">Solid</span></td><td>background</td><td class="tight">—</td><td>Transfers as discipline, not as technique</td></tr>
+            <tr><td>Corpus-scale ETL</td><td class="tight"><span class="chip gap">Gap</span></td><td><a href="#r1">R1</a>, <a href="#r2">R2</a></td><td class="tight"><span class="pri now">Now</span></td><td>The fetch script is your first data too big for pandas</td></tr>
+            <tr><td>Annotation methodology and κ</td><td class="tight"><span class="chip gap">Gap</span></td><td><a href="#r1">R1</a>, <a href="#r3">R3</a>, <a href="#r4">R4</a></td><td class="tight"><span class="pri now">Now</span></td><td>The research's headline is a κ</td></tr>
+            <tr><td>Small-sample statistics</td><td class="tight"><span class="chip gap">Gap</span></td><td><a href="#r1">R1</a></td><td class="tight"><span class="pri now">Now</span></td><td>R1 draws conclusions from ~100 items</td></tr>
+            <tr><td>pandas beyond read_csv / drop / isna</td><td class="tight"><span class="chip partial">Partial</span></td><td><a href="#r1">R1</a>, <a href="#r2">R2</a></td><td class="tight"><span class="pri now">Now</span></td><td>No groupby, merge, .str, .dt yet. Gates everything</td></tr>
+            <tr><td>Multiclass metrics (macro-F1)</td><td class="tight"><span class="chip partial">Partial</span></td><td><a href="#r3">R3</a></td><td class="tight"><span class="pri next">Before R3</span></td><td>Unspecified is 42–48% of Parekh's labels</td></tr>
+            <tr><td>Text classification / fine-tuning</td><td class="tight"><span class="chip gap">Gap</span></td><td><a href="#r3">R3</a></td><td class="tight"><span class="pri next">Before R3</span></td><td>Never processed a string as a feature</td></tr>
+            <tr><td>NumPy fluency</td><td class="tight"><span class="chip partial">Partial</span></td><td><a href="#r3">R3</a></td><td class="tight"><span class="pri next">As needed</span></td><td>Thinner than your sklearn; gates pandas</td></tr>
+            <tr><td>Embeddings</td><td class="tight"><span class="chip gap">Gap</span></td><td><a href="#r4">R4</a></td><td class="tight"><span class="pri next">Before R4</span></td><td>Needed for clustering; the app no longer needs it</td></tr>
+            <tr><td>Unsupervised learning and cluster validity</td><td class="tight"><span class="chip gap">Gap</span></td><td><a href="#r4">R4</a></td><td class="tight"><span class="pri next">Before R4</span></td><td>Total blind spot, fully self-study</td></tr>
+            <tr><td>EDA and visualization</td><td class="tight"><span class="chip gap">Gap</span></td><td><a href="#f1">F1</a></td><td class="tight"><span class="pri later">Optional</span></td><td>Weakest area, but on no critical path</td></tr>
+            <tr class="dim"><td>Retrieval evaluation, SQL / pgvector, structured LLM extraction</td><td class="tight"><span class="chip gap">Gap</span></td><td><a href="#a1">A1</a>, <a href="#a3">A3</a>, <a href="#a4">A4</a></td><td class="tight"><span class="pri later">Shelved</span></td><td>Only the app needed them</td></tr>
+            <tr class="dim"><td>Feature engineering, validation design, tabular depth</td><td class="tight"><span class="chip gap">Gap</span></td><td>nothing committed</td><td class="tight"><span class="pri later">Skip</span></td><td>No prioritized project needs them</td></tr>
+            <tr class="dim"><td>Entity resolution, LLM-as-judge, simulation, product analytics</td><td class="tight">—</td><td><a href="#d1">D1–D3</a></td><td class="tight"><span class="pri later">Deferred</span></td><td>Serve only speculative projects</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="callout">
+        <span class="label">The real shape of it</span>
+        <p>Every dataset you have touched is clean, small, rectangular, and pre-curated. Heart disease is 303&nbsp;×&nbsp;14. Car sales is 1,000&nbsp;×&nbsp;5. California housing ships inside sklearn. <strong>The gap was never the API. It's everything that happens before <code>.fit()</code>, and everything that isn't a flat table of numbers.</strong> Eleven notebooks of tabular ML aren't wasted: leakage awareness, baseline-before-fancy, and honest variance reporting all carry straight into evaluation-set design.</p>
+    </div>
+
+    <p>Each track below lists what to learn, its drills, and what to read. <strong>Drills</strong> are one-to-three-hour sittings with a verifiable outcome. They're built to make a specific failure visible, because these concepts are the kind you can read three times and still not believe until you watch them happen. Do the drills for the track you're on and skip the rest.</p>
+
+    <div class="tier-band"><span class="txt">Now · R1</span><span class="rule"></span></div>
+
+    <div class="tracks">
+        <div class="track">
+            <div class="track-head"><h3>Annotation methodology and agreement</h3><span class="pri now">R1 · R3 · R4</span></div>
+            <p class="why">Learn it on R1's pilot labels; use it again for R3's evaluation set and R4's new codebook, all against the κ = 0.62 ceiling.</p>
+            <ul>
+                <li><strong>Codebook design</strong>: decision rules precise enough that two people apply them identically</li>
+                <li>Percent agreement vs Cohen's κ vs Krippendorff's α; why chance correction matters</li>
+                <li>Interpreting κ (Landis &amp; Koch bands); what 0.62 actually means</li>
+                <li>Annotation fatigue: 30–45 min sessions, not 6-hour ones, because fatigue degrades κ</li>
+                <li>Why single-coded labels are suspect, and how much double-coding is enough</li>
+                <li>Iterating the codebook and re-measuring, rather than arguing about edge cases</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">1h</span><span><b>κ by hand.</b> Compute Cohen's κ from observed and expected agreement on a 2×2 with pencil, verify against <code>cohen_kappa_score</code>, then <strong>construct a case with 90% raw agreement and κ ≈ 0</strong>. <span class="vis">The single hour that explains why κ exists and why percent agreement flatters you.</span></span></li>
+                    <li><span class="t">2h</span><span><b>Disagree with yourself.</b> Label 30 items, wait three days, relabel the same 30 blind, compute intra-rater κ. <span class="vis">Establishes your personal reliability ceiling and your honest annotation rate.</span></span></li>
+                    <li><span class="t">90m</span><span><b>Fatigue curve.</b> Log timestamps while labeling 60 items in one sitting; plot items/minute and self-disagreement against elapsed time. <span class="vis">R1's per-item timing gives you this data for free.</span></span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b><code>sklearn.metrics.cohen_kappa_score</code> docs and the Landis &amp; Koch bands</p>
+        </div>
+
+        <div class="track">
+            <div class="track-head"><h3>Small-sample statistics</h3><span class="pri now">R1</span></div>
+            <p class="why">Without this you will over-read your own results. R1's kill criteria are judged on about 100 single-annotator items, so any rate or κ from them carries wide error bars.</p>
+            <ul>
+                <li>Sampling error and why small denominators are treacherous</li>
+                <li>Confidence intervals; <strong>bootstrap</strong> as the general tool when no formula is obvious</li>
+                <li>Is this difference real? Paired comparison, formalizing the mean ± std instinct you already have</li>
+                <li>Base rates and why precision collapses for rare classes even at high recall</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">2h</span><span><b>The n=5 simulator.</b> Fix a true success rate at 60%. Draw 10,000 samples each at n = 5, 20, 100, 1000 and plot all four distributions of observed rates on one axis. <span class="vis">Permanent, visceral understanding of why "4 of 5" is not a rate.</span></span></li>
+                    <li><span class="t">90m</span><span><b>Bootstrap by hand.</b> Hand-roll the resampling loop for a 95% interval on one of your own measurements before ever calling a library function for it.</span></li>
+                    <li><span class="t">1h</span><span><b>Base rate shock.</b> Hold recall at 0.9 and sweep prevalence from 50% down to 1%, plotting precision. <span class="vis">Shows why a good classifier still produces mostly false positives on a rare class, directly relevant to the snope typology's minority categories.</span></span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b>StatQuest (YouTube) for intuition; ISLR chapter 5 for resampling and the bootstrap</p>
+        </div>
+
+        <div class="track">
+            <div class="track-head"><h3>pandas and NumPy fluency</h3><span class="pri now">Gates everything</span></div>
+            <p class="why">Your pandas is roughly 15% of what either real project needs. Learn it in the background, continuously, rather than as a project.</p>
+            <ul>
+                <li><code>groupby().agg()</code> and especially <code>groupby().transform()</code></li>
+                <li><code>merge</code>/<code>join</code>: all four <code>how=</code> modes, <code>validate=</code>, one-to-many fan-out</li>
+                <li><code>.str</code> and <code>.dt</code> accessors; <code>pivot</code>/<code>melt</code></li>
+                <li>Method chaining with <code>.assign()</code> and <code>.pipe()</code></li>
+                <li>NumPy: broadcasting, <code>axis=</code> reasoning, boolean masking, vectorizing instead of looping</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">90m</span><span><b>transform vs agg.</b> Answer one question both ways, then write down why the output shapes differ and when each is correct.</span></li>
+                    <li><span class="t">90m</span><span><b>Merge fan-out.</b> Deliberately run a one-to-many merge without <code>validate=</code>, watch the row count explode, then catch it with <code>validate="one_to_many"</code>. <span class="vis">This bug is silent and it corrupts every downstream number. R1's target resolution is exactly this kind of join.</span></span></li>
+                    <li><span class="t">1h</span><span><b>Axis drill.</b> Ten NumPy operations on a 3-D array where you predict the output shape <em>before</em> running each one. Score yourself.</span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b>Kaggle Learn: <em>Pandas</em> and <em>Data Cleaning</em></p>
+        </div>
+
+        <div class="track">
+            <div class="track-head"><h3>Corpus-scale ETL</h3><span class="pri now">R1 · R2</span></div>
+            <p class="why">Reddit at any real scale is a data engineering problem before it's an ML problem. R1's fetch script is the first piece. How much more of this track you need depends on the corpus-scope decision.</p>
+            <ul>
+                <li>Streaming compressed JSONL; chunked processing; never loading it all into pandas</li>
+                <li>Parquet as an intermediate format; columnar reads</li>
+                <li>Regex and URL extraction at scale; the full reporterslab.org fact-check site list</li>
+                <li>Reconstructing target–snope pairs from threaded comment structure</li>
+                <li>Deduplication and idempotent re-runs</li>
+                <li>Sampling strategies when the full corpus is too large to label</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">2h</span><span><b>Bigger than RAM.</b> Process a file larger than your memory by streaming, then deliberately attempt the naive <code>pd.read_json</code> and watch it thrash. <span class="vis">The failure is the lesson.</span></span></li>
+                    <li><span class="t">2h</span><span><b>Idempotency assertion.</b> Run your pipeline twice into a clean target and assert identical row counts and checksums. Then inject a duplicate on purpose and prove the assertion catches it. <span class="vis">What makes a multi-day pipeline safe to re-run after it dies at hour six.</span></span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b>Arctic Shift docs on file layout and field schemas</p>
+        </div>
+    </div>
+
+    <div class="tier-band b2"><span class="txt">Research · before break</span><span class="rule"></span></div>
+
+    <div class="tracks">
+        <div class="track">
+            <div class="track-head"><h3>Text classification</h3><span class="pri next">R3</span></div>
+            <p class="why">Part (a) is a supervised text classification problem. Start classical; the cheap baseline is what makes the neural result meaningful.</p>
+            <ul>
+                <li><code>TfidfVectorizer</code> + a linear model as the baseline that must be beaten</li>
+                <li><strong>Macro vs micro vs weighted F1</strong>, and why macro is honest under imbalance</li>
+                <li>Class imbalance: <code>class_weight</code>, resampling, threshold moves</li>
+                <li>Fine-tuning encoders: HuggingFace <code>transformers</code> + <code>datasets</code>, DistilBERT → RoBERTa</li>
+                <li>Zero-shot LLM classification as a comparison arm, not a default</li>
+                <li>Handling a <strong>priority cascade</strong> rather than flat multiclass</li>
+                <li>Error analysis: read the misclassified items, name the failure modes</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">2.5h</span><span><b>Imbalance lab.</b> One dataset resampled to 50/50, 90/10, and 98/2. Watch accuracy stay high while macro-F1 collapses. <span class="vis">The clearest argument for macro-F1 you will ever see.</span></span></li>
+                    <li><span class="t">1h</span><span><b>Read the model's mind.</b> Fit TF-IDF + logistic regression and print the top 20 positive and negative coefficients per class. <span class="vis">Use it as a data-quality check before trusting any transformer.</span></span></li>
+                    <li><span class="t">2h</span><span><b>Read 50 errors.</b> Literally read 50 misclassified items and hand-write the failure taxonomy. <span class="vis">Lowest-tech, highest-value activity in the research.</span></span></li>
+                    <li><span class="t">3h</span><span><b>Smallest possible fine-tune.</b> Get DistilBERT training end-to-end on 500 examples of anything at all. <span class="vis">Break the training loop on a throwaway task rather than on your real corpus.</span></span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b>HuggingFace <em>NLP Course</em> chapters 1–3; arXiv:2606.04274 (read Aug 17) as the design template</p>
+        </div>
+
+        <div class="track">
+            <div class="track-head"><h3>Embeddings and retrieval</h3><span class="pri next">R4</span></div>
+            <p class="why">With the app shelved, this serves R4: embedding the Unspecified items and checking what the clusters recovered. The retrieval topics below were mainly for the app; the first drill matters most.</p>
+            <ul>
+                <li>What an embedding is; cosine vs dot vs euclidean and when they differ</li>
+                <li><code>sentence-transformers</code>; model choice and the quality/size tradeoff</li>
+                <li>Chunking strategy: what unit gets embedded changes results more than model choice does</li>
+                <li>Aggregating several profile fields into one entity vector: mean, weighted, field-weighted</li>
+                <li>pgvector: ivfflat vs hnsw, exact vs approximate search</li>
+                <li>Lexical baselines: TF-IDF and BM25, the thing dense retrieval must beat</li>
+                <li>Hybrid retrieval and reciprocal rank fusion</li>
+                <li><strong>Reranking</strong>: where capacity limits and diversity penalties belong in the pipeline</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">2h</span><span><b>Similarity disagreement lab.</b> Write 50 short sentences yourself: near-synonyms, antonyms, same-topic/different-intent pairs. Embed them, compute the full cosine matrix, and list the 5 pairs where the model's ranking disagrees with yours. <span class="vis">Shows that embeddings encode topic far more than intent, the exact hazard that threatens R4.</span></span></li>
+                    <li><span class="t">3h</span><span><b>Chunking bake-off.</b> Same corpus, same model, same queries; four strategies: whole profile, per-field, per-sentence, sliding window. Score precision@3 for each. <span class="vis">Chunking usually moves the number more than model choice does.</span></span></li>
+                    <li><span class="t">1h</span><span><b>Metric geometry.</b> Rank one query's results under cosine, dot product, and euclidean. Find a case where the three disagree and explain it with vector normalization.</span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b><code>sentence-transformers</code> docs: semantic search and cross-encoder reranking</p>
+        </div>
+
+        <div class="track">
+            <div class="track-head"><h3>Unsupervised learning and cluster validity</h3><span class="pri next">R4</span></div>
+            <p class="why">A total blind spot, needed for the riskier half of the research, and fully self-study. Leave it until R3 is under way.</p>
+            <ul>
+                <li>k-means and choosing k (elbow, silhouette); why it assumes spherical clusters</li>
+                <li>HDBSCAN: density-based, doesn't force every point into a cluster</li>
+                <li>PCA for variance structure; UMAP/t-SNE for visualization only, plus their distortions</li>
+                <li>Topic modeling: LDA, and BERTopic as the embedding-native version</li>
+                <li><strong>Cluster validity</strong>. Your own doc names the failure mode: embeddings of short political comments recover subject matter, not function. <em>"That would look tidy and mean nothing."</em></li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">3h</span><span><b>The topic trap, staged.</b> Build a text set with known two-dimensional structure, topic × function, where you control both. Cluster it and measure which dimension the clusters recovered. <span class="vis">R4's central risk, rehearsed on data where you already know the answer.</span></span></li>
+                    <li><span class="t">90m</span><span><b>UMAP lies too.</b> Project one dataset under five hyperparameter settings and watch cluster shape, separation, and apparent count all change.</span></li>
+                    <li><span class="t">2h</span><span><b>k is ambiguous.</b> Generate data with a known k, then read elbow and silhouette across k = 2…15 and note how often they disagree with the truth.</span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b><em>ISLR</em> (free PDF) chapter 12; BERTopic docs; arXiv:2404.12259 (LLooM, concept induction)</p>
+        </div>
+    </div>
+
+    <div class="tier-band b3"><span class="txt">Optional</span><span class="rule"></span></div>
+
+    <div class="tracks">
+        <div class="track muted-card">
+            <div class="track-head"><h3>EDA and visualization</h3><span class="pri later">F1</span></div>
+            <p class="why">Your weakest measured area, but on neither critical path. Pick it up through F1 when you want it.</p>
+            <ul>
+                <li>Distributions, skew, heavy tails, when to log-scale an axis</li>
+                <li>Missingness as a <em>pattern</em>: which columns go missing together and why</li>
+                <li>Sentinel and impossible-value detection before trusting any column</li>
+                <li>Correlation matrices and their limits; scatter with transparency at scale</li>
+                <li>Faceting / small multiples</li>
+                <li>seaborn; direct labeling, annotation over legends</li>
+                <li><strong>Narrative EDA</strong>: every figure answers a stated question and carries a written finding</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">1h</span><span><b>Datasaurus.</b> Plot the Datasaurus Dozen: 13 datasets with identical means, variances, and correlations. <span class="vis">One hour for permanent immunity to summary-statistics-only analysis.</span></span></li>
+                    <li><span class="t">2h</span><span><b>One chart, five ways.</b> Same distribution as bar, box, violin, strip, and ECDF. Write which one you'd defend to a reader and how each of the other four misleads.</span></li>
+                    <li><span class="t">90m</span><span><b>Missingness map.</b> Plot a boolean missingness matrix for a wide messy dataset and find which columns go missing <em>together</em>.</span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b>Wilke, <em>Fundamentals of Data Visualization</em> (free), chapters 5–6 and 20–22</p>
+        </div>
+    </div>
+
+    <div class="tier-band b3"><span class="txt">Shelved with the app</span><span class="rule"></span></div>
+
+    <div class="tracks">
+        <div class="track muted-card">
+            <div class="track-head"><h3>Retrieval evaluation</h3><span class="pri later">A1 · shelved</span></div>
+            <p class="why">Your spec commits to this: <em>"if semantic retrieval does not beat keyword search on that set, it gets cut."</em> You can't honor that without knowing how to measure it.</p>
+            <ul>
+                <li>Building a labeled query set: how many queries, sampled how, stratified how</li>
+                <li><strong>precision@k</strong> and why it matches "one to three are surfaced" better than recall does</li>
+                <li>recall@k, MRR, NDCG, and when each is the honest choice</li>
+                <li>Baselines that must be beaten; a number without a baseline is not a result</li>
+                <li>Cost-asymmetric operating points: a wrong introduction costs more than a miss</li>
+                <li>Reporting cohort size beside every rate, as your spec demands</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">2h</span><span><b>Beat the dumbest thing.</b> Implement random ranking and a "most-connected alumnus" popularity ranker, then score both on your labeled set. <span class="vis">Keyword search is not the floor; random is. This is your true margin.</span></span></li>
+                    <li><span class="t">2h</span><span><b>Metric disagreement.</b> Compute precision@1/@3/@5, recall@10, and MRR on the same runs. Find or construct a case where system A wins on one and loses on another, then write one sentence on which metric matches "one to three are surfaced."</span></li>
+                    <li><span class="t">90m</span><span><b>Judge your own gold twice.</b> Re-label 20 relevance pairs a week later, blind. <span class="vis">If you disagree with yourself, your eval set has a ceiling. Find it before you tune against it.</span></span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b>BEIR benchmark paper (arXiv:2104.08663), for evaluation methodology, not the leaderboard</p>
+        </div>
+
+        <div class="track muted-card">
+            <div class="track-head"><h3>SQL, Postgres, pgvector</h3><span class="pri later">A3 · shelved</span></div>
+            <p class="why">Your own skill baseline calls this "early, load-bearing, not an advanced elective."</p>
+            <ul>
+                <li>SQL proper: joins, <code>GROUP BY</code>, <code>HAVING</code>, CTEs, window functions</li>
+                <li>Schema design: normalization, primary/foreign keys, when to denormalize deliberately</li>
+                <li>Indexing: B-tree, GIN for text, ivfflat/hnsw for vectors; reading <code>EXPLAIN ANALYZE</code></li>
+                <li><strong>Row-level security</strong>: the app enforces role boundaries in the database rather than app code</li>
+                <li>Supabase specifics: migrations, policies, connection pooling</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">2h</span><span><b>Index or die.</b> Load 100k rows, time a filtered query, <code>EXPLAIN ANALYZE</code> it, add the index, run both again. Record milliseconds and the plan change side by side. <span class="vis">Turns indexing from a rule you follow into a number you watch move.</span></span></li>
+                    <li><span class="t">3h</span><span><b>Window function drill.</b> Eight questions answerable <em>only</em> with window functions: running totals, rank within group, top-N per group, <code>lag</code>/<code>lead</code> deltas, percent of group total.</span></li>
+                    <li><span class="t">2h</span><span><b>Break your own RLS.</b> Write the policy, then deliberately try to read another role's rows from a second client. <span class="vis">A policy you haven't attacked isn't a policy.</span></span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b>PostgreSQL Exercises and Mode's SQL tutorial (do them, don't skim); pgvector README; Supabase pgvector and RLS guides</p>
+        </div>
+
+        <div class="track muted-card">
+            <div class="track-head"><h3>Structured LLM extraction</h3><span class="pri later">A4 · shelved</span></div>
+            <p class="why">Step 2 of the app: free-text goal → topic, objective, desired perspective, as constrained fields.</p>
+            <ul>
+                <li>JSON-schema-constrained output; validation and retry on failure</li>
+                <li><strong>Parse accuracy as a tracked metric</strong> against a small labeled set of example requests</li>
+                <li>Graceful handling of out-of-scope or too-vague input; your spec rejects vague requests back to the student</li>
+                <li>Not inferring sensitive or protected attributes, as the spec explicitly requires</li>
+            </ul>
+            <div class="drills">
+                <span class="dl-label">Drills</span>
+                <ol>
+                    <li><span class="t">2h</span><span><b>Adversarial intake set.</b> Write 20 deliberately awful requests: vague, out-of-scope, multi-intent, sarcastic, empty, non-English. Run the extractor and produce a <em>taxonomy of failure modes</em>, not a pass rate.</span></li>
+                    <li><span class="t">2h</span><span><b>Strictness ladder.</b> Push the same 40 inputs through three configurations (free-form prompt, JSON mode, strict schema with retry) and chart parse failure rate across them. <span class="vis">Quantifies what schema constraint actually buys you.</span></span></li>
+                </ol>
+            </div>
+            <p class="read"><b>Read</b>your LLM provider's structured-output / JSON-schema documentation</p>
+        </div>
+    </div>
+    </details>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="scope">
+    <details class="sec">
+    <summary class="sec-head"><span class="num">04</span><h2>Out of scope</h2></summary>
+
+    <p>Your own skill baseline says most of this: <em>"can treat deep learning theory, model training, and MLOps as out of scope."</em> One correction: <strong>the research does fine-tune an encoder</strong>, so that specific piece is in scope for R3.</p>
+
+    <div class="cut">
+        <ul>
+            <li><strong>Deep learning theory</strong>: backprop, architectures from scratch</li>
+            <li><strong>Training from scratch</strong>: fine-tuning a pretrained encoder is not this</li>
+            <li><strong>Computer vision</strong>: no project touches images</li>
+            <li><strong>Reinforcement learning</strong></li>
+            <li><strong>MLOps / model serving</strong>: nothing here serves a model live</li>
+            <li><strong>Distributed compute</strong> (Spark, Dask): Postgres and chunked reads cover your scale</li>
+            <li><strong>Time-series forecasting</strong>: nothing here forecasts</li>
+            <li><strong>Deep hyperparameter optimization</strong>: already past where it pays off</li>
+            <li><strong>Building a vector database</strong>: R4's few thousand embeddings fit in memory</li>
+            <li><strong>Bayesian modeling</strong>: interesting, not load-bearing</li>
+            <li><strong>Feature engineering, advanced validation design, gradient boosting</strong>: no committed project needs them</li>
+            <li><em>Deferred to <a href="#d1">D1–D3</a>:</em> LLM-as-judge, simulation, entity resolution, grounded summarization, product analytics</li>
+        </ul>
+    </div>
+    </details>
+</section>
+
+<footer>
+    Rev. 5 · 2026-10-13 · research is the main project; Alumni app shelved; Winter Term evenings only; hours budget and two deadline versions added; synced to the decisions log through 2026-09-29. Rev. 4 · 2026-09-27 · restructured. Rev. 3 · 2026-08-20 · learning paths and drills. Sources: 11 notebooks in sklearn-intro, bulldozer-price-regression-kaggle.ipynb, four descriptions in future-project-descs/, and the partisan-persistence repo docs. Revise at the R1 verdict, or when the hours budget changes.
+</footer>
+
+</div>
+
+
+<script>
+(function () {
+    function wireToggleAll(btnId, selector, openLabel, closeLabel) {
+        var btn = document.getElementById(btnId);
+        if (!btn) return;
+        var items = document.querySelectorAll(selector);
+        btn.addEventListener('click', function () {
+            var opening = btn.getAttribute('aria-expanded') !== 'true';
+            items.forEach(function (d) { d.open = opening; });
+            btn.setAttribute('aria-expanded', String(opening));
+            btn.textContent = opening ? closeLabel : openLabel;
+        });
+    }
+
+    wireToggleAll('toggleAll', 'details.path',
+                  'Open all learning paths', 'Close all learning paths');
+    wireToggleAll('toggleSections', 'details.sec',
+                  'Expand all sections', 'Collapse all sections');
+
+    // Anchor links must open a collapsed section before scrolling to it.
+    function revealHash(hash) {
+        if (!hash || hash.length < 2) return false;
+        var target = null;
+        try { target = document.querySelector(hash); } catch (e) { return false; }
+        if (!target) return false;
+        var own = target.querySelector('details.sec');
+        if (own) own.open = true;
+        var anc = target.closest ? target.closest('details') : null;
+        while (anc) {
+            anc.open = true;
+            anc = anc.parentElement && anc.parentElement.closest
+                ? anc.parentElement.closest('details') : null;
+        }
+        target.scrollIntoView({ block: 'start', behavior: 'auto' });
+        return true;
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var h = a.getAttribute('href');
+            if (revealHash(h)) {
+                e.preventDefault();
+                try { history.replaceState(null, '', h); } catch (err) {}
+            }
+        });
+    });
+
+    window.addEventListener('hashchange', function () { revealHash(location.hash); });
+    if (location.hash) revealHash(location.hash);
+})();
+</script>
+</body></html>
