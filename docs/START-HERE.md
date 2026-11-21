@@ -1,141 +1,234 @@
 # START HERE
 
-The map of this project. Read this first, then `direction.md`, then `decisions-log.md`.
+The one place to see where this project stands and what to do next.
 
-Written 2026-09-14. Last updated 2026-09-27 (Arctic Shift approved; direction adopted; R1 active).
-
-**Two rules keep this file honest.** Every "decided" line cites a dated entry in
-`decisions-log.md`, and every "open" line names what would settle it. This file is an index,
-never a second source of truth. If a line here disagrees with the log, the log is right: fix the
-line and log the correction.
+**Last updated: 2026-11-09.** Status is written here and nowhere else. If another file disagrees
+with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
 
-## Status in five lines
+## Your next step
 
-1. **No working pipeline.** Last code commit was 2026-07-27. `db/schema.sql`, `db.py`,
-   `hashing.py`, and both test files are 0-byte placeholders; `research.db` has no tables.
-2. **The direction is adopted** (2026-09-27): classifying snope *function* on Reddit public
-   archives, instrument-primary, with **R1 kill criteria** written into the log entry. The X /
-   Community Notes design is the named fallback.
-3. **Arctic Shift is approved** (2026-09-27). The first extract (r/politics, Sept–Dec 2016) was
-   downloaded the same day. It appears to be missing 2016-12-31, and it contains usernames (see
-   open items).
-4. **Active work: R1**, the de-risking pilot. Draft plan in `plans/week-03-r1-pilot.md`,
-   waiting for confirmation.
-5. **Next hard date: October 1, 2026**, the Winter Term independent proposal deadline.
+1. **Answer decisions A and B below** (about 10 minutes). They unblock Claude building the data
+   pipeline.
+2. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
+   your own words in `docs/pilot/codebook.md`: the six categories, which one wins when two fit,
+   and exactly what counts as a snope and its target. Also note which of the three counts
+   (8,084 / 1,044 / 225) belongs to r/politics. Everything in Stage 1 depends on this file.
+   While you are in the paper, note whether the categories separate "the link is about the post"
+   from "the link supports the post." Decision E depends on it.
+3. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
+   Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
+   project does. You should be able to say why in your own words. In Bond & Garrett, read the
+   methods closely: it is the study this project would test (see "Why it matters" below).
 
----
-
-## DECIDED
-
-### Logged decisions
-
-| Decision | Log entry |
-|---|---|
-| Reddit's **Data API** is closed to this project — the researcher program needs institutional affiliation | 2026-07-26 |
-| Bluesky, Mastodon, and YouTube **rejected** as venues | 2026-07-26 |
-| Telegram **deferred**, triggered by a milestone of the X leg — moot while X is only the fallback | 2026-07-26, 2026-09-27 |
-| Community Notes is a **viable data source** — the audit answered yes, over 2.9M notes | 2026-07-26 (X-primary entry, audit findings) |
-| X-primary claim-linked design — **superseded as the plan, kept as the named fallback** | 2026-07-26, 2026-09-27 |
-| **Arctic Shift public archives approved**, superseding the July rejection | 2026-09-27 |
-| **Snope-function direction adopted**, with R1 kill criteria | 2026-09-27 |
-| Primary contribution is the **instrument**, not a finding | 2026-09-27 |
-
-### Standing rules — not in the log
-
-These come from `CLAUDE.md` and the archived spec. They are treated as binding but have no dated
-log entry, so they fail this file's own rule until one is written.
-
-| Rule | Source |
-|---|---|
-| Author identifiers **hashed at ingestion**; usernames never stored | `CLAUDE.md` hard rule 4 |
-| The pipeline is **transparently biased**, never claimed unbiased | `CLAUDE.md` hard rule 5 |
-| **Validation gate**: no analysis until ≥90% precision on 300+ hand-labeled items, then config freezes | `CLAUDE.md` hard rule 1 |
-| **No ToS-violating collection, ever** | `CLAUDE.md` hard rule 3 |
-| Fine-tune existing open models; **never train from scratch** | `CLAUDE.md`, Stack |
+**Claude's next step:** build the data pipeline (Stage 2), once A and B are answered.
 
 ---
 
-## OPEN
+## The project in five sentences
 
-Nothing below is settled. Each line names what would settle it.
+People paste links to fact-checking sites (Snopes, PolitiFact) into online arguments. A 2020
+paper by Parekh, Margolin & Ruths read about 2,100 of these on Reddit by hand and sorted them by
+what the link was doing: correcting someone, answering a question, and so on. They found that
+most were not corrections, and they said a program was needed to do this sorting at scale. This
+project builds that program, checks it against human labels, and uses it on more data than they
+could read by hand. The paper's main result is how closely the program agrees with people.
 
-### Blocking R1 or R2
+Full reasoning: `direction.md`.
 
-1. **Usernames in the raw Arctic Shift files.** Hard rule 4 says usernames are never stored; the
-   files store them, and hard rule 7 wants them backed up. Logged PENDING 2026-09-27 with three
-   options. *Settled by:* a log entry, **before the first backup of those files** and before R2
-   ingestion.
+### Why it matters (proposed 2026-11-09, not yet decided)
 
-2. **The missing 2016-12-31.** The posts file ends at 2016-12-30 23:53:08 UTC; the end date was
-   probably exclusive. Parekh's window is Sept–Dec 2016. *Settled by:* pulling that day again and
-   checking the comments file the same way (hard rule 6).
+Several larger studies use a shortcut: they count replies that link to a fact-checking site and
+assume the link says something about the post being replied to. Either the reply is a
+correction, or the linked article's verdict applies to the post. None of them checked what the
+reply was doing. This project's program can measure how often the shortcut is wrong, and whether
+a published result still holds once it is fixed.
 
-3. **Do Ruths and Margolin have the 2,125 labels, and will they share?**
-   Branches the annotation load between roughly 2 hours and 20 hours. R1 does not wait on it.
-   *Settled by:* their reply. **Email sent 2026-09-25** to derek.ruths@mcgill.ca and
-   dm658@cornell.edu, asking for the labeled pairs (IDs plus labels) and for feedback on automating
-   the typology, and asking them to forward it to Deven Parekh if he holds the data (no current
-   address for him was found). **If there is no reply by 2026-10-09**, follow up with Ruths alone,
-   then Margolin separately.
-
-4. **Has part (a) already been done?** Two papers are unread and load-bearing. This is now **R1
-   kill criterion 4**:
-   - *PNAS Nexus* 2(3): pgad018 (2023) — all-Reddit fact-check links 2016–2018. Load-bearing for
-     any claim about scale.
-   - arXiv:2601.17601, "Why They Link" (Jan 2026) — a hyperlink-intent taxonomy. If it already
-     classifies fact-check-citation intent well, part (a)'s shape changes.
-   *Settled by:* about three hours of reading, scheduled in the R1 plan.
-
-### Blocking Winter Term (must be answered before January 5)
-
-5. **Corpus scope — a bounded community set, or all of Reddit 2005–2025?**
-   The obstacle is data volume, not code. Full Reddit comment history runs to multiple terabytes
-   compressed; Arctic Shift per-subreddit extracts are the version that fits one laptop.
-   *Settled by:* a scope decision and a log entry.
-
-6. **The stack.** The spec's spaCy + mpnet/FAISS + DeBERTa-NLI stack was built for claim
-   *matching*. The adopted direction needs text *classification*.
-   *Settled by:* a log entry once R1 shows what the task needs.
-
-### Open, not urgent
-
-7. **Target venue for the paper.** Affects framing more than content. Instrument-primary
-   (2026-09-27) points toward ML / NLP venues that take applied instruments.
-
-### Gaps in the log
-
-Choices that were made or assumed but never logged. Each needs an entry the day it is actually
-decided, not a backfill.
-
-- **Author-hashing scheme.** Salted HMAC-SHA256 appears only as the example entry in the archived
-  week-01 plan. `AUTHOR_HASH_SALT` exists in `.env`; `hashing.py` is empty.
-- **ML/DS over computational social science.** Stated by James in August; recorded only in
-  `direction.md` and `reading-list.md`. On 2026-09-27 James put it as "the ML side of
-  computational social science" (quoted in the direction entry). That is close to the August
-  wording but not the same, so it still needs its own entry.
-- **The standing rules above.**
-
-### Carried from the X era — moot unless the X fallback is used
-
-- 210,708 Community Notes (7.2%) with no `NoteStatusHistory` row. Identical across two runs, so
-  not a download artifact.
-- The two \$5 X API access tests, never run.
-- Whether the validation gate applies once or per-platform.
-- Selection criteria for which unpublished-note posts enter the control pool.
+The study to test is Bond & Garrett (2023), which uses Reddit and the same fact-check sites for
+2016–2018. Nothing about the stages changes. What changes is the data the finished program is
+used on, which is decision E. Details: `prior-work/scan-2026-11-09.md`.
 
 ---
 
-## Known risks outside the docs
+## The stages
 
-- **Hard rule 7 is unmet.** `data/backups/` is empty. The 2.2 GB Community Notes snapshot at
-  `data/raw/community_notes/2026-07-26/` is gitignored and exists as one copy on one machine. The
-  Arctic Shift files are in the same position, but should not be backed up until open item 1 is
-  settled.
-- **The Arctic Shift files are not in a dated folder.** They sit at `data/raw/r_politics_*.jsonl`,
-  unlike `community_notes/2026-07-26/`. Worth moving into a dated, source-named folder once the
-  comments download finishes.
+Older documents call these R1–R4. The names below replace those labels.
+
+| Stage | What it is | Who | Done when | Status |
+|---|---|---|---|---|
+| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Not started** |
+| **2. Data set** (was R2) | Download the Reddit data, find every fact-check link, and pair it with what it replied to | Claude builds the pipeline; you decide what counts | A documented data set with counts by community and month | Planned, not built |
+| **3. Labels** | Label enough pairs by hand to train and test a program, with a second person labeling some of them | You, plus a second labeler | Labeled set finished, and agreement between the two labelers measured | Not started |
+| **4. Classifier** (was R3) | Train programs to do the labeling and compare them: a simple baseline, a fine-tuned model, and a large AI model given only the rules | You write this code | One table comparing all of them against the human labels | Not started |
+| **5. Paper** | Write it up | You | A draft a researcher in the field has read | Not started |
+| *Parked* (was R4) | Rebuild the catch-all "Unspecified" category | — | — | Set aside. See decision F |
+
+### Stage 1's four stop conditions
+
+Written into the log on 2026-09-27 as "kill criteria." If any one fails, the direction gets
+reconsidered before Stage 2.
+
+1. **Can their data be rebuilt?** The number of fact-check links should be close to what Parekh
+   reported, and at least 80% of the comments being replied to should still be readable.
+2. **Can you label fast enough?** Three minutes or less per item, after the first 25.
+3. **Does an AI model already do this with no training?** If so, the plan for Stage 4 changes.
+4. **Has someone already done it?** Checked by reading the two papers in next step 3.
+
+Detailed steps: `plans/week-03-r1-pilot.md`, Blocks 2–7.
+
+### Target dates
+
+Proposed by the 2026-11-09 audit. Targets, not commitments.
+
+| By | What | The number it produces |
+|---|---|---|
+| December 18 | Stage 1 finished | Your labeling speed, and a first agreement score between you and an AI model |
+| January 23 | Stage 3 well under way, plus the simple baseline from Stage 4 | Agreement between you and a second labeler |
+| A date set by the venue you choose | Stages 4 and 5 | The comparison table that is the paper |
+
+---
+
+## Where things stand
+
+- **Code:** none that runs for this direction. Last code commit was 2026-07-27.
+- **Data on your Mac:** r/politics posts for September–December 2016, and comments for
+  September 1 – October 10 only (40 of 122 days). These came from a browser tool that drops about
+  0.3% of records. That is fine for Stage 1 and not fine for the final data set.
+- **A rough check on those files** (Claude, 2026-11-09, not a result): about 3,800 comments link to
+  Snopes or PolitiFact, and 94% of the comments they reply to are readable. Stop condition 1 looks
+  likely to pass on readability. The count may come out well above Parekh's 8,084 for definition
+  reasons, which is why decision D exists.
+- **Labels from the original authors:** asked on 2026-09-25, followed up, no reply. Plan on
+  labeling everything yourself.
+- **Who writes what:** decided 2026-11-09. Claude builds the data pipelines. You write the code
+  the paper has to justify. See "How we work."
+
+---
+
+## Decisions waiting on you
+
+Each has a recommended answer from the audit. A and B block Claude's pipeline work. The rest can
+wait until the stage named.
+
+| | Question | Recommended | Needed before |
+|---|---|---|---|
+| **A** | Comment text sometimes contains usernames (`/u/name`). Leave the text as written, or mask them? | Leave as written. Never release comment text, only comment IDs and labels | Pipeline build |
+| **B** | After cleaning, delete the raw downloads or keep a compressed copy? (The 2026-09-29 log entry says delete.) | Keep a compressed copy on your Mac for now. It is about 1 GB | Pipeline build |
+| **C** | Run Stage 1 on the files already on disk, or wait for the pipeline? | Use the files on disk | Stage 1 |
+| **D** | Reword stop conditions 1 and 3? Condition 1 will likely fail on a counting difference. Condition 3 uses a threshold too exact for 100 items | Yes, before labeling anything | Stage 1 labeling |
+| **E** | Which communities and which years go in the final data set, and what the finished program is used on? | Political Reddit posts, 2016–2018, matching Bond & Garrett, so the program can test their result. This replaces "cover many years." Logged PENDING 2026-11-09 | Stage 2 at full size |
+| **F** | Drop the "Unspecified" rebuild from this paper? | Yes. It becomes future work | Any time |
+| **G** | The pass bar the classifier must clear before any analysis (hard rule 1) | Set it after Stage 3, from your own two-labeler agreement | Stage 4 |
+| **H** | Where to submit, and who in the field reads the draft | Pick a venue early. Its deadline replaces the soft deadlines | Stage 3 |
+
+**Review backlog:** seven log entries from September 27–29 still say "not yet reviewed by me."
+One pass of about 30 minutes clears them. Two entries dated 2026-11-09 are new: who writes the
+code (decided), and the shortcut test with its data scope (PENDING, waiting on decision E).
+
+---
+
+## Risks to know about
+
+- **Access to the data is shrinking.** On 2026-11-09 two Academic Torrents pages for bulk Reddit
+  archives returned "not found": the per-community files and the full 2005–2025 archive. Monthly
+  files for 2026 were still listed. The Arctic Shift API is the working route, which is a reason
+  to collect soon.
+- **Claude cannot reach Arctic Shift from its own workspace.** Network settings block it. Claude
+  writes and tests the pipeline; the real downloads run on your Mac.
+- **Nothing is backed up.** The secret key used to scramble usernames exists in one copy, in
+  `.env`. Put it in a password manager. Back up your labels after every sitting.
+- **Hours.** Two earlier plans delivered about 5 of 43 planned hours. Plan each period at half the
+  hours you expect.
+
+---
+
+## Words used in this project
+
+If a document uses a term that is not here, that is a mistake in the document.
+
+**The research**
+
+- **Snope** — a comment that links to a fact-checking site. The word comes from the literature.
+- **Target** — the post or comment the snope is replying to.
+- **Pair** — one target plus the snope that answers it. One pair is one item to label.
+- **Typology** — the set of categories. Parekh's has six, each describing what the snope is doing.
+- **Codebook** — the written rules for choosing a category. It exists so two people reading the
+  same pair would choose the same one.
+- **Label** (also "annotate" or "code") — read a pair and assign it a category by hand.
+- **Instrument** — the measuring tool. Here, the program that assigns categories.
+  "Instrument-primary" means the paper's main result is that the tool works, not what it finds.
+- **Corpus** — the whole collection of text being studied.
+- **Shortcut** (researchers say "proxy") — a stand-in measurement: counting something easy to
+  count in place of the thing you care about. Here, counting replies with a fact-check link in
+  place of reading what each reply does.
+- **Evaluate vs. apply** — to evaluate the program is to score it against human labels. To apply
+  it is to run it on new data once it has passed. Some labels have to come from the data it will
+  be applied to, or the score says nothing about that data.
+
+**Measuring agreement**
+
+- **Agreement** — how often two labelers pick the same category for the same items.
+- **Kappa (κ)** — an agreement score with luck removed. 0 means no better than chance, 1 means
+  perfect. It is used instead of a plain percentage because when one category is very common, two
+  people agree often by accident.
+- **Human–human κ** — κ between two people. Parekh reported 0.62. It matters because a program
+  cannot be expected to agree with people more than people agree with each other.
+- **Model–human κ** — κ between a program's labels and a person's. This is the paper's main
+  number, shown beside the human–human one.
+- **Double-code** — two people label the same items without seeing each other's answers. It is
+  the only way to get a human–human κ.
+- **Ceiling** — the best score that is realistic. Here, the human–human κ.
+
+**Building the program**
+
+- **Classifier** — a program that assigns a category to each item.
+- **Baseline** — the simplest method that could work, run first so every fancier method has a
+  number to beat.
+- **TF-IDF baseline** — a baseline that turns each text into word counts, with rare words
+  weighted more, and fits a simple model on them. It understands nothing about meaning. If a
+  language model cannot beat word counts, something is wrong with the data or the setup.
+- **Encoder** (BERT, RoBERTa, DistilBERT) — a small language model that reads text and outputs a
+  category. Small enough to train on a free cloud notebook.
+- **Fine-tune** — take an existing model and adjust it on your labeled examples so it learns your
+  categories. The opposite of training from scratch.
+- **Zero-shot** — giving a large AI model only the category definitions, with no examples to
+  learn from, and asking it to label.
+- **Evaluation set** (also "held-out set") — labeled items the program never sees while
+  learning, used only to score it. Scoring on items it trained on would measure memorizing.
+- **Precision** — of the items the program called category X, the share that are X.
+- **Recall** — of the items that are X, the share the program found.
+- **F1** — one number combining precision and recall for a category.
+- **Macro-F1** — the average of F1 across all categories, each counted equally. It stops a good
+  score on the biggest category from hiding failure on the small ones.
+- **Validation gate** — hard rule 1: no analysis until the classifier clears a bar set in advance
+  on the evaluation set.
+
+**The data**
+
+- **Arctic Shift** — a volunteer-run public archive of Reddit, and this project's data source.
+- **Pipeline** — the code that downloads, cleans, and stores the data.
+- **Hash** (also "pseudonymize") — replace each username with a scrambled code. The same user
+  always gets the same code, and it cannot be reversed without a secret key.
+- **Parquet** — a compact file format for tables.
+- **Kill criteria** — the stop conditions listed under Stage 1.
+
+---
+
+## How we work
+
+Decided 2026-11-09 (see the log entry of that date).
+
+- **You:** the decisions, the codebook, the labeling, and the code the paper has to justify: what
+  counts as a snope, how items are sampled, how results are scored, and the classifiers. The
+  paper's writing is yours.
+- **Claude:** the pipelines (download, clean, store), helper tools, and tests. Claude also
+  explains, critiques, and pushes back. You review what Claude builds and should be able to say
+  what each piece does.
+- **Plain language.** Documents are written so you could explain them to someone else. A new
+  term gets a line in the word list above before it is used.
+- **This file is updated at the end of every working session,** and it is the only file that
+  carries status.
 
 ---
 
@@ -143,29 +236,16 @@ decided, not a backfill.
 
 | File | What it is |
 |---|---|
-| `START-HERE.md` | this file — the map and the decided/open ledger |
-| `decisions-log.md` | dated entries, with an index at the top. **Outranks everything** |
-| `direction.md` | the direction: snope-function classification. **ADOPTED 2026-09-27** |
-| `research-question-criteria.md` | the standard a candidate question must meet |
-| `reading-list.md` | tiered annotated bibliography with per-entry citation confidence |
-| `prior-work/` | literature scans against specific candidates |
-| `plans/` | implementation plans. **R1 is active**; the X-era plans are in `archive/plans/` |
-| `archive/` | superseded designs, plans, and the Community Notes audit. **Do not plan from it.** Its README maps old paths to new |
+| `docs/START-HERE.md` | This file: status, next step, stages, word list |
+| `docs/decisions-log.md` | Dated record of every decision. Outranks everything else |
+| `docs/direction.md` | The research design and the reasoning behind it |
+| `docs/plans/week-03-r1-pilot.md` | Detailed steps for Stage 1 |
+| `docs/plans/r1-arctic-fetch.md` | The specification for the data pipeline, which Claude builds from |
+| `docs/reading-list.md` | What to read, in order, with notes |
+| `docs/prior-work/` | Searches for work that overlaps this project |
+| `docs/research-question-criteria.md` | The tests a research question has to pass |
+| `docs/archive/` | Old designs and old versions. Do not plan from it |
+| `CLAUDE.md` | Standing rules for any AI session in this folder |
 
-**Not in this repo:** the data-science roadmap artifact (rev. 3, 2026-08-20), which carries the
-lettered work items — A1–A5 for the Alumni app, **R1–R4 for this project**, F and D for
-foundations and deferred work. R1 is the pilot, R2 corpus reconstruction, R3 the classifier, R4
-the inductive typology. R2 and R3 implement part (a) of `direction.md`; R4 implements part (b).
-
----
-
-## Two hard rules worth repeating
-
-The full list is in `CLAUDE.md`. These two have already been broken or nearly so.
-
-- **Every editorial or modeling choice gets a dated log entry the day it is made.** First person
-  where the entry is about James. A choice not yet made is logged `PENDING` and marked NOT
-  DECIDED, never backfilled. The August reassessment went unlogged for seven weeks, and the
-  archive question was described as undecided for two months after it had been decided.
-- **Collect before building.** Data not collected now may be uncollectable later. The first
-  Arctic Shift pull started 2026-09-27. Further pulls wait on the corpus-scope decision.
+Outside the repo, on claude.ai: the **Partisan Persistence Roadmap** (the stages in more detail,
+with what to learn before each) and the **Full Project Audit** of 2026-11-09.

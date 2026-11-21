@@ -1,10 +1,11 @@
 # Plans
 
-**Active: `week-03-r1-pilot.md`** (R1, September 27 → October 4, 2026). **DRAFT** until James
-confirms it. The direction was adopted on 2026-09-27.
+Status and the next step live in [`../START-HERE.md`](../START-HERE.md), not here.
 
-Plans are named `week-NN-<slug>.md`. When a plan closes, seal it with a banner at
-the top and move it to `archive/plans/`.
+| File | What it is |
+|---|---|
+| `week-03-r1-pilot.md` | Detailed steps for Stage 1 (Pilot) |
+| `r1-arctic-fetch.md` | Specification for the data pipeline (Stage 2), which Claude builds |
+| `../archive/plans/` | Two sealed plans from the earlier Reddit and X designs. Do not plan from them |
 
-Sealed plans: `../archive/plans/week-01-foundation.md` (Reddit ingestion, closed early
-2026-07-26) and `../archive/plans/week-02-x-leg-foundation.md` (X leg, sealed 2026-09-25).
+Older text in these files calls the stages R1–R4. START-HERE gives the current names.

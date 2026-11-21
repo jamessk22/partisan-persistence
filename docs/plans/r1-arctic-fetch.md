@@ -1,3 +1,9 @@
+> **Note, 2026-11-09.** This is the specification for the **data pipeline (Stage 2)**. Claude builds
+> it (decisions log 2026-11-09), so "James writes the code" below no longer applies. The steps,
+> tests, and rules stand as the specification. Decisions A and B in `../START-HERE.md` come first,
+> and B may change the "only the cleaned corpus is kept" rule. Real downloads run on James's Mac,
+> because Claude's workspace cannot reach Arctic Shift.
+
 > **CONFIRMED 2026-09-29.** Written 2026-09-29 from `docs/briefs/arctic-fetch-script-brief.md`, then
 > revised the same day. Revised because the browser-tool files were found to be missing records,
 > and because James chose to store cleaned data only. The governing log entries are dated

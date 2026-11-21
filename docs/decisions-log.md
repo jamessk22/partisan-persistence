@@ -29,6 +29,8 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-09-29 | DECIDED | Author identifiers pseudonymized: HMAC-SHA256 truncated to 16 hex characters |
 | 2026-09-29 | DECIDED | Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING |
 | 2026-09-29 | PENDING | Usernames inside comment bodies: hard rule 4 cannot be met as written |
+| 2026-11-09 | DECIDED | Claude builds the data pipelines; I write the code the paper has to justify |
+| 2026-11-09 | PENDING | The demonstration and the data scope: test the fact-check-link shortcut against Bond & Garrett (2023) |
 
 ## Paths in older entries
 
@@ -661,8 +663,9 @@ unlogged choices and should each get an entry the day they are actually decided.
 
 ## 2026-09-27 — DECIDED: Arctic Shift public archives approved; supersedes the 2026-07-26 rejection
 
-*Drafted by Claude from my answers in the 2026-09-27 session. **Review status: not yet reviewed
-by me.** I change this line once I have read and corrected the reasoning.*
+*Drafted by Claude from my answers in the 2026-09-27 session.*
+***Review status: Reviewed and accepted by me***
+
 
 **Decision:** I approve Arctic Shift, the public successor archive to Pushshift, as a data source
 for this project. This supersedes the rejection of third-party Reddit archives in the 2026-07-26
@@ -706,8 +709,7 @@ Supporting reasons:
 
 1. *Keep the rejection.* Leaves the project with no Reddit source and the proposed direction with
    no data. The only remaining design would be the X leg.
-2. *Rely on Ruths / Margolin data alone.* What I asked them for is IDs plus labels. The comment
-   text would still have to come from an archive.
+2. *Rely on Ruths / Margolin data alone.* I asked them for the IDs and Labels, so the comment text would still have to come from an archive. **No response as of 2026-10-24 - likely not a viable pathway**
 3. *RFR through a sponsor.* Ruled out on 2026-07-26 and nothing has changed.
 
 **Consequences:**
@@ -1088,3 +1090,68 @@ usernames.
 **Consequences:** Settle this before the plan's Step 11 (the real runs), because option 2 changes
 the cleaning rules. Until it is settled, whether the corpus may be backed up is open too, and
 backing it up is the quickest way to meet hard rule 7.
+
+## 2026-11-09 — DECIDED: Claude builds the data pipelines; I write the code the paper has to justify
+
+*Drafted by Claude from my message in the 2026-11-09 session. **Review status: not yet reviewed
+by me.***
+
+**Decision:** I am changing the rule in `CLAUDE.md` that all of the code should be mine. Claude
+builds the data pipelines: downloading, cleaning, and storing the data, plus helper tools and
+their tests. I write the code that has to be justified in the paper: what counts as a snope, how
+items are sampled, how results are scored, and the classifiers. The paper's prose stays mine.
+
+**Why.** I have not worked on the project in weeks. The biggest reason is that it was held up by
+a large coding task in an area I have little or no experience in (processing data at scale), and
+that task has little to do with machine learning.
+
+**Alternatives considered:**
+
+1. *Keep the rule that I write everything.* I would learn data engineering as well. The
+   2026-11-09 audit's estimate is that at 4–5 hours a week the project would likely not finish
+   this school year.
+2. *Have Claude write all of the code.* Not chosen. The code behind the paper's claims is the
+   part I need to be able to explain and defend.
+
+**Consequences:**
+
+- `CLAUDE.md`, "How to work with James here," is reworded to match.
+- `plans/r1-arctic-fetch.md` says "James writes the code." That line no longer applies. The plan
+  stands as the specification Claude builds from.
+- I review what Claude builds and should be able to say what each piece does.
+- The paper should say which parts were built with AI help.
+
+## 2026-11-09 — PENDING: The demonstration and the data scope: test the fact-check-link shortcut against Bond & Garrett (2023)
+
+*Drafted by Claude from my messages in the 2026-11-09 session. **Review status: not yet reviewed
+by me.***
+
+**Status: PENDING — NOT DECIDED.** I like this angle and expect to adopt it. That is a lean, not
+a decision.
+
+**The proposal.** Several larger studies count replies that link to a fact-checking site and
+assume the link says something about the post being replied to. None checked what the reply was
+doing. The finished classifier would be used to measure how often that shortcut is wrong, and to
+see whether the main result of Bond & Garrett (*PNAS Nexus*, 2023) holds once it is fixed. The
+data scope would be political Reddit posts, 2016–2018, matching their study. This would replace
+the twenty-year measurement as the demonstration named in the 2026-09-27 instrument entry. The
+classifier, the labels, and the stages stay the same. The reading behind it is in
+`prior-work/scan-2026-11-09.md`.
+
+**Decision:** NOT DECIDED.
+
+**Alternatives considered:**
+
+1. *Keep the long-run measurement as the demonstration.* The 2026-11-09 audit found that the
+   plan never reached a twenty-year data set, and that the paper's case depended on it.
+2. *Adopt the shortcut test.* I think commenting on larger studies with a tool built from a
+   different paper is worth more than extending a paper with few citations.
+
+**What settles this:**
+
+- I read Bond & Garrett's methods myself.
+- The codebook shows whether Parekh's categories can answer "is the link about the post."
+- Stage 1 (the Pilot) passes.
+
+**Consequences if adopted:** decision E in `START-HERE.md` is answered. Some labels have to come
+from 2016–2018 data outside r/politics. `direction.md` is updated to match.

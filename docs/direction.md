@@ -5,6 +5,9 @@
 this direction gets a new log entry before any R2 work. The X / Community Notes design is the named
 fallback; spec v2 is in `archive/`.
 
+**Status, open items, and next steps are tracked only in `START-HERE.md`.** "R1" in this
+document means Stage 1 (Pilot) there.
+
 This document exists so the direction can be handed to someone else and criticized. If you are
 reading it as an outside reviewer: the section **"What could be wrong"** is the one worth your
 attention, and **"Who proposed what"** tells you which parts came from James and which came from
@@ -141,18 +144,7 @@ Do (a) first. Its error analysis tells you whether (b) is tractable.
 computational social science. James's 2026-09-27 wording was "the ML side of computational social
 science."
 
-**Open:**
-1. **Usernames in the raw Arctic Shift files** — hard rule 4 against hard rule 7. Logged PENDING
-   2026-09-27. Settle before backing those files up.
-2. **Do Ruths/Margolin have the 2,125 labels, and will they share?** Branches annotation load
-   between ~2 h and ~20 h. **Email sent 2026-09-25**; awaiting reply. Follow up if none by
-   2026-10-09 (see `START-HERE.md`).
-3. **Has this already been done?** Two scans are complete (below). Short answer: the *construct*
-   is unclaimed, the *neighbourhood* is crowded, and the differentiator rests on three things
-   holding together. **Two load-bearing papers are still unread:** PNAS Nexus 2023 (pgad018) and
-   arXiv:2601.17601 ("Why They Link"). Now R1 kill criterion 4.
-4. Corpus scope and the stack — see `START-HERE.md`.
-5. Target venue — affects framing more than content.
+**Open:** see "Decisions waiting on you" in `START-HERE.md`. Open items are no longer listed here.
 
 ---
 
@@ -299,14 +291,7 @@ computational social science.
 
 ## Immediate next actions
 
-1. ~~**Email Ruths and Margolin**~~ **Sent 2026-09-25** to derek.ruths@mcgill.ca and
-   dm658@cornell.edu, asking them to forward to Deven Parekh if he holds the data. Awaiting reply;
-   follow up 2026-10-09 if none.
-2. ~~**Settle the archive question.**~~ **Decided 2026-09-27**: Arctic Shift approved.
-3. **R1**, now the active plan in `docs/plans/`. It includes reading PNAS Nexus pgad018 and
-   arXiv:2601.17601, rebuilding ~100 target–snope pairs from r/politics Sept–Dec 2016, labeling
-   them against the published codebook, and running a zero-shot LLM on the same items. It tests
-   the four kill criteria before 100+ hours are committed.
+See "Your next step" in `START-HERE.md`. Next actions are no longer listed here.
 
 ---
 

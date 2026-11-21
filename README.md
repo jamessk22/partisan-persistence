@@ -2,114 +2,98 @@
 
 **What do people actually do with fact-checks?**
 
-A research project on how fact-check citations function in online conversation, and what that
-looks like once it can be measured at scale rather than by hand.
+A research project on what fact-check links are doing when people paste them into online
+arguments, and what that looks like once a program can sort them instead of a person reading
+each one.
 
-> **Status, September 2026.** The project's venue and design have changed twice. The current
-> direction was adopted on 2026-09-27, subject to a short pilot (R1) whose failure conditions are
-> written down in advance. `docs/START-HERE.md` says exactly what is decided and what is still
-> open.
+**Current status and next step:** [`docs/START-HERE.md`](docs/START-HERE.md)
 
 ## The idea
 
-People correct each other online by linking to fact-checking sites. Snopes, PolitiFact, and a
-long tail of others get pasted into arguments thousands of times a day. This practice has a name
-in the literature: snoping.
+People correct each other online by linking to fact-checking sites such as Snopes and
+PolitiFact. Researchers call this *snoping*.
 
-The interesting part is that a link to a fact-check is not always a correction. Sometimes it
-answers a question someone asked. Sometimes it backs up a claim rather than refuting one.
-Sometimes it is thrown into a thread doing no identifiable work at all. In 2020, Parekh, Margolin,
-and Ruths hand-labeled roughly 2,125 of these exchanges on Reddit into a six-category typology of
-what the citation was doing, found that the mix differs sharply between communities, and reported
-that corrections were a minority of uses everywhere they looked.
+A link to a fact-check is not always a correction. Sometimes it answers a question someone
+asked. Sometimes it backs up a claim. Sometimes it sits in a thread doing nothing you can name.
+In 2020, Parekh, Margolin, and Ruths read roughly 2,125 of these exchanges on Reddit by hand and
+sorted them into six categories by what the link was doing. They found the mix differs between
+communities, and that corrections were a minority of uses everywhere they looked.
 
-They labeled all of it by hand, said so in print, and asked for computational tooling to do it at
-scale. That tooling still does not exist. Building it is the project.
+They did all of it by hand, said so in the paper, and said a program was needed to do this
+sorting at scale. As far as I can find, nobody has built one. Building it is the project.
 
-This started somewhere less academic: a Jubilee debate video where contestants could summon live
-fact-checkers mid-argument. The fact-checking itself was less interesting than watching how
-differently each side treated the verdict.
+## What it will produce
 
-## What it would produce
-
-1. **A classifier** for the function of a fact-check citation, evaluated against the human
-   agreement ceiling the original annotators reported (Cohen's κ = 0.62). A model in the range of
-   0.6 to 0.7 is at that ceiling rather than failing, and the comparison is reported honestly
-   either way.
-2. **A released corpus and benchmark** for a task that currently has neither.
-3. **A measurement that was previously out of reach**: what fact-check use looks like across
-   communities and across far more than the original four-month window.
-
-A second, riskier part follows if the first works. The typology's largest category is
-"Unspecified," which was not an unexplored phenomenon but a residual bin created when two
-categories proved impossible for human coders to separate reliably. Clustering those items and
-deriving replacement categories inductively is a real attempt at something trained annotators gave
-up on. It is allowed to fail, which is what makes it a result.
+1. **A program that sorts fact-check links by what they are doing**, checked against labels made
+   by people. When two people labeled the same items in the original study, their agreement
+   score was 0.62 on a scale where 0 is chance and 1 is perfect. A program cannot be expected to
+   agree with people more than people agree with each other, so that is the bar.
+2. **A labeled data set** for a task that does not have one.
+3. **A measurement over more data than anyone could read by hand**: how fact-check links are
+   used across more communities and more years than the original four months.
 
 ## How it is built
 
-Everything is assembled from open models so that every decision the instrument makes can be
-inspected. Corpus reconstruction from public archives, then a baseline, then fine-tuned encoders,
-then a zero-shot language model for comparison, with per-class results and an error analysis
-naming the categories that are genuinely hard.
+Five stages, in order.
 
-No black-box AI sits in the evaluation loop. Every source list, threshold, and modeling choice is
-logged with a date in `docs/decisions-log.md`. The instrument is not unbiased, because no
-fact-checking system is. Its biases are written down, which is a different and more defensible
-claim.
+1. **Pilot.** A small test of whether the project can work before most of the hours are spent.
+2. **Data set.** Collect the Reddit data from a public archive, find every fact-check link, and
+   pair it with the post or comment it replied to.
+3. **Labels.** Label enough pairs by hand to teach and test a program, with a second person
+   labeling some of them so agreement can be measured.
+4. **Classifier.** Train programs to do the labeling and compare them against the human labels:
+   a simple word-count method, a small language model trained on the labels, and a large AI
+   model given only the written rules.
+5. **Paper.** Write it up.
+
+The original study also had a catch-all "Unspecified" category. Rebuilding it into something
+more useful is set aside for now.
 
 ## What this is and isn't
 
-**It measures** what a citation is doing in a conversation: correcting, answering, supporting, or
+**It measures** what a link is doing in a conversation: correcting, answering, supporting, or
 nothing identifiable.
 
-**It does not measure** what anyone privately believes. That needs surveys and human-subjects
-research, and it is out of scope. This is behavior, and the paper will say so plainly.
+**It does not measure** what anyone believes. That takes surveys and research with human
+subjects. This is behavior, and the paper will say so.
 
-Other limits worth stating up front. The labels the classifier learns from were mostly
-single-coded, so it inherits one annotator's idiosyncrasies. A model trained on one election's
-language may not generalize across two decades, which is both a threat to the design and possibly
-an interesting finding. And the neighboring literature on Twitter is large, so the case for a
-Reddit corpus has to rest on the construct being different, the threaded and scored structure
-being necessary, and the time span being longer. If those three do not hold together, the project
-is a small replication of a bigger literature and should be reconsidered.
+## Limits
 
-## A note on why it looks like this
+- Most items in the original study were labeled by only one person each, so those labels were
+  never checked by a second reader. A program trained on labels like that picks up the labeler's
+  habits.
+- A program taught on one election's language may not work on other years.
+- A lot of related research exists on Twitter. The case for this project is that it studies a
+  different thing (what the link is doing), in threaded and voted-on discussions, over a longer
+  span. If those do not hold together, it is a small repeat of bigger studies.
 
-The original design used Reddit, whose subreddits are close to ideal here: bounded, self-labeled
-communities with threaded discussion. In July 2026 that became impossible through official
-channels. Reddit now permits research access only through a program requiring university
-affiliation, an institutional email address, and an ethics-committee letter, none of which an
-independent researcher has.
+## How it got here
 
-The project moved to X and its public Community Notes dataset, and a full audit of 2.9 million
-notes confirmed that design was viable. Then a literature review in August raised a harder
-question than feasibility: whether the resulting paper would say anything a larger existing study
-had not already said better. The answer was unclear enough to justify reopening the question,
-which is how the current direction arrived.
+The first design used Reddit's official data access. In July 2026 that turned out to require a
+university affiliation, which an independent researcher does not have. The project moved to X
+and its public Community Notes data, and an audit of 2.9 million notes showed that design could
+work. A literature review in August then raised a harder question: whether the result would say
+anything larger studies had not already said. That led to the current direction, which uses
+public Reddit archives. Both earlier designs are preserved in `docs/archive/`.
 
-Both earlier designs are preserved unedited in `docs/archive/`, and the reasoning for every turn
-is in the decisions log. An instrument that only works on one platform is hostage to that
-platform's policy team, so portability above the ingestion layer is a constraint rather than a
-preference.
+The idea started with a Jubilee debate video where contestants could call on live fact-checkers
+mid-argument. Each side treated the verdict very differently. The earlier design aimed at a
+transparent tool for checking claims, and this direction does not build that.
 
-## Long term
+## How AI is used
 
-If the research phase works, the instrument becomes the seed of something larger: a transparent
-tool that lets anyone check a claim and see why the system reached its verdict, with sources,
-evidence, and reasoning included. The Jubilee fact-check button, but one you can open up and
-inspect.
+Claude builds the code that downloads, cleans, and stores the data. I make the decisions, do the
+labeling, and write the code and the text the paper has to justify. Every decision is dated in
+[`docs/decisions-log.md`](docs/decisions-log.md).
+
+The program is not unbiased, because no system for judging text is. Its choices are written down
+where anyone can check them, which is a claim I can defend.
 
 ## Feedback wanted
 
-This is early and the most useful criticism is the kind that saves months. Specifically:
-
-- **The differentiator.** The case rests on three things at once: function rather than stance,
-  threaded and scored discussion rather than flat timelines, and a long time span. Does dropping
-  any one of them leave something an existing paper already covers?
-- **The ceiling.** The human annotators agreed at κ = 0.62. Is a model that matches that
-  interesting, or does the ceiling make the whole exercise unimpressive?
-- **The inductive part.** Trained coders failed to separate two categories. Language models are
-  documented as unreliable at inductive coding. Is there a version of this that is more than a
-  hopeful clustering run?
-- **Prior work.** If someone has already done exactly this, I would rather find out now.
+- **Is the difference real?** The case rests on three things together: what the link is doing
+  rather than which side it takes, threaded and voted-on discussion, and a long time span. Does
+  dropping one leave something an existing paper already covers?
+- **Is matching human agreement interesting?** People agreed at 0.62. Is a program that reaches
+  that worth a paper?
+- **Prior work.** If someone has already done this, I would rather find out now.

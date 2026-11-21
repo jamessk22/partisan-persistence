@@ -12,6 +12,8 @@ either.** See `../START-HERE.md` for what is current.
 | `question-criteria-superseded.md` | First pass at research-question criteria, 2026-07-28 (originally `question-criteria.md`) | Absorbed into `../research-question-criteria.md` (written 2026-08-06; this file archived 2026-09-14), which covers the same ground with the instrument/finding split added. Kept because it is the earlier reasoning, not because anything is missing from it. |
 | `plans/` | The two X-era implementation plans: `week-01-foundation.md` (Reddit ingestion, sealed 2026-07-26) and `week-02-x-leg-foundation.md` (X leg, sealed 2026-09-25) | Both describe abandoned designs. Kept as the record of what was intended versus what happened. |
 | `community-notes-audit/` | The Community Notes viability audit and its two result runs | Real measured work over 2.9M notes, and it answered its question (yes, viable). It served the X design only. **Cite `-results2.md`, never `-results1.md`** — the first run's status-transition matrix was broken by a wrong column name. |
+| `pre-cleanup-2026-11-09/` | Copies of eight files as they stood before the 2026-11-09 cleanup: `CLAUDE.md`, `README.md`, `START-HERE.md`, `direction.md`, `decisions-log.md`, and three files from `plans/` | The cleanup made `START-HERE.md` the only file that carries status and rewrote or trimmed the others. These are the earlier versions, including edits that were never committed. |
+| `data-science-roadmap-rev5.html` | The old Data Science Project Roadmap page, rev. 5 (2026-10-13) | Replaced on 2026-11-09 by the Partisan Persistence Roadmap. Holds the shelved Alumni app cards and the full skills tables, which the new roadmap leaves out. |
 
 ## Old paths → current paths
 
