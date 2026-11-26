@@ -2,27 +2,35 @@
 
 The one place to see where this project stands and what to do next.
 
-**Last updated: 2026-11-09.** Status is written here and nowhere else. If another file disagrees
+**Last updated: 2026-11-26.** Status is written here and nowhere else. If another file disagrees
 with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
 
 ## Your next step
 
-1. **Answer decisions A and B below** (about 10 minutes). They unblock Claude building the data
-   pipeline.
-2. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
+1. **Before the first real download** (about 45 minutes): review the 2026-09-29 and 2026-11-26
+   log entries (the rest of the review backlog can wait), and copy `AUTHOR_HASH_SALT` from `.env`
+   into your password manager.
+2. **Start collecting** (Stage 2 plan, Step 11). Each command resumes where it stopped, so
+   interrupting it costs nothing. Run at most two at a time, each in its own terminal:
+   `caffeinate -i .venv/bin/python -m pp.arctic_fetch run politics/posts-2016-09` (and -10, -11,
+   -12; about 15 minutes each), then the comment months, `run politics/comments-2016-11` and
+   `run politics/comments-2016-09` first. A comment month takes about 15 hours. After November
+   finishes, run `.venv/bin/python -m pp.arctic_fetch archive-size`: if it says the projection
+   is over 1.5 GB, stop and talk to Claude.
+3. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
    your own words in `docs/pilot/codebook.md`: the six categories, which one wins when two fit,
    and exactly what counts as a snope and its target. Also note which of the three counts
    (8,084 / 1,044 / 225) belongs to r/politics. Everything in Stage 1 depends on this file.
    While you are in the paper, note whether the categories separate "the link is about the post"
    from "the link supports the post." Decision E depends on it.
-3. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
+4. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
    methods closely: it is the study this project would test (see "Why it matters" below).
 
-**Claude's next step:** build the data pipeline (Stage 2), once A and B are answered.
+**Claude's next step:** review the overnight logs and provenance files with you, then build the Step 12 helpers (manifest draft, daily-count plot).
 
 ---
 
@@ -91,7 +99,8 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
 
 ## Where things stand
 
-- **Code:** none that runs for this direction. Last code commit was 2026-07-27.
+- **Code:** the Stage 2 pipeline is built and tested (`src/pp/arctic_fetch.py`, `arctic_clean.py`;
+  233 tests). It passed the match test on 2026-11-26 (log entry of that date).
 - **Data on your Mac:** r/politics posts for September–December 2016, and comments for
   September 1 – October 10 only (40 of 122 days). These came from a browser tool that drops about
   0.3% of records. That is fine for Stage 1 and not fine for the final data set.
@@ -108,13 +117,13 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
 
 ## Decisions waiting on you
 
-Each has a recommended answer from the audit. A and B block Claude's pipeline work. The rest can
-wait until the stage named.
+Each has a recommended answer from the audit. A and B are decided. The rest can wait until the
+stage named.
 
 | | Question | Recommended | Needed before |
 |---|---|---|---|
-| **A** | Comment text sometimes contains usernames (`/u/name`). Leave the text as written, or mask them? | Leave as written. Never release comment text, only comment IDs and labels | Pipeline build |
-| **B** | After cleaning, delete the raw downloads or keep a compressed copy? (The 2026-09-29 log entry says delete.) | Keep a compressed copy on your Mac for now. It is about 1 GB | Pipeline build |
+| ~~A~~ | ~~Usernames inside comment text~~ | **Decided 2026-11-26:** left as written, never released | — |
+| ~~B~~ | ~~Delete the raw downloads or keep a compressed copy?~~ | **Decided 2026-11-26:** keep a zstd copy with `author` hashed (about 1 GB) | — |
 | **C** | Run Stage 1 on the files already on disk, or wait for the pipeline? | Use the files on disk | Stage 1 |
 | **D** | Reword stop conditions 1 and 3? Condition 1 will likely fail on a counting difference. Condition 3 uses a threshold too exact for 100 items | Yes, before labeling anything | Stage 1 labeling |
 | **E** | Which communities and which years go in the final data set, and what the finished program is used on? | Political Reddit posts, 2016–2018, matching Bond & Garrett, so the program can test their result. This replaces "cover many years." Logged PENDING 2026-11-09 | Stage 2 at full size |
@@ -122,9 +131,9 @@ wait until the stage named.
 | **G** | The pass bar the classifier must clear before any analysis (hard rule 1) | Set it after Stage 3, from your own two-labeler agreement | Stage 4 |
 | **H** | Where to submit, and who in the field reads the draft | Pick a venue early. Its deadline replaces the soft deadlines | Stage 3 |
 
-**Review backlog:** seven log entries from September 27–29 still say "not yet reviewed by me."
-One pass of about 30 minutes clears them. Two entries dated 2026-11-09 are new: who writes the
-code (decided), and the shortcut test with its data scope (PENDING, waiting on decision E).
+**Review backlog:** twelve log entries still say "not yet reviewed by me": seven from September
+27–29, two from 2026-11-09, and three from 2026-11-26 (A, B, author flair). One pass of about 40
+minutes clears them.
 
 ---
 
@@ -134,8 +143,9 @@ code (decided), and the shortcut test with its data scope (PENDING, waiting on d
   archives returned "not found": the per-community files and the full 2005–2025 archive. Monthly
   files for 2026 were still listed. The Arctic Shift API is the working route, which is a reason
   to collect soon.
-- **Claude cannot reach Arctic Shift from its own workspace.** Network settings block it. Claude
-  writes and tests the pipeline; the real downloads run on your Mac.
+- **Claude can now reach Arctic Shift from its workspace** (checked 2026-11-26; it could not on
+  2026-11-09). Claude can run the short match test itself. The overnight downloads still run on
+  your Mac, because a Claude session doesn't stay open overnight.
 - **Nothing is backed up.** The secret key used to scramble usernames exists in one copy, in
   `.env`. Put it in a password manager. Back up your labels after every sitting.
 - **Hours.** Two earlier plans delivered about 5 of 43 planned hours. Plan each period at half the

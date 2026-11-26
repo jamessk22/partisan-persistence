@@ -9,6 +9,129 @@
 > and because James chose to store cleaned data only. The governing log entries are dated
 > 2026-09-29 and are **not yet reviewed by James**. Review them before Step 1.
 
+## 2026-11-26 revision (build plan)
+Approved by James 2026-11-26 after an adversarial review. **Where this section and the rest of the
+file disagree, this section wins.** Everything it does not change is built as written below.
+
+### Facts corrected or added (spec facts table)
+
+| Fact | Evidence (2026-11-26) |
+|---|---|
+| Reachable from Claude's workspace | probes returned `d88zq4l`, 20 fields |
+| Default order is **descending**; `sort=asc` must always be sent | no-sort window returned …008, …002, …000 |
+| The timeout body `{"data":null,"error":"Timeout…"}` arrives with **HTTP 422** (status may vary) | one-day `limit=auto` query; not reproducible on retry, load-dependent |
+| A float `after` → 400 + JSON validation error | probe |
+| `created_utc`, `retrieved_on` are ints on every row | all 2.5M comments + 158,816 posts |
+| Max comments in one second: 28 | full Sep–Oct file |
+| **Comment author flair: 4.9% overall, ~13.5% from Oct 1** (not "16 of 300k") | full-file count; the 300k sample was all pre-Oct |
+| zstd on the 30-day Sep–Oct comment file: 1.34 GB → 161 MB | measured; projects to **0.7–1.0 GB** for the four-month archive |
+| Parquet has no seconds unit: `timestamp[s, UTC]` reads back as `ms` | pyarrow 26.0.1 + pandas 3.0.5 |
+| `CompressedOutputStream` takes no level; `pa.Codec("zstd", compression_level=19).compress()` works | pyarrow 26.0.1 |
+| A `*.parquet.tmp` inside the corpus folder is read by `pd.read_parquet` (rows doubled) | reproduced |
+
+### Changes to the spec
+
+**1. Subreddit as a parameter (scope option 2).** `Subreddit(name, id)`, `SUBREDDITS = {politics}`,
+chunk keys `politics/<kind>-<month>`. Every check that names politics becomes a function of the
+subreddit. **Every per-chunk path is derived from the chunk key**: corpus, archive, provenance,
+checkpoint, log, temp `.jsonl`, `.tmp`. `load_checkpoint` refuses a mismatched `chunk` as well as
+mismatched bounds. Step 1 test: all derived paths are distinct. Not done: per-year field sets
+(SchemaDrift stops the run; a new set is a new log entry).
+
+**2. Author-hashed raw archive (log B).** `data/archive/arctic_shift/<sub>/<kind>-<month>.jsonl.zst`.
+Each line is the raw record with `author` renamed **in place** to `author_hash` (hashed), all else
+unchanged, serialized with D6. Written as ~8 MB chunks via `pa.Codec("zstd", 19).compress`, read
+back with `pa.CompressedInputStream`. `verify_archive` compares **bytes**: each archived line equals
+D6(expected), with expected rebuilt in verify from the raw line. This catches type changes
+(True→1), key order, truncation and dropped frames (line count). Provenance gains `archive_sha256`
+and `archive_bytes`, and so does the Step 12 manifest list.
+
+**3. `get_page` classification order** (the spec's body-first order made 429/5xx never retried,
+and its Step 3 tests contradicted each other):
+1. `error` contains "Timeout", at any status → `ServerTimeout`
+2. 429 → `RateLimited`; 5xx, client timeout, connection error → `Transient`, whatever the body
+3. 200 with `data` a list → return it
+4. anything else → `BadResponse` (fatal)
+
+Exact params: `subreddit, after, before, limit, sort=asc`. With no `sort`, `FakeArctic` returns
+**descending**, as the real API does, so a dropped `sort` fails the tests. The 422 "Change 4"
+from rev 1 is deleted: a 422 timeout is rule 1.
+
+**4. Stop rule** (the spec's `after=T, limit=1` probe could declare "done" with records still unfetched
+in a busy second): a page with no new records means done **only if `len(page)` is less than the
+request's floor** (L for `limit=L`, 100 for `auto`); otherwise `StuckSecond`. The Step 5 stuck test
+runs with `limit=7`; two variants, with and without later records.
+
+**5. Crash safety and finishing:**
+- No checkpoint → open the `.jsonl` with `"w"`.
+- On resume, a file shorter than `bytes_written` → raise, never truncate upward. New decision rule:
+  if `verify_raw` fails or the file is short, delete that chunk's staging `.jsonl` and checkpoint
+  and fetch again.
+- fsync each checkpoint temp file before `os.replace`.
+- **Outputs are not trusted across a restart.** On resume past `fetched`, delete both `.tmp` files
+  and rebuild them from the `.jsonl`; both verifies run in the same process right before the renames.
+  The archive and clean steps run in one process (no persisted `archived` stage).
+- Order: fsync outputs → `os.replace` both (overwriting is fine) → provenance → save `done` → delete
+  the `.jsonl`. `run` on a `done` chunk deletes any leftover `.jsonl` or `.tmp` and makes zero calls.
+- **Every `.tmp` lives in `data/staging/`** (same volume, so the rename is still atomic). It is
+  never written inside `corpus/` or `archive/`.
+
+**6. Timestamps.** Schema stays `timestamp("s", tz="UTC")`, and `clean_*` emits ints. Step 10 asserts
+a read-back of `datetime64[ms, UTC]`, plus a pinned value: `d88zq4l` reads back as
+2016-10-01T00:00:00Z. `verify_parquet` casts the read-back table to the declared schema before
+comparing.
+
+**7. D11 restated.** With `ParquetWriter`, row-group size = `batch_rows`, and memory scales with it
+(~340 MB at 50k, ~790 MB at 250k for a 2.1M-row month). The choice is offered as batch_rows ∈ {50k, 100k,
+250k} × level ∈ {10, 19} × page size ∈ {1 MB, 8 MB}, with measured size, time and RAM. The "one group
+per file" option is dropped.
+
+**2b. Author flair kept** (log 2026-11-26): `author_flair_text`, `author_flair_css_class` are
+*keep* for both kinds. Comments 16 columns, posts 20.
+
+**2c. Archive size cutoff** (log B): 1.5 GB for the four months. After Night 1 (which includes
+November), a helper projects the total from `archive_bytes`; over 1.5 GB → stop before Night 2 and
+ask James. No automatic deletion.
+
+**2d. Fetch early** (James, 2026-11-26): `fetch <chunk>` with no `--out` writes to the same
+staging paths and checkpoint that `run` uses, so a chunk fetched early is resumed by `run` at stage
+`fetched`. Real fetches may start as soon as the match test passes.
+
+**8. Small fixes.** `author_key(salt: str) -> bytes` (UTF-8) in `hashing.py`, the only conversion,
+named in the manifest. `fetch --limit {auto,100}` for Step 8.4. Logs and reports carry only status,
+line number, id and field name; for a bad response, status, length, and a short `error` string;
+never `data`. The Step 9 no-value assertion is extended to the verify reports. Match-test raw goes
+in one staging folder and is deleted after the D11 measurement. For D11 only, it may be cleaned
+with a test key into scratch.
+
+### Who does what
+
+| Spec step | Claude | James |
+|---|---|---|
+| 0 | pin pyarrow 26.0.1, add a `pytest` dev extra, install | review the log entries; back up the salt; D1 User-Agent |
+| 1–7 | code + tests (no real request until D1 is set) | review; explain each piece back |
+| 8 match test | runs it from the workspace; reports the extras count | reads the result |
+| 9–10 | code + tests; D11 measurement | picks D11 (log entry) |
+| 11 real runs | — | Mac, `caffeinate`; posts by day, comments over two nights |
+| 12 | helper that drafts MANIFEST.md + the daily-count plot | reviews; deletes the browser-tool files **only after decision C is settled and Stage 1 no longer reads them** |
+
+**Backups (hard rule 7):** `data/corpus/` (with provenance) and `data/archive/` only. Never
+`data/staging/` or `data/raw/`. Step 12 Done also checks that `data/staging/` holds no `.jsonl`.
+
+Commits are proposed after Step 8 and after Step 10, each message confirmed by James.
+
+### Decision rules for the build
+
+- This plan and the spec disagree → this plan wins.
+- Library functions take `key: bytes`; only `main()` imports `config`; tests never import it.
+- Pre-existing empty `cli.py`, `db.py`, `tests/test_db.py`: left alone.
+- Out of scope: row filtering, masking text, other subreddits or years, database ingestion, snope
+  detection (James's code).
+- Stop and ask: the match test finds a reference id the script lacks; a probe contradicts the
+  facts table; any RuleViolation or SchemaDrift on real data.
+
+---
+
 # R1 sub-plan: fetch and clean the Arctic Shift corpus
 
 **Replaces:** week-03 Block 1 in full (the browser download, verification, the 2016-12-31
@@ -462,7 +585,7 @@ Write the tests first, from hand-built raw records.
 | D8 | Storage | Cleaned Parquet only (zstd), one file per kind per month, subreddit in the folder path. The raw `.jsonl` is temporary; its sha256 is kept |
 | D9 | Author identifiers | HMAC-SHA256, 16 hex characters, applied during cleaning |
 | D10 | Cleaning rules | The two tables above |
-| D11 | zstd level, page size, row-group size | **Not yet decided:** measured in Step 10. The benchmark points to level 19 with 8 MB pages; the row-group size is open |
+| D11 | zstd level, page size, row-group size | **Decided 2026-11-26:** level 19, 8 MB pages, 100k-row groups (`batch_rows`). Measured on the 2.1M-row Sep–Oct file: 154.5 MB, 94 s, 774 MB peak RAM; 12 options compared |
 
 ---
 

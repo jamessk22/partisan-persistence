@@ -58,10 +58,11 @@ different problem. Do not carry the old stack forward as though it were decided.
    new information. Telegram was deferred on a milestone of the X leg, which is now only the
    fallback, so it is not scope. Push back hard on scope creep; this project has already lost one
    venue.
-4. **Privacy.** Author identifiers hashed at ingestion; usernames never stored or needed. The
-   hashing scheme and the cleaned-data-only rule are logged 2026-09-29 (awaiting James's review).
-   **Open:** usernames that appear inside comment text (log 2026-09-29 PENDING; decision A in
-   `START-HERE.md`). Until it is settled, do not back up or share comment text or the raw files.
+4. **Privacy.** Author identifiers hashed at ingestion; usernames never stored in any author
+   field or needed. Text (`body`, `title`, `selftext`) is stored as written, `/u/name` mentions
+   included, and is **never released**: only IDs, labels, and counts leave the project (log
+   2026-11-26). The hashing scheme is logged 2026-09-29. The kept raw archive has `author` hashed
+   too (log 2026-11-26, amending the 2026-09-29 cleaned-only rule).
 5. **Framing.** The pipeline is *transparently biased*, not "unbiased." Claim auditability, never
    neutrality.
 6. **Timestamps are load-bearing.** Whatever the venue, reading the wrong time column fails

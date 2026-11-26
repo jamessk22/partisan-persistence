@@ -27,10 +27,14 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-09-28 | PENDING | Hard rule 1 (validation gate) rewritten for classification: κ gate plus a Correction-class floor |
 | 2026-09-29 | DECIDED | R1 collection moves to an API script; all four months re-fetched after the browser tool was found to drop records |
 | 2026-09-29 | DECIDED | Author identifiers pseudonymized: HMAC-SHA256 truncated to 16 hex characters |
-| 2026-09-29 | DECIDED | Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING |
-| 2026-09-29 | PENDING | Usernames inside comment bodies: hard rule 4 cannot be met as written |
+| 2026-09-29 | DECIDED | Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING *(amended 2026-11-26: an author-hashed raw archive is kept for Sep–Dec 2016)* |
+| 2026-09-29 | RESOLVED 2026-11-26 | Usernames inside comment bodies: hard rule 4 cannot be met as written *(text left as written, never released)* |
 | 2026-11-09 | DECIDED | Claude builds the data pipelines; I write the code the paper has to justify |
 | 2026-11-09 | PENDING | The demonstration and the data scope: test the fact-check-link shortcut against Bond & Garrett (2023) |
+| 2026-11-26 | DECIDED | Usernames inside comment text are left as written; resolves the 2026-09-29 PENDING |
+| 2026-11-26 | DECIDED | Keep a compressed raw archive of the Sep–Dec 2016 pull, with `author` hashed; amends the 2026-09-29 cleaned-only entry |
+| 2026-11-26 | DECIDED | Author flair is kept in the cleaned corpus; corrects the evidence in the 2026-09-29 cleaned-only entry |
+| 2026-11-26 | DECIDED | The collection script passes the match test and is cleared for real runs |
 
 ## Paths in older entries
 
@@ -1155,3 +1159,129 @@ classifier, the labels, and the stages stay the same. The reading behind it is i
 
 **Consequences if adopted:** decision E in `START-HERE.md` is answered. Some labels have to come
 from 2016–2018 data outside r/politics. `direction.md` is updated to match.
+
+## 2026-11-26 — DECIDED: Usernames inside comment text are left as written; resolves the 2026-09-29 PENDING
+
+*Drafted by Claude from my answer in the 2026-11-26 session (decision A in `START-HERE.md`).
+**Review status: not yet reviewed by me.***
+
+**Decision:** `body`, `title`, and `selftext` are stored exactly as written, including `/u/name`
+mentions and names in plain text. Comment and post text is never released. What leaves this
+project is comment and post IDs, labels, and counts, from which anyone with archive access can
+look the text up.
+
+**Alternatives considered:**
+
+1. *Mask `/u/name` patterns during cleaning* (option 2 of the 2026-09-29 entry). Rejected: it
+   misses names written in plain text, so it would not make the text username-free. It also
+   changes what the classifier reads, so the classifier would see different text from what
+   people on Reddit wrote.
+2. *Leave it unaddressed and only disclose it* (option 3). Rejected in favor of a rule that says
+   what may and may not leave the project.
+
+**Consequences:**
+
+- Hard rule 4 now reads: author identifiers are pseudonymized at ingestion; text is stored as
+  written and never released. `CLAUDE.md` is updated to match.
+- The cleaning rules do not change. The pipeline can be built.
+- The corpus can be backed up under hard rule 7, to storage only I control.
+- **Not decided here:** whether sending text to a third-party model for the Pilot's zero-shot run
+  (week-03 Block 6) counts as releasing it. Settle that before Block 6.
+
+## 2026-11-26 — DECIDED: Keep a compressed raw archive of the Sep–Dec 2016 pull, with `author` hashed; amends the 2026-09-29 cleaned-only entry
+
+*Drafted by Claude from my answers in the 2026-11-26 session (decision B in `START-HERE.md`).
+**Review status: not yet reviewed by me.***
+
+**Decision:** Each chunk's raw pull is kept as a zstd-compressed `.jsonl` alongside the cleaned
+Parquet file. It keeps every field Arctic Shift returned, unchanged, except `author`, which is
+replaced by the same `author_hash` used in the corpus. The SHA-256 of the true raw download is
+still recorded. My rule: keep the archive if it is about 1 GB, and don't otherwise. "About 1 GB"
+means **at most 1.5 GB** for the four months. Measured: zstd compresses the 30-day Sep–Oct
+browser-tool comment file from 1.34 GB to 161 MB, which projects to about 0.7–1.0 GB. November is
+projected, not measured, so the archive is kept **on condition**: after the first overnight run,
+which includes November, the projected total is checked. If it is over 1.5 GB, the pipeline stops
+before the second night and asks me. Nothing is deleted automatically.
+
+**Alternatives considered:**
+
+1. *Delete the raw after verifying it* (the 2026-09-29 decision). Every cleaning rule stays
+   permanent. Rejected for this pull: at about 1 GB, the cost of being able to reverse a cleaning
+   mistake is small.
+2. *Keep the raw byte for byte, usernames included.* Rejected: it breaks hard rule 4, which is
+   the problem the 2026-09-29 entry was written to solve.
+
+**Consequences:**
+
+- Cleaning rules can be revised later from the archive without collecting again. A revision is
+  still a new entry here.
+- The archive keeps author flair, which the corpus drops. Flair is not a username, so hard rule 4
+  holds. Like all text, it is never released.
+- If the hash key is lost, the archive cannot be re-hashed from names. Backing up the key stays
+  necessary.
+- **Scope:** this covers the Sep–Dec 2016 r/politics pull only. The 2026-09-29 entry rejected a
+  raw archive at the 50+ GB scale, and that still stands. Any larger pull (decision E) gets its
+  own size estimate and the same test.
+- The plan (`plans/r1-arctic-fetch.md`) changes: the temp `.jsonl` is compressed into the archive
+  and checked before it is deleted.
+
+## 2026-11-26 — DECIDED: Author flair is kept in the cleaned corpus; corrects the evidence in the 2026-09-29 cleaned-only entry
+
+*Drafted by Claude from my answer in the 2026-11-26 session. **Review status: not yet reviewed by
+me.***
+
+**Decision:** `author_flair_text` and `author_flair_css_class` are kept, unchanged, as nullable
+string columns in both the comment and the post tables. This reverses the "dropped, as a loss I
+chose" rule for flair in the 2026-09-29 entry.
+
+**Why the earlier rule was wrong.** It rested on "16 of 300k comments have it." That sample was
+the first 300k rows of the Sep–Oct file, all from before October. Counted over the whole file,
+4.9% of comments have flair, and about 13.5% from 2016-10-01 onward. Posts: 4.7%, as logged.
+Flair is a self-chosen label, often partisan, so it may matter to a study of how partisans use
+fact-checks.
+
+**Alternatives considered:**
+
+1. *Keep dropping it, with the evidence corrected.* Rejected: at 13.5%, it is not a rounding loss.
+2. *Keep it only in the raw archive.* Possible, since the archive keeps it either way, but every
+   later use would mean reprocessing the archive.
+
+**Consequences:**
+
+- Comments have 16 columns, not 14. Posts have 20, not 18.
+- Flair is user-written text. Under the first 2026-11-26 entry it is stored as written and never
+  released. It is not a username, so hard rule 4 holds.
+- The remaining evidence in the 2026-09-29 tables came from the same 300k sample for comments.
+  The pipeline checks every "dropped, checked" rule on every row, so a wrong claim there stops the
+  run instead of losing data.
+
+## 2026-11-26 — DECIDED: The collection script passes the match test and is cleared for real runs
+
+*Drafted by Claude from the 2026-11-26 session. **Review status: not yet reviewed by me.***
+
+**Decision:** The fetch script (`python -m pp.arctic_fetch`) is cleared to collect the four
+r/politics months, per `plans/r1-arctic-fetch.md` Step 8.
+
+**Result, on the window 2016-10-01 00:00 to 2016-10-02 00:00 UTC:**
+
+- The script found 46,732 comments, and the browser-tool file 46,574. Every browser-tool id is in
+  the script's set.
+- **The 158 extras (0.34%) are the measured size of the browser tool's loss.** All 158 sit at a
+  second shared with another comment, which is the page-break loss. None sit at the window start;
+  that boundary is not tested here, because the browser-tool file does not start on Oct 1. Each of
+  the 158 came back when its second was queried alone.
+- A second fetch at `limit=100` gave the identical set of ids. A third fetch, killed mid-run with
+  SIGTERM after 34 pages and then resumed, also gave the identical set, with no duplicate lines.
+- 20 records chosen at random from both sets were equal field by field.
+- In the `auto` run (the one log kept), the server returned 65 timeouts (HTTP 422). All were
+  retried, none reached the 8-failure limit, and the limit dropped to 100 as designed. Even before
+  that, `auto` was returning 100 per page. Timeouts in the other runs were not counted.
+
+**Alternatives considered:** none. This step was a gate, not a choice.
+
+**Consequences:**
+
+- Collection rate is about 2.6 s per page of 100, so a comment month takes about 15 h, not the
+  one night the plan assumed. The four months take about 30 h with two processes in parallel.
+- The match-test raw files were deleted after the D11 measurement. One log was kept, in
+  `data/staging/`.
