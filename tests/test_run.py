@@ -490,3 +490,76 @@ def test_run_on_an_empty_window(tmp_path):
     assert pq.read_table(paths.parquet).num_rows == 0
     assert json.loads(paths.provenance.read_text())["rows"] == 0
     assert af.load_checkpoint(paths.checkpoint, POSTS).stage == "done"
+
+
+# verify_corpus
+
+def two_done_chunks(tmp_path):
+    _, comments = start_run(tmp_path, COMMENTS, comment_records())
+    _, posts = start_run(tmp_path, POSTS, post_records())
+    return comments, posts
+
+
+def test_verify_corpus_passes_on_finished_chunks(tmp_path):
+    two_done_chunks(tmp_path)
+    result = af.verify_corpus(tmp_path)
+    assert result["ok"] is True
+    assert sorted(result["verified"]) == sorted([COMMENTS.key, POSTS.key])
+    assert len(result["missing"]) == 6 and COMMENTS.key not in result["missing"]
+    assert result["problems"] == [] and result["unexpected_files"] == []
+
+
+def test_verify_corpus_catches_a_changed_byte(tmp_path):
+    comments, _ = two_done_chunks(tmp_path)
+    data = bytearray(comments.parquet.read_bytes())
+    data[len(data) // 2] ^= 0xFF
+    comments.parquet.write_bytes(bytes(data))
+    result = af.verify_corpus(tmp_path)
+    assert result["ok"] is False
+    assert result["verified"] == [POSTS.key]
+    assert result["problems"] == [f"{COMMENTS.key}: parquet does not match its provenance (sha256 or size)"]
+
+
+def test_verify_corpus_catches_a_truncated_archive(tmp_path):
+    _, posts = two_done_chunks(tmp_path)
+    posts.archive.write_bytes(posts.archive.read_bytes()[:-10])
+    result = af.verify_corpus(tmp_path)
+    assert result["problems"] == [f"{POSTS.key}: archive does not match its provenance (sha256 or size)"]
+
+
+def test_verify_corpus_catches_a_missing_file(tmp_path):
+    comments, _ = two_done_chunks(tmp_path)
+    comments.archive.unlink()
+    result = af.verify_corpus(tmp_path)
+    assert result["ok"] is False
+    assert result["problems"] == [f"{COMMENTS.key}: archive file missing"]
+
+
+def test_verify_corpus_flags_files_the_pipeline_did_not_write(tmp_path):
+    comments, _ = two_done_chunks(tmp_path)
+    (comments.parquet.parent / "2016-11.parquet").write_bytes(comments.parquet.read_bytes())
+    (comments.parquet.parent / ".DS_Store").write_bytes(b"finder")
+    result = af.verify_corpus(tmp_path)
+    assert result["ok"] is False
+    assert result["problems"] == []
+    assert result["unexpected_files"] == ["corpus/arctic_shift/comments/subreddit=politics/2016-11.parquet"]
+
+
+def test_verify_corpus_on_an_empty_data_root(tmp_path):
+    result = af.verify_corpus(tmp_path)
+    assert result["ok"] is True and result["verified"] == [] and len(result["missing"]) == 8
+
+
+def test_verify_corpus_cli_exit_codes(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(af, "DATA_ROOT", tmp_path)
+    comments, _ = two_done_chunks(tmp_path)
+    assert af.main(["verify-corpus"]) == 0
+    assert json.loads(capsys.readouterr().out)["ok"] is True
+    comments.parquet.write_bytes(b"not parquet")
+    assert af.main(["verify-corpus"]) == 1
+    assert json.loads(capsys.readouterr().out)["ok"] is False
+
+
+def test_verify_corpus_cli_with_data_root_argument(tmp_path, capsys):
+    two_done_chunks(tmp_path)
+    assert af.main(["verify-corpus", "--data-root", str(tmp_path)]) == 0

@@ -19,13 +19,26 @@ with this one about status, this file is right. For decisions, `decisions-log.md
    `run politics/comments-2016-09` first. A comment month takes about 15 hours. After November
    finishes, run `.venv/bin/python -m pp.arctic_fetch archive-size`: if it says the projection
    is over 1.5 GB, stop and talk to Claude.
-3. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
+   **Plan: run these on the old Mac** (Sonoma; clone the repo outside iCloud-synced folders, copy
+   `.env` by hand, run `pytest` first). Never copy `data/staging/` or `data/raw/`, and never use a
+   cloud folder for any of it.
+3. **Verify the transfer** once all eight chunks are done. The check re-hashes every Parquet and
+   archive file against its provenance file. It must print `"ok": true`, with all eight chunks
+   under `verified` and nothing under `problems` or `unexpected_files`.
+   1. On the old Mac: `.venv/bin/python -m pp.arctic_fetch verify-corpus`.
+   2. Copy `data/corpus/` and `data/archive/` to this Mac (external drive or `rsync -a`). If you
+      use a drive, you can check the copy on it first with `verify-corpus --data-root
+      /Volumes/<drive>/data`.
+   3. On this Mac: `.venv/bin/python -m pp.arctic_fetch verify-corpus`.
+   4. If any run fails, copy that chunk's files again and re-check. Keep the old Mac's copy as the
+      backup (hard rule 7).
+4. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
    your own words in `docs/pilot/codebook.md`: the six categories, which one wins when two fit,
    and exactly what counts as a snope and its target. Also note which of the three counts
    (8,084 / 1,044 / 225) belongs to r/politics. Everything in Stage 1 depends on this file.
    While you are in the paper, note whether the categories separate "the link is about the post"
    from "the link supports the post." Decision E depends on it.
-4. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
+5. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
    methods closely: it is the study this project would test (see "Why it matters" below).

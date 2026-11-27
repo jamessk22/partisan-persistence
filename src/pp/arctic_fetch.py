@@ -586,6 +586,39 @@ def archive_size(data_root: Path) -> dict:
     }
 
 
+def verify_corpus(data_root: Path) -> dict:
+    verified, missing, problems, expected = [], [], [], set()
+    for chunk in CHUNKS.values():
+        if chunk.month is None:
+            continue
+        paths = chunk_paths(chunk, data_root)
+        if not paths.provenance.exists():
+            missing.append(chunk.key)
+            continue
+        recorded = json.loads(paths.provenance.read_text(encoding="utf-8"))
+        expected |= {paths.provenance, paths.parquet, paths.archive}
+        chunk_ok = True
+        for label, path in (("parquet", paths.parquet), ("archive", paths.archive)):
+            if not path.exists():
+                problems.append(f"{chunk.key}: {label} file missing")
+                chunk_ok = False
+            elif (path.stat().st_size != recorded[f"{label}_bytes"]
+                  or sha256_file(path) != recorded[f"{label}_sha256"]):
+                problems.append(f"{chunk.key}: {label} does not match its provenance (sha256 or size)")
+                chunk_ok = False
+        if chunk_ok:
+            verified.append(chunk.key)
+    # Dot- and underscore-prefixed names are skipped by pd.read_parquet, so only other strays matter.
+    unexpected = sorted(
+        str(p.relative_to(data_root))
+        for top in ("corpus/arctic_shift", "archive/arctic_shift")
+        for p in (data_root / top).rglob("*")
+        if p.is_file() and p not in expected and not p.name.startswith((".", "_"))
+    )
+    return {"ok": not problems and not unexpected, "verified": verified, "missing": missing,
+            "problems": problems, "unexpected_files": unexpected}
+
+
 def load_key() -> bytes:
     from pp import config
     return author_key(config.AUTHOR_HASH_SALT)
@@ -611,6 +644,12 @@ def cmd_archive_size(args) -> int:
     return 0
 
 
+def cmd_verify_corpus(args) -> int:
+    result = verify_corpus(Path(args.data_root) if args.data_root else DATA_ROOT)
+    print(json.dumps(result, indent=2))
+    return 0 if result["ok"] else 1
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m pp.arctic_fetch",
                                      description="Fetch and build the Arctic Shift corpus.",
@@ -626,6 +665,9 @@ def _parser() -> argparse.ArgumentParser:
     run.set_defaults(handler=cmd_run)
     archive_size = commands.add_parser("archive-size", help="archive bytes so far and the projected total")
     archive_size.set_defaults(handler=cmd_archive_size)
+    verify = commands.add_parser("verify-corpus", help="re-hash finished files against their provenance")
+    verify.add_argument("--data-root", help="data root to check instead of data/ (e.g. a copy on a drive)")
+    verify.set_defaults(handler=cmd_verify_corpus)
     return parser
 
 
