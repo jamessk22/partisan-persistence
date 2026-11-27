@@ -13,7 +13,6 @@ def _require(name: str) -> str:
 
 # Needed by any ingestion, whatever the venue (hard rule 4).
 AUTHOR_HASH_SALT = _require("AUTHOR_HASH_SALT")
-DB_PATH = REPO_ROOT / os.getenv("DB_PATH", "data/research.db")
 
 # X-era credentials. Optional: the X design is set aside (decisions log 2026-09-14), so
 # nothing should fail to import just because these are absent. Code that calls the X or

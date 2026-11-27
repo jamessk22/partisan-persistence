@@ -124,7 +124,6 @@ Commits are proposed after Step 8 and after Step 10, each message confirmed by J
 
 - This plan and the spec disagree → this plan wins.
 - Library functions take `key: bytes`; only `main()` imports `config`; tests never import it.
-- Pre-existing empty `cli.py`, `db.py`, `tests/test_db.py`: left alone.
 - Out of scope: row filtering, masking text, other subreddits or years, database ingestion, snope
   detection (James's code).
 - Stop and ask: the match test finds a reference id the script lacks; a probe contradicts the
