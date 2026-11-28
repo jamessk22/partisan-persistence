@@ -32,6 +32,7 @@ LOG = logging.getLogger("pp.arctic_fetch")
 KINDS = ("comments", "posts")
 MONTHS = ("2016-09", "2016-10", "2016-11", "2016-12")
 STAGES = ("fetching", "fetched", "done")
+REPORT_FILES = ("MANIFEST.md", "daily_counts.csv", "daily_counts.png")
 
 
 def utc_iso(ts: int) -> str:
@@ -587,7 +588,8 @@ def archive_size(data_root: Path) -> dict:
 
 
 def verify_corpus(data_root: Path) -> dict:
-    verified, missing, problems, expected = [], [], [], set()
+    verified, missing, problems = [], [], []
+    expected = {data_root / "corpus/arctic_shift" / name for name in REPORT_FILES}
     for chunk in CHUNKS.values():
         if chunk.month is None:
             continue
