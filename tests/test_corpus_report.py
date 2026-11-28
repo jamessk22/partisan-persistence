@@ -12,6 +12,7 @@ import pytest
 from pp import arctic_fetch as af
 from pp import corpus_report as cr
 from pp.hashing import hash_author
+from fake_arctic import FakeArctic
 from test_arctic_clean import AUTHOR, BODY, KEY, SECRETS, assert_no_values, make_comment, make_post
 from test_run import COMMENTS, POSTS, start_run, two_done_chunks
 
@@ -21,6 +22,8 @@ SEP_COMMENTS = af.CHUNKS["politics/comments-2016-09"]
 NOV_POSTS = af.CHUNKS["politics/posts-2016-11"]
 DAY = 86400
 AUTHOR_HASH = hash_author(AUTHOR, KEY)
+MISSING_T = COMMENTS.start + DAY
+OCT_FILE = "r_politics_comments.jsonl"
 
 
 def chunk_records(chunk):
@@ -63,6 +66,28 @@ def built(tmp_path_factory):
 def full(built, tmp_path):
     shutil.copytree(built, tmp_path, dirs_exist_ok=True)
     return tmp_path
+
+
+@pytest.fixture(autouse=True)
+def api(monkeypatch):
+    state = SimpleNamespace(fake=FakeArctic([]), sleeps=[])
+    monkeypatch.setattr(cr.af, "make_session", lambda: state.fake)
+    monkeypatch.setattr(cr.time, "sleep", state.sleeps.append)
+    return state
+
+
+def compare(data_root, api):
+    return cr.browser_comparison(data_root, api.fake, api.sleeps.append)
+
+
+def oct_result(result):
+    return next(f for f in result["files"] if f["file"] == OCT_FILE)
+
+
+def add_missing_id(data_root, id_="zz999", created=MISSING_T):
+    missing = make_comment(id=id_, created=created)
+    write_browser(data_root, OCT_FILE, [chunk_records(COMMENTS)[i] for i in (1, 3)] + [missing])
+    return missing
 
 
 def run_main(data_root, capsys):
@@ -167,42 +192,111 @@ def test_corpus_checks_catch_a_jsonl_left_in_staging(full):
 
 # browser_comparison
 
-def test_browser_comparison_counts_extras_in_the_file_window(full):
-    result = cr.browser_comparison(full)
+def test_browser_comparison_counts_extras_in_the_file_window(full, api):
+    result = compare(full, api)
     assert result["problems"] == []
-    by_name = {f["file"]: f for f in result["files"]}
-    oct_file = by_name["r_politics_comments.jsonl"]
+    oct_file = oct_result(result)
     assert oct_file["window_utc"] == ["2016-10-01T23:59:59Z", "2016-10-04T00:00:05Z"]
     assert (oct_file["rows"], oct_file["distinct_ids"], oct_file["corpus_ids_in_window"]) == (3, 2, 3)
     assert (oct_file["missing_from_corpus"], oct_file["extras"], oct_file["extras_rate"]) == (0, 1, 0.5)
+    assert oct_file["removed_from_source"] == [] and oct_file["unconfirmed"] == []
+    assert api.fake.calls == 0 and api.sleeps == []
 
 
-def test_browser_comparison_window_spans_two_month_chunks(full):
-    sep_oct = next(f for f in cr.browser_comparison(full)["files"]
+def test_browser_comparison_window_spans_two_month_chunks(full, api):
+    sep_oct = next(f for f in compare(full, api)["files"]
                    if f["file"] == "r_politics_comments-sep-oct.jsonl")
     assert sep_oct["window_utc"] == ["2016-09-01T00:00:00Z", "2016-10-02T00:00:00Z"]
     assert (sep_oct["distinct_ids"], sep_oct["corpus_ids_in_window"]) == (7, 8)
     assert (sep_oct["missing_from_corpus"], sep_oct["extras"]) == (0, 1)
 
 
-def test_browser_comparison_posts_file(full):
-    by_name = {f["file"]: f for f in cr.browser_comparison(full)["files"]}
+def test_browser_comparison_posts_file(full, api):
+    by_name = {f["file"]: f for f in compare(full, api)["files"]}
     assert by_name["r_politics_posts.jsonl"]["kind"] == "posts"
 
 
-def test_browser_comparison_missing_id_is_a_problem(full):
-    records = [chunk_records(COMMENTS)[i] for i in (1, 3)] + [make_comment(id="zz999", created=COMMENTS.start + DAY)]
-    write_browser(full, "r_politics_comments.jsonl", records)
-    result = cr.browser_comparison(full)
-    oct_file = next(f for f in result["files"] if f["file"] == "r_politics_comments.jsonl")
+def test_browser_comparison_missing_id_still_served_is_a_problem(full, api):
+    api.fake = FakeArctic(chunk_records(COMMENTS) + [add_missing_id(full)])
+    result = compare(full, api)
+    oct_file = oct_result(result)
     assert oct_file["missing_from_corpus"] == 1 and oct_file["missing_sample"] == ["zz999"]
     assert (oct_file["corpus_ids_in_window"], oct_file["extras"]) == (3, 1)
+    assert oct_file["removed_from_source"] == []
+    assert oct_file["unconfirmed"] == [
+        {"id": "zz999", "created_utc": "2016-10-02T00:00:00Z", "reason": "still served by the API"}]
     assert result["problems"] == [
-        "r_politics_comments.jsonl: 1 browser-tool ids missing from the corpus, e.g. zz999"]
+        "r_politics_comments.jsonl: 1 browser-tool ids missing from the corpus and not confirmed removed "
+        "from the source: zz999 (still served by the API)"]
 
 
-def test_browser_comparison_records_sha256_and_bytes_of_all_four(full):
-    result = cr.browser_comparison(full)
+def test_browser_comparison_missing_id_no_longer_served_is_removed_from_source(full, api):
+    add_missing_id(full)
+    api.fake = FakeArctic(chunk_records(COMMENTS))
+    result = compare(full, api)
+    oct_file = oct_result(result)
+    assert result["problems"] == []
+    assert oct_file["missing_from_corpus"] == 1 and oct_file["missing_sample"] == ["zz999"]
+    assert oct_file["removed_from_source"] == [
+        {"id": "zz999", "created_utc": "2016-10-02T00:00:00Z", "records_at_second": 1}]
+    assert oct_file["unconfirmed"] == []
+
+
+def test_browser_comparison_queries_each_missing_second_alone_in_time_order(full, api):
+    later = make_comment(id="aa111", created=COMMENTS.start + 3 * DAY + 4)
+    records = [chunk_records(COMMENTS)[i] for i in (1, 3)] + [later, make_comment(id="zz999", created=MISSING_T)]
+    write_browser(full, OCT_FILE, records)
+    api.fake = FakeArctic(chunk_records(COMMENTS))
+    result = compare(full, api)
+    assert [r["id"] for r in oct_result(result)["removed_from_source"]] == ["zz999", "aa111"]
+    assert api.fake.requests == [
+        (f"{af.BASE_URL}/comments/search",
+         {"subreddit": "politics", "after": t - 1, "before": t + 1, "limit": 100, "sort": "asc"})
+        for t in (MISSING_T, later["created_utc"])]
+    assert api.sleeps == [af.REQUEST_DELAY, af.REQUEST_DELAY]
+
+
+def test_browser_comparison_queries_posts_for_a_missing_post_id(full, api):
+    missing = make_post(id="pp999", created_utc=NOV_POSTS.start + DAY)
+    write_browser(full, "r_politics_posts.jsonl", chunk_records(NOV_POSTS) + [missing])
+    api.fake = FakeArctic(chunk_records(NOV_POSTS))
+    posts = next(f for f in compare(full, api)["files"] if f["file"] == "r_politics_posts.jsonl")
+    assert [r["id"] for r in posts["removed_from_source"]] == ["pp999"]
+    assert [url for url, _ in api.fake.requests] == [f"{af.BASE_URL}/posts/search"]
+
+
+def full_page():
+    return [make_comment(id=f"f{i:03}", created=MISSING_T) for i in range(100)]
+
+
+UNCONFIRMED = [
+    (lambda missing: chunk_records(COMMENTS) + [missing], "still served by the API"),
+    (lambda missing: chunk_records(COMMENTS) + [make_comment(id="yy888", created=MISSING_T)],
+     "API ids at that second differ from the corpus (API 2, corpus 1)"),
+    (lambda missing: [r for r in chunk_records(COMMENTS) if r["created_utc"] != MISSING_T]
+     + [make_comment(id="yy888", created=MISSING_T)],
+     "API ids at that second differ from the corpus (API 1, corpus 1)"),
+    (lambda missing: full_page(), "page full, cannot confirm"),
+    (lambda missing: full_page()[:99] + [missing], "still served by the API"),
+    (lambda missing: [r for r in chunk_records(COMMENTS) if r["created_utc"] != MISSING_T],
+     "API ids at that second differ from the corpus (API 0, corpus 1)"),
+]
+
+
+@pytest.mark.parametrize("served, reason", UNCONFIRMED)
+def test_browser_comparison_unconfirmed_missing_id_is_a_problem(full, api, served, reason):
+    api.fake = FakeArctic(served(add_missing_id(full)))
+    result = compare(full, api)
+    assert oct_result(result)["removed_from_source"] == []
+    assert oct_result(result)["unconfirmed"] == [{"id": "zz999", "created_utc": "2016-10-02T00:00:00Z",
+                                                  "reason": reason}]
+    assert result["problems"] == [
+        f"r_politics_comments.jsonl: 1 browser-tool ids missing from the corpus and not confirmed removed "
+        f"from the source: zz999 ({reason})"]
+
+
+def test_browser_comparison_records_sha256_and_bytes_of_all_four(full, api):
+    result = compare(full, api)
     raw = full / "raw"
     assert result["superseded"] == [
         {"file": name, "bytes": (raw / name).stat().st_size, "sha256": af.sha256_file(raw / name)}
@@ -210,10 +304,10 @@ def test_browser_comparison_records_sha256_and_bytes_of_all_four(full):
     assert len(result["superseded"]) == 4
 
 
-def test_browser_comparison_absent_file_is_a_problem(full):
+def test_browser_comparison_absent_file_is_a_problem(full, api):
     (full / "raw/r_politics_posts.parquet").unlink()
     (full / "raw/r_politics_posts.jsonl").unlink()
-    result = cr.browser_comparison(full)
+    result = compare(full, api)
     assert result["problems"] == ["browser-tool file absent: r_politics_posts.jsonl",
                                   "browser-tool file absent: r_politics_posts.parquet"]
     assert [s["file"] for s in result["superseded"]] == list(cr.SUPERSEDED[:2])
@@ -221,9 +315,9 @@ def test_browser_comparison_absent_file_is_a_problem(full):
 
 # main and the manifest
 
-def test_main_writes_manifest_on_clean_data(full, capsys):
+def test_main_writes_manifest_on_clean_data(full, capsys, api):
     code, out, result = run_main(full, capsys)
-    assert code == 0
+    assert code == 0 and api.fake.calls == 0
     assert result["problems"] == [] and result["manifest"] == "written"
     assert result["verify"]["verified"] == 8
     manifest = (full / "corpus/arctic_shift/MANIFEST.md").read_text(encoding="utf-8")
@@ -238,9 +332,40 @@ def test_main_writes_manifest_on_clean_data(full, capsys):
         assert af.sha256_file(full / "raw" / name) in manifest
     assert "| **total** |  |  |  |  | 40 |  |" in manifest
     assert ("| r_politics_comments.jsonl | comments | 3 | 2 | 2016-10-01T23:59:59Z → 2016-10-04T00:00:05Z "
-            "| 3 | 0 | 1 | 50.00% |") in manifest
+            "| 3 | 0 | 0 | 1 | 50.00% |") in manifest
+    assert "## Removed from the source\n\nNone.\n\n## Superseded files" in manifest
     for text in (manifest, out):
         assert_no_record_values(text)
+
+
+def test_main_records_an_id_removed_from_the_source_and_writes_the_manifest(full, capsys, api):
+    add_missing_id(full)
+    api.fake = FakeArctic(chunk_records(COMMENTS))
+    code, out, result = run_main(full, capsys)
+    assert code == 0 and result["problems"] == [] and result["manifest"] == "written"
+    comparison = result["browser_comparison"]
+    assert oct_result(comparison)["removed_from_source"] == [
+        {"id": "zz999", "created_utc": "2016-10-02T00:00:00Z", "records_at_second": 1}]
+    assert api.sleeps == [af.REQUEST_DELAY]
+    manifest = (full / "corpus/arctic_shift/MANIFEST.md").read_text(encoding="utf-8")
+    section = manifest.split("## Removed from the source\n", 1)[1].split("## Superseded files", 1)[0]
+    assert f"On {comparison['checked_utc'][:10]}, each one's second was queried alone" in section
+    assert "2026-11-28 entry" in section
+    assert "| r_politics_comments.jsonl | zz999 | 2016-10-02T00:00:00Z |" in section
+    assert "| 3 | 1 | 1 | 1 | 33.33% |" in manifest
+    for text in (manifest, out):
+        assert_no_record_values(text)
+
+
+@pytest.mark.parametrize("served, reason", UNCONFIRMED)
+def test_main_writes_no_manifest_for_an_unconfirmed_missing_id(full, capsys, api, served, reason):
+    api.fake = FakeArctic(served(add_missing_id(full)))
+    code, out, result = run_main(full, capsys)
+    assert code == 1 and result["manifest"] == "not written: checks failed"
+    assert len(result["problems"]) == 1 and f"zz999 ({reason})" in result["problems"][0]
+    assert oct_result(result["browser_comparison"])["unconfirmed"][0]["reason"] == reason
+    assert not (full / "corpus/arctic_shift/MANIFEST.md").exists()
+    assert_no_record_values(out)
 
 
 def test_storage_settings_that_differ_are_listed_per_chunk():

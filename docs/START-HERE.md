@@ -2,48 +2,36 @@
 
 The one place to see where this project stands and what to do next.
 
-**Last updated: 2026-11-26.** Status is written here and nowhere else. If another file disagrees
+**Last updated: 2026-11-28.** Status is written here and nowhere else. If another file disagrees
 with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
 
 ## Your next step
 
-1. **Before the first real download** (about 45 minutes): review the 2026-09-29 and 2026-11-26
-   log entries (the rest of the review backlog can wait), and copy `AUTHOR_HASH_SALT` from `.env`
-   into your password manager.
-2. **Start collecting** (Stage 2 plan, Step 11). Each command resumes where it stopped, so
-   interrupting it costs nothing. Run at most two at a time, each in its own terminal:
-   `caffeinate -i .venv/bin/python -m pp.arctic_fetch run politics/posts-2016-09` (and -10, -11,
-   -12; about 15 minutes each), then the comment months, `run politics/comments-2016-11` and
-   `run politics/comments-2016-09` first. A comment month takes about 15 hours. After November
-   finishes, run `.venv/bin/python -m pp.arctic_fetch archive-size`: if it says the projection
-   is over 1.5 GB, stop and talk to Claude.
-   **Plan: run these on the old Mac** (Sonoma; clone the repo outside iCloud-synced folders, copy
-   `.env` by hand, run `pytest` first). Never copy `data/staging/` or `data/raw/`, and never use a
-   cloud folder for any of it.
-3. **Verify the transfer** once all eight chunks are done. The check re-hashes every Parquet and
-   archive file against its provenance file. It must print `"ok": true`, with all eight chunks
-   under `verified` and nothing under `problems` or `unexpected_files`.
-   1. On the old Mac: `.venv/bin/python -m pp.arctic_fetch verify-corpus`.
-   2. Copy `data/corpus/` and `data/archive/` to this Mac (external drive or `rsync -a`). If you
-      use a drive, you can check the copy on it first with `verify-corpus --data-root
-      /Volumes/<drive>/data`.
-   3. On this Mac: `.venv/bin/python -m pp.arctic_fetch verify-corpus`.
-   4. If any run fails, copy that chunk's files again and re-check. Keep the old Mac's copy as the
-      backup (hard rule 7).
-4. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
+1. **Clear the review backlog** (about 45 minutes): the log entries listed under "Review backlog"
+   below. If you have not yet, copy `AUTHOR_HASH_SALT` from `.env` into your password manager.
+   Without it, new data can never be hashed to match this corpus.
+2. **Review the corpus report** (Stage 2 plan, Step 12; about 20 minutes). Collection and the
+   transfer are done: all eight chunks were verified on this Mac on 2026-11-28. Read
+   `data/corpus/arctic_shift/MANIFEST.md` and look at `daily_counts.png` next to it. Once you have
+   read the manifest, change "Reviewed by James: NOT YET" to the date. Also read the 2026-11-28 log
+   entry: 78 old comments have been removed from Arctic Shift and are not restored. Re-run the
+   report any time with `.venv/bin/python -m pp.corpus_report`. It never overwrites the manifest.
+   The old browser-tool files in `data/raw/` are deleted by hand only after decision C is settled.
+   The manifest already records their sha256s.
+3. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
    your own words in `docs/pilot/codebook.md`: the six categories, which one wins when two fit,
    and exactly what counts as a snope and its target. Also note which of the three counts
    (8,084 / 1,044 / 225) belongs to r/politics. Everything in Stage 1 depends on this file.
    While you are in the paper, note whether the categories separate "the link is about the post"
    from "the link supports the post." Decision E depends on it.
-5. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
+4. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
    methods closely: it is the study this project would test (see "Why it matters" below).
 
-**Claude's next step:** review the overnight logs and provenance files with you, then build the Step 12 helpers (manifest draft, daily-count plot).
+**Claude's next step:** nothing pending on the pipeline. Review the link matcher (Stage 1, Block 3.1) when you write it.
 
 ---
 
@@ -112,11 +100,13 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
 
 ## Where things stand
 
-- **Code:** the Stage 2 pipeline is built and tested (`src/pp/arctic_fetch.py`, `arctic_clean.py`;
-  233 tests). It passed the match test on 2026-11-26 (log entry of that date).
-- **Data on your Mac:** r/politics posts for September–December 2016, and comments for
-  September 1 – October 10 only (40 of 122 days). These came from a browser tool that drops about
-  0.3% of records. That is fine for Stage 1 and not fine for the final data set.
+- **Code:** the Stage 2 pipeline is built and tested (`src/pp/arctic_fetch.py`, `arctic_clean.py`,
+  `corpus_report.py`; 285 tests). It passed the match test on 2026-11-26 (log entry of that date).
+- **Data on your Mac:** the full r/politics corpus for September–December 2016: 8,498,478 comments
+  and 159,399 posts, collected 2026-11-26 to 2026-11-28 and verified on this Mac. It is in
+  `data/corpus/arctic_shift/`, with the author-hashed archive (809 MB) in `data/archive/`. The old
+  browser-tool files are still in `data/raw/` until decision C is settled. They miss 0.3–0.7% of
+  comments and still hold 78 that have since been removed from the source.
 - **A rough check on those files** (Claude, 2026-11-09, not a result): about 3,800 comments link to
   Snopes or PolitiFact, and 94% of the comments they reply to are readable. Stop condition 1 looks
   likely to pass on readability. The count may come out well above Parekh's 8,084 for definition
@@ -137,7 +127,7 @@ stage named.
 |---|---|---|---|
 | ~~A~~ | ~~Usernames inside comment text~~ | **Decided 2026-11-26:** left as written, never released | — |
 | ~~B~~ | ~~Delete the raw downloads or keep a compressed copy?~~ | **Decided 2026-11-26:** keep a zstd copy with `author` hashed (about 1 GB) | — |
-| **C** | Run Stage 1 on the files already on disk, or wait for the pipeline? | Use the files on disk | Stage 1 |
+| **C** | Run Stage 1 on the old browser-tool files, or on the new corpus? | The new corpus (collected and verified 2026-11-28); the old files miss 0.3–0.7% of comments and hold 78 since removed | Stage 1 |
 | **D** | Reword stop conditions 1 and 3? Condition 1 will likely fail on a counting difference. Condition 3 uses a threshold too exact for 100 items | Yes, before labeling anything | Stage 1 labeling |
 | **E** | Which communities and which years go in the final data set, and what the finished program is used on? | Political Reddit posts, 2016–2018, matching Bond & Garrett, so the program can test their result. This replaces "cover many years." Logged PENDING 2026-11-09 | Stage 2 at full size |
 | **F** | Drop the "Unspecified" rebuild from this paper? | Yes. It becomes future work | Any time |

@@ -2,6 +2,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -150,20 +151,63 @@ def browser_window(path: Path) -> tuple[int, set[str], int, int]:
     return rows, ids, lowest, highest
 
 
-def corpus_ids_between(data_root: Path, kind: str, lowest: int, highest: int) -> pa.Array:
+def corpus_between(data_root: Path, kind: str, lowest: int, highest: int) -> pa.Table:
     filters = [("created_utc", ">=", datetime.fromtimestamp(lowest, timezone.utc)),
                ("created_utc", "<=", datetime.fromtimestamp(highest, timezone.utc))]
-    ids = [read_ids_and_times(paths.parquet, filters)["id"] for chunk, paths, _ in done_chunks(data_root, kind)
-           if chunk.start <= highest and lowest < chunk.end]
-    return pc.unique(pa.chunked_array([c for a in ids for c in a.chunks], type=pa.string()))
+    tables = [read_ids_and_times(paths.parquet, filters) for chunk, paths, _ in done_chunks(data_root, kind)
+              if chunk.start <= highest and lowest < chunk.end]
+    return pa.table({col: pa.chunked_array([c for t in tables for c in t[col].chunks], type=type_)
+                     for col, type_ in (("id", pa.string()), ("created_utc", pa.int64()))})
 
 
-def compare_browser_file(data_root: Path, path: Path, kind: str) -> dict:
+def browser_times(path: Path, wanted: set[str]) -> dict[str, int]:
+    times = {}
+    with open(path, "rb") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["id"] in wanted:
+                times[r["id"]] = r["created_utc"]
+    return times
+
+
+def unconfirmed_reason(id_: str, t: int, page: list[dict], corpus_at_second: set[str]) -> str | None:
+    if id_ in {r["id"] for r in page}:
+        return "still served by the API"
+    if len(page) >= 100:
+        return "page full, cannot confirm"
+    api_at_second = {r["id"] for r in page if r["created_utc"] == t}
+    if api_at_second != corpus_at_second:
+        return (f"API ids at that second differ from the corpus "
+                f"(API {len(api_at_second)}, corpus {len(corpus_at_second)})")
+    return None
+
+
+def check_missing(window: pa.Table, kind: str, times: dict[str, int], session, sleep) -> tuple[list, list]:
+    removed, unconfirmed = [], []
+    for t, id_ in sorted((t, id_) for id_, t in times.items()):
+        page = af.get_page_with_retries(session, kind, af.SUBREDDITS["politics"].name, t - 1, t + 1, 100,
+                                        sleep=sleep)
+        sleep(af.REQUEST_DELAY)
+        corpus_at_second = set(pc.filter(window["id"], pc.equal(window["created_utc"], t)).to_pylist())
+        reason = unconfirmed_reason(id_, t, page, corpus_at_second)
+        if reason:
+            unconfirmed.append({"id": id_, "created_utc": af.utc_iso(t), "reason": reason})
+        else:
+            removed.append({"id": id_, "created_utc": af.utc_iso(t), "records_at_second": len(corpus_at_second)})
+    return removed, unconfirmed
+
+
+def compare_browser_file(data_root: Path, path: Path, kind: str, session, sleep) -> dict:
     rows, ids, lowest, highest = browser_window(path)
     browser = pa.array(sorted(ids), type=pa.string())
-    corpus = corpus_ids_between(data_root, kind, lowest, highest)
+    window = corpus_between(data_root, kind, lowest, highest)
+    corpus = pc.unique(window["id"])
     missing = pc.filter(browser, pc.invert(pc.is_in(browser, value_set=corpus)))
     extras = len(corpus) - (len(browser) - len(missing))
+    removed, unconfirmed = [], []
+    if len(missing):
+        times = browser_times(path, set(missing.to_pylist()))
+        removed, unconfirmed = check_missing(window, kind, times, session, sleep)
     return {
         "file": path.name,
         "kind": kind,
@@ -173,13 +217,16 @@ def compare_browser_file(data_root: Path, path: Path, kind: str) -> dict:
         "corpus_ids_in_window": len(corpus),
         "missing_from_corpus": len(missing),
         "missing_sample": missing.slice(0, SAMPLE).to_pylist(),
+        "removed_from_source": removed,
+        "unconfirmed": unconfirmed,
         "extras": extras,
         "extras_rate": extras / len(browser),
     }
 
 
-def browser_comparison(data_root: Path) -> dict:
+def browser_comparison(data_root: Path, session, sleep) -> dict:
     raw = data_root / "raw"
+    checked = af.now_iso()
     problems, superseded, files = [], [], []
     for name in SUPERSEDED:
         path = raw / name
@@ -190,12 +237,14 @@ def browser_comparison(data_root: Path) -> dict:
     for name, kind in BROWSER_FILES:
         if not (raw / name).exists():
             continue
-        result = compare_browser_file(data_root, raw / name, kind)
-        if result["missing_from_corpus"]:
-            problems.append(f"{name}: {result['missing_from_corpus']} browser-tool ids missing from the corpus, "
-                            f"e.g. {', '.join(result['missing_sample'])}")
+        result = compare_browser_file(data_root, raw / name, kind, session, sleep)
+        unconfirmed = result["unconfirmed"]
+        if unconfirmed:
+            items = ", ".join(f"{u['id']} ({u['reason']})" for u in unconfirmed[:SAMPLE])
+            problems.append(f"{name}: {len(unconfirmed)} browser-tool ids missing from the corpus and not "
+                            f"confirmed removed from the source: {items}")
         files.append(result)
-    return {"files": files, "superseded": superseded, "problems": problems}
+    return {"checked_utc": checked, "files": files, "superseded": superseded, "problems": problems}
 
 
 def _table(header: list[str], rows: list[list]) -> list[str]:
@@ -210,6 +259,16 @@ def _by_value(provs: list[dict], field: str) -> list[str]:
     if len(groups) == 1:
         return [f"- `{field}`: `{next(iter(groups))}` (all chunks)"]
     return [f"- `{field}`: `{value}` in {', '.join(chunks)}" for value, chunks in groups.items()]
+
+
+def _removed_section(comparison: dict) -> list[str]:
+    rows = [[f["file"], r["id"], r["created_utc"]] for f in comparison["files"] for r in f["removed_from_source"]]
+    if not rows:
+        return ["None."]
+    return [f"These browser-tool ids are absent from the corpus. On {comparison['checked_utc'][:10]}, each one's "
+            "second was queried alone, Arctic Shift no longer returned it, and the ids it returned for that "
+            "second were exactly the corpus's; per the `docs/decisions-log.md` 2026-11-28 entry they are not restored.",
+            "", *_table(["file", "id", "created_utc"], rows)]
 
 
 def build_manifest(data_root: Path, checks: dict, summary: dict, comparison: dict, today: str) -> str:
@@ -296,10 +355,15 @@ def build_manifest(data_root: Path, checks: dict, summary: dict, comparison: dic
         "that the browser-tool file lacks.",
         "",
         *_table(["file", "kind", "rows", "distinct ids", "window", "corpus ids in window", "missing from corpus",
-                 "extras", "extras rate"],
+                 "removed from source", "extras", "extras rate"],
                 [[f["file"], f["kind"], f["rows"], f["distinct_ids"], " → ".join(f["window_utc"]),
-                  f["corpus_ids_in_window"], f["missing_from_corpus"], f["extras"], f"{f['extras_rate']:.2%}"]
+                  f["corpus_ids_in_window"], f["missing_from_corpus"], len(f["removed_from_source"]), f["extras"],
+                  f"{f['extras_rate']:.2%}"]
                  for f in comparison["files"]]),
+        "",
+        "## Removed from the source",
+        "",
+        *_removed_section(comparison),
         "",
         "## Superseded files",
         "",
@@ -342,7 +406,7 @@ def main(argv: list[str] | None = None) -> int:
     plot_daily_counts(corpus / "daily_counts.png", counts)
     written = [str(CORPUS / "daily_counts.csv"), str(CORPUS / "daily_counts.png")]
     summary = daily_summary(counts)
-    comparison = browser_comparison(data_root)
+    comparison = browser_comparison(data_root, af.make_session(), time.sleep)
     problems = checks["problems"] + comparison["problems"]
 
     manifest = corpus / "MANIFEST.md"
