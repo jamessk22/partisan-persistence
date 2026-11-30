@@ -50,6 +50,9 @@ different problem. Do not carry the old stack forward as though it were decided.
    affiliation," not "the researcher has none." Third person for the project, the pipeline, and
    external actors. A choice not yet made is logged `PENDING` and explicitly marked NOT DECIDED,
    never backfilled to look settled. The log's honesty is what the auditability claim rests on.
+   **Every new entry gets a row in the log's Index (date, status, title) in the same edit.** When
+   a later entry resolves or supersedes an earlier one, update the earlier entry's Index row,
+   not the entry itself.
 3. **Hard scope.** No collection that breaks terms James has agreed to, and no source whose own
    terms prohibit research use. Reddit's *Data API* and Reddit for Researchers are closed to this
    project. **Arctic Shift public archives are approved** (2026-09-27 entry, superseding the

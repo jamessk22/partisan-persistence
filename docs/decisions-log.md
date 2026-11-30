@@ -517,6 +517,8 @@ when answered.
   sampling decision with bias consequences and gets its own entry the day it is set.
 ## 2026-09-14 — PENDING: X-primary design left; Reddit snope-function direction proposed, NOT DECIDED
 
+> *Resolved 2026-09-27 by "Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback". The text below is as written on 2026-09-14.*
+
 **Status: PENDING — NOT DECIDED.** This entry exists because a change of direction happened in
 practice over seven weeks without being logged, which hard rule 2 does not permit. It records the
 state accurately and leaves the decision itself open. **It is a draft of the record, not of my
@@ -587,6 +589,8 @@ Target date: **before 2026-10-01**, because the Winter Term independent proposal
 proposal should not name a direction the log does not support.
 
 ## 2026-09-25 — PENDING: Public Reddit archives — reopening the 2026-07-26 rejection
+
+> *Resolved 2026-09-27 by "Arctic Shift public archives approved; supersedes the 2026-07-26 rejection". The text below is as written on 2026-09-25.*
 
 **Status: PENDING — NOT DECIDED.** Written because the repo's current documents described this
 question as never decided, when the log had in fact decided it: the 2026-07-26 entry "Reddit Data
@@ -736,8 +740,7 @@ Supporting reasons:
 
 ## 2026-09-27 — DECIDED: Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback
 
-*Drafted by Claude from my answers in the 2026-09-27 session. **Review status: not yet reviewed
-by me.***
+*Drafted by Claude from my answers in the 2026-09-27 session. **Review status: Reviewed by me 2026-11-29; the κ ≥ 0.62 number was superseded on 2026-11-26.***
 
 **Decision:** I adopt the direction in `direction.md`: automated classification of fact-check
 citation *function* on Reddit public archives, built on Parekh, Margolin & Ruths (2020). This
@@ -761,7 +764,7 @@ record.
 2. **Annotation.** My median labeling time is over 3 minutes per item after the first 25 items.
    Planning assumed 30–60 seconds. At 3 minutes, the 300+ item validation set alone takes 15+
    hours.
-3. **Ceiling.** A zero-shot LLM reaches κ ≥ 0.62 against my labels on the pilot items. On 100
+3. **Ceiling.** A zero-shot LLM reaches κ ≥ 0.62 (*Number superseded on 2026-11-26*) against my labels on the pilot items. On 100
    single-annotated items this is a signal, not a measurement, but it would undercut the
    instrument claim.
 4. **Prior work.** PNAS Nexus 2(3): pgad018 or arXiv:2601.17601 ("Why They Link") already
@@ -798,7 +801,7 @@ different typology), the X fallback, or another ML question from
 ## 2026-09-27 — DECIDED: The primary contribution is the instrument, not a finding
 
 *Drafted by Claude from `direction.md` and my answers in the 2026-09-27 session. **Review status:
-not yet reviewed by me.***
+Reviewed by me 2026-11-29; minor spelling changes, consequences and paper's central result superseded on 2026-11-09.***
 
 **Decision:** The paper's primary contribution is a validated instrument, a classifier that
 assigns snope function and reports its agreement with human labels next to the 0.62 human–human
@@ -809,7 +812,7 @@ the sub-decision bundled into the 2026-09-14 entry and open item 6 in `START-HER
 is the ML contribution. The gap is documented rather than argued: Parekh, Margolin & Ruths said in
 print that they labeled by hand for lack of computational tooling and that further research needs
 it. An instrument's value also does not depend on the finding being new, which matters in a
-neighbourhood the prior-work scans found crowded (`reading-list.md`, Tier 2C).
+neighborhood the prior-work scans found crowded (`reading-list.md`, Tier 2C).
 
 **Alternatives considered:**
 
@@ -820,10 +823,12 @@ neighbourhood the prior-work scans found crowded (`reading-list.md`, Tier 2C).
    makes the instrument the thing that has to work first.
 
 **Consequences:** The validation gate becomes the paper's central result, not just a precondition.
-Part (b), the rebuilt Unspecified typology, stays secondary. Venue choice should favour ML or NLP
+Part (b), the rebuilt Unspecified typology, stays secondary. (*central result of the paper superseded on 2026-11-09*) Venue choice should favor ML or NLP
 venues that take applied instruments, which is still open.
 
 ## 2026-09-27 — PENDING: Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7
+
+> *Resolved 2026-09-29 by "Only a cleaned Parquet corpus is stored; raw pulls are temporary" (itself amended 2026-11-26 by "Keep a compressed raw archive of the Sep–Dec 2016 pull"). The text below is as written on 2026-09-27.*
 
 **Status: PENDING — NOT DECIDED.**
 
@@ -852,8 +857,7 @@ its own entry.
 
 ## 2026-09-28 — PENDING: Hard rule 1 (validation gate) rewritten for classification
 
-*Drafted by Claude from my answers in the 2026-09-28 session. **Review status: not yet reviewed
-by me.***
+*Drafted by Claude from my answers in the 2026-09-28 session. **Review status: Reviewed by me 2026-11-29; section to be written.***
 
 **Status: PENDING — NOT DECIDED.** I have chosen the shape of the new gate (option 3 below). The
 thresholds are not set, and the rule does not change until they are.
@@ -917,8 +921,7 @@ version:
 
 ## 2026-09-29 — DECIDED: R1 collection moves to an API script; all four months re-fetched after the browser tool was found to drop records
 
-*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: not yet reviewed
-by me.***
+*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: Reviewed by me 2026-11-29. Reference 2026-11-26 log entry for run results of extra entries from rate limiting.***
 
 **Decision:** I collect the whole R1 window again (r/politics comments and posts, 2016-09-01 to
 2016-12-31 inclusive) with a Python script against the Arctic Shift API: `/api/comments/search`
@@ -956,7 +959,7 @@ This also explains the 2016-12-31 missing from the posts file (2026-09-27, conse
 - **The match test is defined for an incomplete reference.** The script re-fetches
   2016-10-01 → 2016-10-02. Its ids must include every id in the browser-tool file. Every extra id
   must be confirmed by querying its second alone. A second fetch with `limit=100` must give the
-  identical set. *Result: not yet run.* The number of extras is recorded here once it has run.
+  identical set. *Result: not yet run.* The number of extras is recorded here once it has run. (*Reference 2026-11-26 entry for run               results*)
 - **Load on a volunteer-run server:** no more than two chunks at once, one second between
   requests, a User-Agent that names the project and my GitHub profile, backoff on 429s and on
   server timeouts, and a page size that drops to 100 after two timeouts in a row.
@@ -966,8 +969,7 @@ This also explains the 2016-12-31 missing from the posts file (2026-09-27, conse
 
 ## 2026-09-29 — DECIDED: Author identifiers pseudonymized: HMAC-SHA256 truncated to 16 hex characters
 
-*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: not yet reviewed
-by me.***
+*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: Reviewed by me 2026-11-29. No changes.***
 
 **Decision:** Every `author` value becomes `author_hash` = HMAC-SHA256(key = `AUTHOR_HASH_SALT`,
 message = the username in UTF-8), truncated to the first 16 hex characters (64 bits). This covers
@@ -999,8 +1001,7 @@ the log.
 
 ## 2026-09-29 — DECIDED: Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING
 
-*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: not yet reviewed
-by me.***
+*Drafted by Claude from my answers in the 2026-09-29 session. **Review status: Reviewed by me 2026-11-29; author flair and raw file preservation superseded 2026-11-26.***
 
 **Decision:** The script cleans each month as it is collected and stores **only** the cleaned
 result, as one zstd-compressed Parquet file per kind (comments, posts) per month, under
@@ -1030,7 +1031,7 @@ one later means collecting again, if Arctic Shift still serves the data.
     `contest_mode`, `hide_score`, `quarantine`, `saved`, `spoiler`, `stickied` (always false)
 - **Dropped, as a loss I chose**
   - author flair on both kinds: user-written and possibly identifying. 16 of 300k comments have
-    it, and 4.7% of posts.
+    it, and 4.7% of posts. (*superseded on pipeline creation: reference 2026-11-26 flair entry*)
   - posts: `permalink` (loses only the title slug), `over_18` (140 posts), `upvote_ratio`
     (always 1 in this archive), `preview`, `post_hint`, `secure_media`, `media_embed`,
     `secure_media_embed`, `thumbnail`
@@ -1040,7 +1041,7 @@ one later means collecting again, if Arctic Shift still serves the data.
 
 **What this resolves:** the 2026-09-27 PENDING on usernames in raw files, in favor of option 2 in
 an extended form. The raw files are never kept or backed up, and their checksums are. Options 1
-(keep raw, hash at ingestion) and 3 (keep one unmodified original offline) are rejected.
+(keep raw, hash at ingestion) and 3 (keep one unmodified original offline) are rejected. (*superseded on pipeline creation: reference 2026-11-26 archive entry*)
 
 **Alternatives considered:**
 
@@ -1071,7 +1072,9 @@ an extended form. The raw files are never kept or backed up, and their checksums
 
 ## 2026-09-29 — PENDING: Usernames inside comment bodies: hard rule 4 cannot be met as written
 
-*Drafted by Claude from the 2026-09-29 session. **Review status: not yet reviewed by me.***
+> *Resolved 2026-11-26 by "Usernames inside comment text are left as written". The text below is as written on 2026-09-29.*
+
+*Drafted by Claude from the 2026-09-29 session. **Review status: Reviewed by me 2026-11-29.***
 
 **Status: PENDING — NOT DECIDED.**
 
@@ -1099,15 +1102,14 @@ backing it up is the quickest way to meet hard rule 7.
 
 ## 2026-11-09 — DECIDED: Claude builds the data pipelines; I write the code the paper has to justify
 
-*Drafted by Claude from my message in the 2026-11-09 session. **Review status: not yet reviewed
-by me.***
+*Drafted by Claude from my message in the 2026-11-09 session. **Review status: Reviewed by me 2026-11-29; minor rewording.***
 
 **Decision:** I am changing the rule in `CLAUDE.md` that all of the code should be mine. Claude
 builds the data pipelines: downloading, cleaning, and storing the data, plus helper tools and
 their tests. I write the code that has to be justified in the paper: what counts as a snope, how
 items are sampled, how results are scored, and the classifiers. The paper's prose stays mine.
 
-**Why.** I have not worked on the project in weeks. The biggest reason is that it was held up by
+**Why.** I have not worked on the project in weeks. A large reason is that it was held up by
 a large coding task in an area I have little or no experience in (processing data at scale), and
 that task has little to do with machine learning.
 
@@ -1129,8 +1131,7 @@ that task has little to do with machine learning.
 
 ## 2026-11-09 — PENDING: The demonstration and the data scope: test the fact-check-link shortcut against Bond & Garrett (2023)
 
-*Drafted by Claude from my messages in the 2026-11-09 session. **Review status: not yet reviewed
-by me.***
+*Drafted by Claude from my messages in the 2026-11-09 session. **Review status: Reviewed by me 2026-11-29. Model application pathway doesn't need to be decided until the model is created.***
 
 **Status: PENDING — NOT DECIDED.** I like this angle and expect to adopt it. That is a lean, not
 a decision.
@@ -1165,7 +1166,7 @@ from 2016–2018 data outside r/politics. `direction.md` is updated to match.
 ## 2026-11-26 — DECIDED: Usernames inside comment text are left as written; resolves the 2026-09-29 PENDING
 
 *Drafted by Claude from my answer in the 2026-11-26 session (decision A in `START-HERE.md`).
-**Review status: not yet reviewed by me.***
+**Review status: Reviewed by me 2026-11-29. No changes.***
 
 **Decision:** `body`, `title`, and `selftext` are stored exactly as written, including `/u/name`
 mentions and names in plain text. Comment and post text is never released. What leaves this
@@ -1193,7 +1194,7 @@ look the text up.
 ## 2026-11-26 — DECIDED: Keep a compressed raw archive of the Sep–Dec 2016 pull, with `author` hashed; amends the 2026-09-29 cleaned-only entry
 
 *Drafted by Claude from my answers in the 2026-11-26 session (decision B in `START-HERE.md`).
-**Review status: not yet reviewed by me.***
+**Review status: Reviewed by me 2026-11-29; minor rewordings and <1.5 GB condition met: 809 MB***
 
 **Decision:** Each chunk's raw pull is kept as a zstd-compressed `.jsonl` alongside the cleaned
 Parquet file. It keeps every field Arctic Shift returned, unchanged, except `author`, which is
@@ -1203,7 +1204,7 @@ means **at most 1.5 GB** for the four months. Measured: zstd compresses the 30-d
 browser-tool comment file from 1.34 GB to 161 MB, which projects to about 0.7–1.0 GB. November is
 projected, not measured, so the archive is kept **on condition**: after the first overnight run,
 which includes November, the projected total is checked. If it is over 1.5 GB, the pipeline stops
-before the second night and asks me. Nothing is deleted automatically.
+before the second night and this is readdressed. Nothing is deleted automatically.
 
 **Alternatives considered:**
 
@@ -1229,8 +1230,7 @@ before the second night and asks me. Nothing is deleted automatically.
 
 ## 2026-11-26 — DECIDED: Author flair is kept in the cleaned corpus; corrects the evidence in the 2026-09-29 cleaned-only entry
 
-*Drafted by Claude from my answer in the 2026-11-26 session. **Review status: not yet reviewed by
-me.***
+*Drafted by Claude from my answer in the 2026-11-26 session. **Review status: Reviewed by me 2026-11-29. No changes.***
 
 **Decision:** `author_flair_text` and `author_flair_css_class` are kept, unchanged, as nullable
 string columns in both the comment and the post tables. This reverses the "dropped, as a loss I
@@ -1259,7 +1259,7 @@ fact-checks.
 
 ## 2026-11-26 — DECIDED: The collection script passes the match test and is cleared for real runs
 
-*Drafted by Claude from the 2026-11-26 session. **Review status: not yet reviewed by me.***
+*Drafted by Claude from the 2026-11-26 session. **Review status: Reviewed by me 2026-11-29.***
 
 **Decision:** The fetch script (`python -m pp.arctic_fetch`) is cleared to collect the four
 r/politics months, per `plans/r1-arctic-fetch.md` Step 8.

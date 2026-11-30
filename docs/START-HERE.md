@@ -2,17 +2,14 @@
 
 The one place to see where this project stands and what to do next.
 
-**Last updated: 2026-11-28.** Status is written here and nowhere else. If another file disagrees
+**Last updated: 2026-11-29.** Status is written here and nowhere else. If another file disagrees
 with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
 
 ## Your next step
 
-1. **Clear the review backlog** (about 45 minutes): the log entries listed under "Review backlog"
-   below. If you have not yet, copy `AUTHOR_HASH_SALT` from `.env` into your password manager.
-   Without it, new data can never be hashed to match this corpus.
-2. **Review the corpus report** (Stage 2 plan, Step 12; about 20 minutes). Collection and the
+1. **Review the corpus report** (Stage 2 plan, Step 12; about 20 minutes). Collection and the
    transfer are done: all eight chunks were verified on this Mac on 2026-11-28. Read
    `data/corpus/arctic_shift/MANIFEST.md` and look at `daily_counts.png` next to it. Once you have
    read the manifest, change "Reviewed by James: NOT YET" to the date. Also read the 2026-11-28 log
@@ -20,13 +17,13 @@ with this one about status, this file is right. For decisions, `decisions-log.md
    report any time with `.venv/bin/python -m pp.corpus_report`. It never overwrites the manifest.
    The old browser-tool files in `data/raw/` are deleted by hand only after decision C is settled.
    The manifest already records their sha256s.
-3. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
+2. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
    your own words in `docs/pilot/codebook.md`: the six categories, which one wins when two fit,
    and exactly what counts as a snope and its target. Also note which of the three counts
    (8,084 / 1,044 / 225) belongs to r/politics. Everything in Stage 1 depends on this file.
    While you are in the paper, note whether the categories separate "the link is about the post"
    from "the link supports the post." Decision E depends on it.
-4. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
+3. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
    methods closely: it is the study this project would test (see "Why it matters" below).
@@ -133,10 +130,9 @@ stage named.
 | **F** | Drop the "Unspecified" rebuild from this paper? | Yes. It becomes future work | Any time |
 | **G** | The pass bar the classifier must clear before any analysis (hard rule 1) | Decided 2026-11-26: it is set against your own two-labeler agreement, not 0.62. Still open: the actual numbers, an agreement bar plus how accurately it finds Corrections, set once Stage 3 measures your agreement | Stage 4 |
 | **H** | Where to submit, and who in the field reads the draft | Pick a venue early. Its deadline replaces the soft deadlines | Stage 3 |
+| **I** | Does sending comment text to an AI company's model (the Pilot's zero-shot run, Block 6) count as releasing it? Left open by the 2026-11-26 entry on usernames in comment text | Not a release if the provider's terms say API inputs are not used for training; log which provider and its terms. Otherwise, run an open model on your own machine | Stage 1, Block 6 |
 
-**Review backlog:** twelve log entries still say "not yet reviewed by me": seven from September
-27–29, two from 2026-11-09, and three from 2026-11-26 (A, B, author flair). One pass of about 40
-minutes clears them.
+**Review backlog:** cleared 2026-11-29. Every log entry has been reviewed.
 
 ---
 
@@ -149,8 +145,9 @@ minutes clears them.
 - **Claude can now reach Arctic Shift from its workspace** (checked 2026-11-26; it could not on
   2026-11-09). Claude can run the short match test itself. The overnight downloads still run on
   your Mac, because a Claude session doesn't stay open overnight.
-- **Nothing is backed up.** The secret key used to scramble usernames exists in one copy, in
-  `.env`. Put it in a password manager. Back up your labels after every sitting.
+- **Backups.** The secret key used to scramble usernames is saved in your password manager. The
+  corpus and the archive have no backup copy yet (hard rule 7). Back up your labels after every
+  sitting.
 - **Hours.** Two earlier plans delivered about 5 of 43 planned hours. Plan each period at half the
   hours you expect.
 
