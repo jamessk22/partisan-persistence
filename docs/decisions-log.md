@@ -21,10 +21,10 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-09-25 | RESOLVED 2026-09-27 | Public Reddit archives: reopening the 2026-07-26 rejection |
 | 2026-09-25 | DECIDED | Documentation audit: corrections to the ledger and supporting docs |
 | 2026-09-27 | DECIDED | Arctic Shift public archives approved; supersedes the 2026-07-26 rejection |
-| 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback |
+| 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback *(kill criterion 3's 0.62 threshold superseded 2026-11-26)* |
 | 2026-09-27 | DECIDED | The primary contribution is the instrument, not a finding |
 | 2026-09-27 | RESOLVED 2026-09-29 | Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7 *(option 2, extended: only cleaned data is kept)* |
-| 2026-09-28 | PENDING | Hard rule 1 (validation gate) rewritten for classification: κ gate plus a Correction-class floor |
+| 2026-09-28 | PENDING | Hard rule 1 (validation gate) rewritten for classification: κ gate plus a Correction-class floor *(κ threshold now set against my own measured agreement, 2026-11-26; numbers still blank)* |
 | 2026-09-29 | DECIDED | R1 collection moves to an API script; all four months re-fetched after the browser tool was found to drop records |
 | 2026-09-29 | DECIDED | Author identifiers pseudonymized: HMAC-SHA256 truncated to 16 hex characters |
 | 2026-09-29 | DECIDED | Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING *(amended 2026-11-26: an author-hashed raw archive is kept for Sep–Dec 2016)* |
@@ -35,6 +35,8 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-11-26 | DECIDED | Keep a compressed raw archive of the Sep–Dec 2016 pull, with `author` hashed; amends the 2026-09-29 cleaned-only entry |
 | 2026-11-26 | DECIDED | Author flair is kept in the cleaned corpus; corrects the evidence in the 2026-09-29 cleaned-only entry |
 | 2026-11-26 | DECIDED | The collection script passes the match test and is cleared for real runs |
+| 2026-11-26 | DECIDED | κ = 0.62 is a reference point, not the ceiling; the ceiling is the agreement I measure with a second labeler |
+| 2026-11-28 | DECIDED | The corpus is what Arctic Shift served at collection; 78 comments removed from the source since the browser download are not restored |
 
 ## Paths in older entries
 
@@ -1285,3 +1287,104 @@ r/politics months, per `plans/r1-arctic-fetch.md` Step 8.
   one night the plan assumed. The four months take about 30 h with two processes in parallel.
 - The match-test raw files were deleted after the D11 measurement. One log was kept, in
   `data/staging/`.
+
+## 2026-11-26 — DECIDED: κ = 0.62 is a reference point, not the ceiling; the ceiling is the agreement I measure with a second labeler
+
+*Drafted by Claude from my answers in the 2026-11-26 session. **Review status: Reviewed by me 2026-11-29.***
+
+**Decision:** Parekh, Margolin & Ruths's κ = 0.62 stops being the ceiling the classifier is
+judged against. It is reported as a reference point: the only published agreement figure for
+this task. The ceiling is the agreement between me and a second labeler, measured in Stage 3
+(Labels) on 100–150 pairs we each label without seeing the other's answers, using my codebook on
+my data. The classifier's pass bar (hard rule 1) is set against that number, not against 0.62.
+
+**Why 0.62 does not work as a ceiling:**
+
+1. **It is uncertain.** It comes from 100 double-coded items. Claude's rough estimate of the range
+   it could plausibly fall in is 0.49 to 0.75, too wide to aim at.
+2. **It belongs to someone else's labeling.** It measures how well their two coders agreed with
+   their rules on their sample. My codebook is my reading of their paper, my labelers are
+   different people, and my data may cover different communities and years.
+3. **κ moves with the category mix.** κ removes the agreement expected by chance, and that depends
+   on how common each category is. A sample with more Corrections gives a different κ even when
+   the labelers are equally careful.
+4. **It is not even a hard limit.** A program is scored against one labeler's answers, and it can
+   match that person more closely than a second person would by learning that person's habits. A
+   model–human κ above the human–human κ is a warning sign, not a win.
+
+**Alternatives considered:**
+
+1. *Keep 0.62 as the target.* No extra labeling, but it rests on 100 items and someone else's
+   rules, and a reviewer can take it apart.
+2. *Drop 0.62 entirely.* Simpler, but it loses the only outside comparison. It also loses a
+   check on my codebook: if my human–human κ lands near 0.62, my rules reproduce theirs, and if it
+   lands far away, the paper has to say the codebooks differ.
+
+**What this supersedes, in part.** Past entries are left as written. These parts no longer hold:
+
+- **2026-09-27, direction adopted:** kill criterion 3's threshold ("a zero-shot LLM reaches
+  κ ≥ 0.62"). The criterion stays; its new wording is decision D in `START-HERE.md`, settled
+  before any Stage 1 labeling.
+- **2026-09-28, hard rule 1 (PENDING):** the reasoning that "treats model–human κ near 0.62 as at
+  ceiling," and alternative 1's "κ within a margin of 0.62." The shape chosen there (an agreement
+  gate plus a Correction-class floor) stands. The κ threshold is now set relative to my own
+  human–human κ. The numbers stay blank until Stage 3 measures it.
+- The 2026-09-14 entry calls 0.62 the "agreement ceiling." That entry is resolved; this note is
+  for the record only.
+
+The 2026-09-27 instrument entry reports model–human κ "next to the 0.62 human–human κ." That
+still holds, as a reference.
+
+**Consequences:**
+
+- The paper reports three agreement numbers together: my human–human κ, the classifier against
+  each labeler separately, and 0.62 as the published reference.
+- A second labeler is required, not optional. Without one there is no ceiling to report.
+- `START-HERE.md` decisions D and G, its word list, `README.md`, `direction.md`, and the Stage 1
+  plan are updated to match.
+
+## 2026-11-28 — DECIDED: The corpus is what Arctic Shift served at collection; 78 comments removed from the source since the browser download are not restored
+
+*Drafted by Claude from my answer in the 2026-11-28 session. **Review status: Reviewed by me 2026-11-29.***
+
+**Decision:** The corpus holds what Arctic Shift returned when the pipeline collected it
+(2026-11-26 to 2026-11-28). Comments that were in the September browser-tool files but are no
+longer served by Arctic Shift are counted as removed from the source. They are not restored from
+the old files.
+
+**What the Step 12 check found:**
+
+- Every comment and post in the corpus passed the cross-month checks: row counts match
+  provenance, every `created_utc` is inside its month, and no `id` repeats. That covers 8,498,478
+  comments and 159,399 posts.
+- Every browser-tool post id is in the corpus. Of the browser-tool comment ids (Sep 1 to Oct 10),
+  **78 are not**: 2 in `r_politics_comments.jsonl` and 76 in `r_politics_comments-sep-oct.jsonl`.
+  That is about 0.003%.
+- **These 78 are gone from the source, not lost by the pipeline.** Each one's second was queried
+  from Arctic Shift on its own on 2026-11-28. The API returned none of the 78, and for every one of
+  those seconds it returned exactly the comment ids the corpus holds.
+- They come from 6 authors, and 65 come from one. That pattern fits authors who had their accounts
+  or comments removed from the archive. None of the 78 was marked `[deleted]` or `[removed]` in
+  the old files.
+- The corpus also holds ids the old files lack: 0.31% and 0.71% more for the two comment files,
+  and 0.01% more for posts. This is in line with the browser tool's page-break loss measured in the
+  match test (0.34%).
+
+**Alternatives considered:**
+
+1. *Restore the 78 from the browser-tool files.* This would mix two sources with different
+   collection dates and keep comments their authors most likely asked to have removed. It would
+   also mean carrying records from files that hold plain usernames.
+2. *Stop and treat it as a pipeline fault.* Ruled out by the re-query: the API's count at each of
+   those seconds matches the corpus, so nothing the source still serves is missing.
+
+**Consequences:**
+
+- The corpus report (`python -m pp.corpus_report`) re-queries the second of any browser-tool id
+  missing from the corpus. An id the API still returns is a pipeline miss and stops the report. An
+  id it no longer returns, at a second whose ids match the corpus, is listed in `MANIFEST.md`
+  as removed from the source, with the date it was checked.
+- The paper's data section says the corpus reflects Arctic Shift as of late November 2026, and
+  gives this count.
+- If the Pilot ran on the old files (decision C), it would include comments that have since been
+  removed. That is one more reason to delete those files once C is settled.

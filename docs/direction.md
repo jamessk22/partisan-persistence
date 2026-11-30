@@ -22,7 +22,7 @@ practice is called **snoping**. A 2020 paper (Parekh, Margolin & Ruths) hand-lab
 these exchanges on Reddit into a six-category typology of *what the snope is doing* — correcting,
 answering a request, or something unspecified — and showed the mix differs sharply by community.
 They labeled everything by hand, said so, and asked in print for computational tooling to do it
-at scale. This project builds that tooling, validates it against their human agreement ceiling,
+at scale. This project builds that tooling, validates it against human labels,
 and applies it to twenty years of Reddit instead of four months.
 
 ---
@@ -94,7 +94,7 @@ r/politics, 26% in r/The_Donald, 15% in r/hillaryclinton.
 ### Part (a) — automate the existing typology
 
 Rebuild their corpus from Arctic Shift → train a classifier on the six-category cascade →
-evaluate against the 0.62 human ceiling → scale to 2005–2025, all of Reddit, and the full
+evaluate against human agreement (0.62 as a reference; see the 2026-11-26 log entry) → scale to 2005–2025, all of Reddit, and the full
 reporterslab.org fact-check site list.
 
 The site-list expansion is free: their restriction to two sites was an artifact of a four-month
@@ -127,8 +127,9 @@ Do (a) first. Its error analysis tells you whether (b) is tractable.
   **Treat as lower bounds.**
 - **Compute:** not a constraint. Fine-tuning a base-size encoder on a few thousand examples runs
   on free Colab.
-- **Ceiling:** κ = 0.62. A model at 0.6–0.7 is *at ceiling*, not failing. Report model–human κ
-  next to their human–human κ.
+- **Ceiling:** *(revised 2026-11-26, see the log)* not 0.62. The ceiling is the human–human κ
+  measured on this project's own codebook and data. Report model–human κ next to it, with 0.62
+  as the published reference.
 
 ---
 

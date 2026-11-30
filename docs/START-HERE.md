@@ -66,7 +66,7 @@ Older documents call these R1–R4. The names below replace those labels.
 
 | Stage | What it is | Who | Done when | Status |
 |---|---|---|---|---|
-| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Not started** |
+| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; pipeline created** |
 | **2. Data set** (was R2) | Download the Reddit data, find every fact-check link, and pair it with what it replied to | Claude builds the pipeline; you decide what counts | A documented data set with counts by community and month | Planned, not built |
 | **3. Labels** | Label enough pairs by hand to train and test a program, with a second person labeling some of them | You, plus a second labeler | Labeled set finished, and agreement between the two labelers measured | Not started |
 | **4. Classifier** (was R3) | Train programs to do the labeling and compare them: a simple baseline, a fine-tuned model, and a large AI model given only the rules | You write this code | One table comparing all of them against the human labels | Not started |
@@ -128,10 +128,10 @@ stage named.
 | ~~A~~ | ~~Usernames inside comment text~~ | **Decided 2026-11-26:** left as written, never released | — |
 | ~~B~~ | ~~Delete the raw downloads or keep a compressed copy?~~ | **Decided 2026-11-26:** keep a zstd copy with `author` hashed (about 1 GB) | — |
 | **C** | Run Stage 1 on the old browser-tool files, or on the new corpus? | The new corpus (collected and verified 2026-11-28); the old files miss 0.3–0.7% of comments and hold 78 since removed | Stage 1 |
-| **D** | Reword stop conditions 1 and 3? Condition 1 will likely fail on a counting difference. Condition 3 uses a threshold too exact for 100 items | Yes, before labeling anything | Stage 1 labeling |
+| **D** | Reword stop conditions 1 and 3? Condition 1 will likely fail on a counting difference. Condition 3 can no longer use 0.62 as its threshold (log 2026-11-26) | Condition 1: the count gap must be explained, not kept under 20%. Condition 3: compare the AI model's agreement with you against your agreement with yourself, from relabeling 30 items a few days later. If the model matches you about as well as you match yourself, the plan for Stage 4 changes | Stage 1 labeling |
 | **E** | Which communities and which years go in the final data set, and what the finished program is used on? | Political Reddit posts, 2016–2018, matching Bond & Garrett, so the program can test their result. This replaces "cover many years." Logged PENDING 2026-11-09 | Stage 2 at full size |
 | **F** | Drop the "Unspecified" rebuild from this paper? | Yes. It becomes future work | Any time |
-| **G** | The pass bar the classifier must clear before any analysis (hard rule 1) | Set it after Stage 3, from your own two-labeler agreement | Stage 4 |
+| **G** | The pass bar the classifier must clear before any analysis (hard rule 1) | Decided 2026-11-26: it is set against your own two-labeler agreement, not 0.62. Still open: the actual numbers, an agreement bar plus how accurately it finds Corrections, set once Stage 3 measures your agreement | Stage 4 |
 | **H** | Where to submit, and who in the field reads the draft | Pick a venue early. Its deadline replaces the soft deadlines | Stage 3 |
 
 **Review backlog:** twelve log entries still say "not yet reviewed by me": seven from September
@@ -185,13 +185,16 @@ If a document uses a term that is not here, that is a mistake in the document.
 - **Kappa (κ)** — an agreement score with luck removed. 0 means no better than chance, 1 means
   perfect. It is used instead of a plain percentage because when one category is very common, two
   people agree often by accident.
-- **Human–human κ** — κ between two people. Parekh reported 0.62. It matters because a program
-  cannot be expected to agree with people more than people agree with each other.
+- **Human–human κ** — κ between two people. Yours, measured in Stage 3, is the bar the program
+  is judged against. Parekh reported 0.62 for their coders; it is reported beside yours as a
+  reference, not used as the bar (log 2026-11-26).
 - **Model–human κ** — κ between a program's labels and a person's. This is the paper's main
   number, shown beside the human–human one.
 - **Double-code** — two people label the same items without seeing each other's answers. It is
   the only way to get a human–human κ.
-- **Ceiling** — the best score that is realistic. Here, the human–human κ.
+- **Ceiling** — the best score that is realistic. Here, your own human–human κ. A program that
+  agrees with one labeler more than the two labelers agree with each other has probably learned
+  that labeler's habits.
 
 **Building the program**
 

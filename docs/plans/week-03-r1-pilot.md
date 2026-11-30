@@ -293,7 +293,8 @@ response is recorded as unparseable, not silently turned into Unspecified.
 
 **6.3 κ and the confusion matrix (0.75 h).** Cohen's κ between the model and your labels
 (`sklearn.metrics.cohen_kappa_score`, a new dependency), a confusion matrix, and per-class counts.
-Criterion 3 is met if κ ≥ 0.62. On 100 single-annotator items this is a signal, so also note
+Criterion 3's threshold is no longer 0.62 (log 2026-11-26); its wording is decision D in
+`START-HERE.md`. On 100 single-annotator items this is a signal, so also note
 which classes the model confuses. That is what R3 will fight with.
 
 **Done when:** κ, the confusion matrix, and the model details are in the results note.
@@ -309,7 +310,7 @@ which classes the model confuses. That is what R3 will fight with.
 | 1a | Snope count vs Parekh r/politics | within 20% | | |
 | 1b | Target recoverable, sample | ≥ 80% | | |
 | 2 | Median seconds per item after item 25 | ≤ 180 s | | |
-| 3 | Zero-shot κ vs my labels | < 0.62 | | |
+| 3 | Zero-shot κ vs my labels | see decision D | | |
 | 4 | Prior work already does it | no | | |
 
 **7.2 What R1 says about the stack (0.25 h).** A few lines for the open stack question: what the

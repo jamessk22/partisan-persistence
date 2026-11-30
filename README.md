@@ -26,8 +26,9 @@ sorting at scale. As far as I can find, nobody has built one. Building it is the
 
 1. **A program that sorts fact-check links by what they are doing**, checked against labels made
    by people. When two people labeled the same items in the original study, their agreement
-   score was 0.62 on a scale where 0 is chance and 1 is perfect. A program cannot be expected to
-   agree with people more than people agree with each other, so that is the bar.
+   score was 0.62 on a scale where 0 is chance and 1 is perfect. That number is a reference
+   point, not the bar: it comes from only 100 items and someone else's rules. The bar is how
+   well two people agree using this project's own rules, measured on this project's data.
 2. **A labeled data set** for a task that does not have one.
 3. **A measurement over more data than anyone could read by hand**: how fact-check links are
    used across more communities and more years than the original four months.
@@ -94,6 +95,6 @@ where anyone can check them, which is a claim I can defend.
 - **Is the difference real?** The case rests on three things together: what the link is doing
   rather than which side it takes, threaded and voted-on discussion, and a long time span. Does
   dropping one leave something an existing paper already covers?
-- **Is matching human agreement interesting?** People agreed at 0.62. Is a program that reaches
-  that worth a paper?
+- **Is matching human agreement interesting?** Is a program that agrees with people about as
+  well as two people agree with each other worth a paper?
 - **Prior work.** If someone has already done this, I would rather find out now.

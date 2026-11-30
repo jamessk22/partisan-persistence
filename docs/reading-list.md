@@ -291,8 +291,8 @@ beside the 0.62 human–human κ. The 2026-09-28 PENDING says the gate's three n
 - Artstein, R., & Poesio, M. "Inter-Coder Agreement for Computational Linguistics."
   *Computational Linguistics* 34(4): 555–596, 2008. **[V]** — <https://aclanthology.org/J08-4004/>
   · open. The standard reference on κ, π, and α: what each assumes about chance, how to interpret
-  values, and the problems with fixed cut-offs. Needed to defend "κ = 0.62 is a ceiling" and to
-  pick the gate's κ threshold. Sections 2–3 are also in §1 for R1 Block 6.
+  values, and the problems with fixed cut-offs. Needed to explain why 0.62 is a reference rather
+  than a ceiling (log 2026-11-26) and to pick the gate's κ threshold. Sections 2–3 are also in §1 for R1 Block 6.
 - Plank, B. "The 'Problem' of Human Label Variation: On Ground Truth in Data, Modeling and
   Evaluation." *EMNLP 2022*, pp. 10671–10682. **[V]** — <https://aclanthology.org/2022.emnlp-main.731>
   · open. Argues that disagreement between annotators is often signal, not error. Bears on
