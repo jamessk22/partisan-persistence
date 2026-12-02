@@ -20,7 +20,8 @@ sorted them into six categories by what the link was doing. They found the mix d
 communities, and that corrections were a minority of uses everywhere they looked.
 
 They did all of it by hand, said so in the paper, and said a program was needed to do this
-sorting at scale. As far as I can find, nobody has built one. Building it is the project.
+sorting at scale. In my searches so far, nobody has built one; I am continuously reading related papers
+ to confirm that. Building it is the project.
 
 ## What it will produce
 
@@ -30,8 +31,10 @@ sorting at scale. As far as I can find, nobody has built one. Building it is the
    point, not the bar: it comes from only 100 items and someone else's rules. The bar is how
    well two people agree using this project's own rules, measured on this project's data.
 2. **A labeled data set** for a task that does not have one.
-3. **A measurement over more data than anyone could read by hand**: how fact-check links are
-   used across more communities and more years than the original four months.
+3. **A measurement over more data than anyone could read by hand.** Which communities and
+   years it covers is not decided yet. One option under consideration: re-check a published study
+   (Bond & Garrett, 2023) that counted fact-check links on political Reddit without reading what
+   each link was doing.
 
 ## How it is built
 
@@ -49,6 +52,56 @@ Five stages, in order.
 
 The original study also had a catch-all "Unspecified" category. Rebuilding it into something
 more useful is set aside for now.
+
+## What's in this repository
+
+| Path | What it is |
+|---|---|
+| `src/pp/arctic_fetch.py` | Downloads Reddit posts and comments from Arctic Shift, month by month, and can resume after an interruption |
+| `src/pp/arctic_clean.py` | Turns the downloads into Parquet tables (a compact table format) |
+| `src/pp/hashing.py` | Replaces usernames with scrambled codes (see "Data and privacy") |
+| `src/pp/corpus_report.py` | Checks the collected data and reports counts by day and month |
+| `tests/` | Tests for all of the above. They use a fake Arctic Shift (`tests/fake_arctic.py`), so they never touch the network |
+| `scripts/audit_community_notes.py` | The audit from the earlier X / Community Notes design, kept for the record |
+| `docs/` | Status (`START-HERE.md`), the research design (`direction.md`), the decisions log, plans, a reading list, and searches for overlapping work |
+| `docs/archive/` | Earlier designs and plans, kept as written |
+| `CLAUDE.md` | Standing instructions for AI sessions working in this repository (see "How AI is used") |
+
+## Data and privacy
+
+- **Source.** [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift), a volunteer-run
+  public archive of Reddit. Not Reddit's own Data API.
+- **No Reddit data is in this repository, and no Reddit text will be released.** What leaves the
+  project is post and comment IDs, labels, and counts.
+- **Usernames are scrambled when the data is downloaded.** Each username is replaced with a keyed
+  hash (HMAC-SHA256, cut to 16 characters). The same user always gets the same code, and the code
+  cannot be turned back into a username without the key, which is not in this repository. Comment
+  text is kept as written, including usernames people mention inside it, which is one more reason
+  the text is never released.
+- **Reddit's policy.** Reddit's Responsible Builder Policy says research on Reddit data collected
+  outside its own research program violates the policy. That program requires a university
+  affiliation, which I do not have. I have no developer agreement with Reddit, and this project
+  sends no requests to Reddit. My judgment is that the policy binds the people who agreed to it,
+  and I am not one of them. That is my judgment, not a legal opinion. The full reasoning is the
+  2026-09-27 entry in [`docs/decisions-log.md`](docs/decisions-log.md), and the paper will state
+  this openly.
+
+## Running the code
+
+Requires Python 3.12 or newer.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+cp .env.example .env    # then set AUTHOR_HASH_SALT to a long random string
+.venv/bin/python -m pytest
+```
+
+The only required setting is `AUTHOR_HASH_SALT`, the key used to scramble usernames. The other
+entries in `.env.example` belong to the earlier X design and can stay as they are.
+
+To collect data: `.venv/bin/python -m pp.arctic_fetch --help` lists the commands and the
+months of data the script is set up to collect. Downloads go to `data/`, which git ignores.
 
 ## What this is and isn't
 
@@ -85,7 +138,8 @@ transparent tool for checking claims, and this direction does not build that.
 
 Claude builds the code that downloads, cleans, and stores the data. I make the decisions, do the
 labeling, and write the code and the text the paper has to justify. Every decision is dated in
-[`docs/decisions-log.md`](docs/decisions-log.md).
+[`docs/decisions-log.md`](docs/decisions-log.md). The instructions AI sessions follow in this
+repository are in [`CLAUDE.md`](CLAUDE.md).
 
 The program is not unbiased, because no system for judging text is. Its choices are written down
 where anyone can check them, which is a claim I can defend.
@@ -98,3 +152,7 @@ where anyone can check them, which is a claim I can defend.
 - **Is matching human agreement interesting?** Is a program that agrees with people about as
   well as two people agree with each other worth a paper?
 - **Prior work.** If someone has already done this, I would rather find out now.
+
+## License
+
+The code is under the MIT License. See [`LICENSE`](LICENSE).
