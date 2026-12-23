@@ -2,8 +2,8 @@
 > and the next step are in `../START-HERE.md`; the dates and the "plan window" in this file are out
 > of date. Who writes the code changed (decisions log 2026-11-09): "The code is yours" now means the
 > research code in Blocks 3–7, and Claude may build helper tools. The fetch plan that replaced
-> Block 1 is now Stage 2 work that Claude builds. Whether Stage 1 waits for it is decision C in
-> `START-HERE.md`. Files this plan puts in `docs/r1/` now go in `docs/pilot/`.
+> Block 1 is now Stage 2 work that Claude builds. Stage 1 runs on the corpus it produced
+> (decision C, log 2026-12-18). Files this plan puts in `docs/r1/` now go in `docs/pilot/`.
 
 > **DRAFT — pending confirmation.** Generated 2026-09-27 by weekly-plan-builder.
 > Confirm before working from it: (1) the **12.5-hour** size, against a school-term week that also
@@ -204,12 +204,15 @@ parent (`> ...`), which decide per `codebook.md` whether it counts.
 `data/interim/r1/snopes.jsonl`.
 
 **3.3 Replication count (0.75 h).** Count snopes by domain and compare against Parekh's r/politics
-figure. Put the numbers in `docs/r1/results.md` under criterion 1. A gap under 20% passes.
-Whatever the size, write down likely causes: deleted comments since 2016, their dedup rules,
-link shorteners, and whether they counted comments, links, or pairs.
+figure. Put the numbers in `docs/r1/results.md` under criterion 1. Criterion 1a was reworded on
+2026-12-18 (log): name each difference between your counting rules and theirs (comments, links,
+or pairs; which sites; dedup; months; comments deleted or removed since their collection), recount
+under their rule where the corpus allows, and report what is left unexplained. It passes if the
+unexplained part is no more than 20% of Parekh's count.
 
 **Done when:** the tests pass, `snopes.jsonl` exists, and the results note has the count, Parekh's
-count, and the percent difference.
+count, each named difference with its recount, and the unexplained remainder as a percent of
+Parekh's count.
 
 | Failure mode | What it looks like | Response |
 |---|---|---|
@@ -268,8 +271,13 @@ file has no author fields, but its text columns can contain `/u/name` mentions, 
 file can go depends on the 2026-09-29 PENDING. Until that is decided, back up `pair_id, label,
 seconds, notes` alone. The text can be re-read from the corpus.
 
-**Done when:** 100 labels, a time for each, and in the results note: the median seconds after item
-25, and the label distribution next to Parekh's r/politics mix.
+**5.4 Relabel 30 items, at least three days later (0.25 h).** For criterion 3 (reworded 2026-12-18).
+Pick 30 `pair_id`s with a fixed seed, shuffle them into a new order, and write
+`data/labels/r1_relabel.csv` with empty label columns, so the first labels are not on screen. Label
+them with the same script and `codebook.md`. Back it up the same way as 5.3.
+
+**Done when:** 100 labels, a time for each, the 30 relabels, and in the results note: the median
+seconds after item 25, and the label distribution next to Parekh's r/politics mix.
 
 | Failure mode | What it looks like | Response |
 |---|---|---|
@@ -293,11 +301,14 @@ response is recorded as unparseable, not silently turned into Unspecified.
 
 **6.3 κ and the confusion matrix (0.75 h).** Cohen's κ between the model and your labels
 (`sklearn.metrics.cohen_kappa_score`, a new dependency), a confusion matrix, and per-class counts.
-Criterion 3's threshold is no longer 0.62 (log 2026-11-26); its wording is decision D in
-`START-HERE.md`. On 100 single-annotator items this is a signal, so also note
-which classes the model confuses. That is what R3 will fight with.
+Criterion 3 (reworded 2026-12-18, log): on the 30 relabeled items, compute κ between your two
+passes (self-agreement) and κ between the model and your first pass. It is met if the model's κ is
+at least your self-agreement κ minus 0.10. Report the model's κ on all 100 too; it does not decide
+the test. These are signals, not measurements, so also note which classes the model confuses.
+That is what R3 will fight with.
 
-**Done when:** κ, the confusion matrix, and the model details are in the results note.
+**Done when:** both κ values on the 30, the model's κ on all 100, the confusion matrix, and the
+model details are in the results note.
 
 ---
 
@@ -307,10 +318,10 @@ which classes the model confuses. That is what R3 will fight with.
 
 | # | Kill criterion | Passes if | Result | Pass? |
 |---|---|---|---|---|
-| 1a | Snope count vs Parekh r/politics | within 20% | | |
+| 1a | Snope count vs Parekh r/politics | unexplained gap ≤ 20% of Parekh's count | | |
 | 1b | Target recoverable, sample | ≥ 80% | | |
 | 2 | Median seconds per item after item 25 | ≤ 180 s | | |
-| 3 | Zero-shot κ vs my labels | see decision D | | |
+| 3 | Zero-shot κ vs my self-agreement κ, same 30 items | model κ < self κ − 0.10 | | |
 | 4 | Prior work already does it | no | | |
 
 **7.2 What R1 says about the stack (0.25 h).** A few lines for the open stack question: what the

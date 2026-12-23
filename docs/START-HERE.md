@@ -2,28 +2,20 @@
 
 The one place to see where this project stands and what to do next.
 
-**Last updated: 2026-11-29.** Status is written here and nowhere else. If another file disagrees
+**Last updated: 2026-12-23.** Status is written here and nowhere else. If another file disagrees
 with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
 
 ## Your next step
 
-1. **Review the corpus report** (Stage 2 plan, Step 12; about 20 minutes). Collection and the
-   transfer are done: all eight chunks were verified on this Mac on 2026-11-28. Read
-   `data/corpus/arctic_shift/MANIFEST.md` and look at `daily_counts.png` next to it. Once you have
-   read the manifest, change "Reviewed by James: NOT YET" to the date. Also read the 2026-11-28 log
-   entry: 78 old comments have been removed from Arctic Shift and are not restored. Re-run the
-   report any time with `.venv/bin/python -m pp.corpus_report`. It never overwrites the manifest.
-   The old browser-tool files in `data/raw/` are deleted by hand only after decision C is settled.
-   The manifest already records their sha256s.
-2. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
+1. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
    your own words in `docs/pilot/codebook.md`: the six categories, which one wins when two fit,
    and exactly what counts as a snope and its target. Also note which of the three counts
    (8,084 / 1,044 / 225) belongs to r/politics. Everything in Stage 1 depends on this file.
    While you are in the paper, note whether the categories separate "the link is about the post"
    from "the link supports the post." Decision E depends on it.
-3. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
+2. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
    methods closely: it is the study this project would test (see "Why it matters" below).
@@ -63,7 +55,7 @@ Older documents call these R1–R4. The names below replace those labels.
 
 | Stage | What it is | Who | Done when | Status |
 |---|---|---|---|---|
-| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; pipeline created** |
+| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; data ready (Block 1 done), codebook next** |
 | **2. Data set** (was R2) | Download the Reddit data, find every fact-check link, and pair it with what it replied to | Claude builds the pipeline; you decide what counts | A documented data set with counts by community and month | Planned, not built |
 | **3. Labels** | Label enough pairs by hand to train and test a program, with a second person labeling some of them | You, plus a second labeler | Labeled set finished, and agreement between the two labelers measured | Not started |
 | **4. Classifier** (was R3) | Train programs to do the labeling and compare them: a simple baseline, a fine-tuned model, and a large AI model given only the rules | You write this code | One table comparing all of them against the human labels | Not started |
@@ -72,14 +64,18 @@ Older documents call these R1–R4. The names below replace those labels.
 
 ### Stage 1's four stop conditions
 
-Written into the log on 2026-09-27 as "kill criteria." If any one fails, the direction gets
-reconsidered before Stage 2.
+Written into the log on 2026-09-27 as "kill criteria"; 1 and 3 reworded 2026-12-18. If any one
+fails, the direction gets reconsidered before Stage 2.
 
-1. **Can their data be rebuilt?** The number of fact-check links should be close to what Parekh
-   reported, and at least 80% of the comments being replied to should still be readable.
+1. **Can their data be rebuilt?** The gap between your snope count and Parekh's r/politics
+   count must be explained: name each difference in counting rules, and the part no named
+   difference accounts for must be no more than 20% of their count. At least 80% of the comments
+   being replied to should still be readable.
 2. **Can you label fast enough?** Three minutes or less per item, after the first 25.
-3. **Does an AI model already do this with no training?** If so, the plan for Stage 4 changes.
-4. **Has someone already done it?** Checked by reading the two papers in next step 3.
+3. **Does an AI model already do this with no training?** You relabel 30 Pilot items a few days
+   later without seeing your first labels. If the model's agreement with you on those 30 is
+   within 0.10 of your agreement with yourself, or above it, the plan for Stage 4 changes.
+4. **Has someone already done it?** Checked by reading the two papers in next step 2.
 
 Detailed steps: `plans/week-03-r1-pilot.md`, Blocks 2–7.
 
@@ -89,7 +85,7 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
 
 | By | What | The number it produces |
 |---|---|---|
-| December 18 | Stage 1 finished | Your labeling speed, and a first agreement score between you and an AI model |
+| December 18 (missed) | Stage 1 finished | Your labeling speed, and a first agreement score between you and an AI model |
 | January 23 | Stage 3 well under way, plus the simple baseline from Stage 4 | Agreement between you and a second labeler |
 | A date set by the venue you choose | Stages 4 and 5 | The comparison table that is the paper |
 
@@ -101,13 +97,14 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
   `corpus_report.py`; 285 tests). It passed the match test on 2026-11-26 (log entry of that date).
 - **Data on your Mac:** the full r/politics corpus for September–December 2016: 8,498,478 comments
   and 159,399 posts, collected 2026-11-26 to 2026-11-28 and verified on this Mac. It is in
-  `data/corpus/arctic_shift/`, with the author-hashed archive (809 MB) in `data/archive/`. The old
-  browser-tool files are still in `data/raw/` until decision C is settled. They miss 0.3–0.7% of
-  comments and still hold 78 that have since been removed from the source.
-- **A rough check on those files** (Claude, 2026-11-09, not a result): about 3,800 comments link to
+  `data/corpus/arctic_shift/`, with the author-hashed archive (809 MB) in `data/archive/`. Its
+  manifest was reviewed by you on 2026-12-18. The old browser-tool files, superseded by
+  decision C, have been deleted from `data/raw/`; only the Community Notes snapshot is left.
+- **A rough check on the old files** (Claude, 2026-11-09, not a result; Pilot Blocks 3–4
+  replace it with counts from the corpus): about 3,800 comments link to
   Snopes or PolitiFact, and 94% of the comments they reply to are readable. Stop condition 1 looks
   likely to pass on readability. The count may come out well above Parekh's 8,084 for definition
-  reasons, which is why decision D exists.
+  reasons, which is why stop condition 1 was reworded (decision D, 2026-12-18).
 - **Labels from the original authors:** asked on 2026-09-25, followed up, no reply. Plan on
   labeling everything yourself.
 - **Who writes what:** decided 2026-11-09. Claude builds the data pipelines. You write the code
@@ -117,22 +114,22 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
 
 ## Decisions waiting on you
 
-Each has a recommended answer from the audit. A and B are decided. The rest can wait until the
+Each has a recommended answer from the audit. A–D are decided. The rest can wait until the
 stage named.
 
 | | Question | Recommended | Needed before |
 |---|---|---|---|
 | ~~A~~ | ~~Usernames inside comment text~~ | **Decided 2026-11-26:** left as written, never released | — |
 | ~~B~~ | ~~Delete the raw downloads or keep a compressed copy?~~ | **Decided 2026-11-26:** keep a zstd copy with `author` hashed (about 1 GB) | — |
-| **C** | Run Stage 1 on the old browser-tool files, or on the new corpus? | The new corpus (collected and verified 2026-11-28); the old files miss 0.3–0.7% of comments and hold 78 since removed | Stage 1 |
-| **D** | Reword stop conditions 1 and 3? Condition 1 will likely fail on a counting difference. Condition 3 can no longer use 0.62 as its threshold (log 2026-11-26) | Condition 1: the count gap must be explained, not kept under 20%. Condition 3: compare the AI model's agreement with you against your agreement with yourself, from relabeling 30 items a few days later. If the model matches you about as well as you match yourself, the plan for Stage 4 changes | Stage 1 labeling |
+| ~~C~~ | ~~Run Stage 1 on the old browser-tool files, or on the new corpus?~~ | **Decided 2026-12-18:** the new corpus | — |
+| ~~D~~ | ~~Reword stop conditions 1 and 3?~~ | **Decided 2026-12-18:** reworded as in "Stage 1's four stop conditions" above | — |
 | **E** | Which communities and which years go in the final data set, and what the finished program is used on? | Political Reddit posts, 2016–2018, matching Bond & Garrett, so the program can test their result. This replaces "cover many years." Logged PENDING 2026-11-09 | Stage 2 at full size |
 | **F** | Drop the "Unspecified" rebuild from this paper? | Yes. It becomes future work | Any time |
 | **G** | The pass bar the classifier must clear before any analysis (hard rule 1) | Decided 2026-11-26: it is set against your own two-labeler agreement, not 0.62. Still open: the actual numbers, an agreement bar plus how accurately it finds Corrections, set once Stage 3 measures your agreement | Stage 4 |
 | **H** | Where to submit, and who in the field reads the draft | Pick a venue early. Its deadline replaces the soft deadlines | Stage 3 |
 | **I** | Does sending comment text to an AI company's model (the Pilot's zero-shot run, Block 6) count as releasing it? Left open by the 2026-11-26 entry on usernames in comment text | Not a release if the provider's terms say API inputs are not used for training; log which provider and its terms. Otherwise, run an open model on your own machine | Stage 1, Block 6 |
 
-**Review backlog:** cleared 2026-11-29. Every log entry has been reviewed.
+**Review backlog:** cleared 2026-12-23. Every log entry has been reviewed.
 
 ---
 

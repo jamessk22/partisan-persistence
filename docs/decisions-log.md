@@ -21,7 +21,7 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-09-25 | RESOLVED 2026-09-27 | Public Reddit archives: reopening the 2026-07-26 rejection |
 | 2026-09-25 | DECIDED | Documentation audit: corrections to the ledger and supporting docs |
 | 2026-09-27 | DECIDED | Arctic Shift public archives approved; supersedes the 2026-07-26 rejection |
-| 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback *(kill criterion 3's 0.62 threshold superseded 2026-11-26)* |
+| 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback *(kill criterion 3's 0.62 threshold superseded 2026-11-26; criteria 1 and 3 reworded 2026-12-18)* |
 | 2026-09-27 | DECIDED | The primary contribution is the instrument, not a finding |
 | 2026-09-27 | RESOLVED 2026-09-29 | Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7 *(option 2, extended: only cleaned data is kept)* |
 | 2026-09-28 | PENDING | Hard rule 1 (validation gate) rewritten for classification: κ gate plus a Correction-class floor *(κ threshold now set against my own measured agreement, 2026-11-26; numbers still blank)* |
@@ -37,6 +37,8 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-11-26 | DECIDED | The collection script passes the match test and is cleared for real runs |
 | 2026-11-26 | DECIDED | κ = 0.62 is a reference point, not the ceiling; the ceiling is the agreement I measure with a second labeler |
 | 2026-11-28 | DECIDED | The corpus is what Arctic Shift served at collection; 78 comments removed from the source since the browser download are not restored |
+| 2026-12-18 | DECIDED | The Pilot runs on the Arctic Shift corpus, not the browser-tool files (decision C) |
+| 2026-12-18 | DECIDED | Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry |
 
 ## Paths in older entries
 
@@ -1388,3 +1390,113 @@ the old files.
   gives this count.
 - If the Pilot ran on the old files (decision C), it would include comments that have since been
   removed. That is one more reason to delete those files once C is settled.
+
+## 2026-12-18 — DECIDED: The Pilot runs on the Arctic Shift corpus, not the browser-tool files (decision C)
+
+*Drafted by Claude from my instruction in the 2026-12-18 session. **Review status: Reviewed by me 2026-12-23.***
+
+**Decision:** Stage 1 (the Pilot) reads only the corpus in `data/corpus/arctic_shift/`, collected
+2026-11-26 to 2026-11-28 and described in its `MANIFEST.md`, which I reviewed on 2026-12-18. The
+four browser-tool files in `data/raw/` are superseded. No Stage 1 step reads them.
+
+**Why:**
+
+- **They cannot answer kill criterion 1.** The browser-tool comment files stop at 2016-10-10.
+  Criterion 1 counts snopes across September–December 2016.
+- **They miss comments.** The browser tool lost 0.31–0.71% of comments at page breaks (match test,
+  2026-11-26; Step 12 comparison in the manifest).
+- **They hold 78 comments since removed from the source.** The 2026-11-28 entry decided not to
+  restore these. Running the Pilot on the old files would bring them back in.
+- **They hold plain usernames.** The corpus has `author` hashed (hard rule 4).
+- The Pilot plan's code already reads the Parquet corpus.
+
+**Alternatives considered:**
+
+1. *Run the Pilot on the browser-tool files.* Their one advantage was being on hand before
+   collection finished. That no longer applies.
+2. *Run it on both.* The Step 12 comparison already measured how the two differ. A second Pilot
+   would cost hours and add nothing the paper needs.
+
+**Consequences:**
+
+- The four files listed under "Superseded files" in `MANIFEST.md` may be deleted by hand. Their
+  sizes and sha256s are recorded there and were re-checked against the files on 2026-12-18.
+  `data/raw/community_notes/` is not one of them. It is the X fallback's snapshot and stays.
+- Once they are deleted, fetch plan Step 12 is done, and so is Pilot Block 1.
+- The 2026-11-09 rough check (about 3,800 snopes, 94% of targets readable) ran on the old files.
+  It is not a result. Pilot Blocks 3–4 replace it with counts from the corpus.
+- `python -m pp.corpus_report` compares the corpus against the old files. Once they are gone, it
+  reports each one as absent. The comparison stands as run on 2026-11-28 and recorded in the
+  manifest.
+
+## 2026-12-18 — DECIDED: Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry
+
+*Drafted by Claude from my instruction in the 2026-12-18 session. **Review status: Reviewed by me 2026-12-23.***
+
+**Decision:** Two of the four Stage 1 kill criteria set on 2026-09-27 are reworded. This happens
+before any Pilot item is labeled, so the new wording is still set in advance. Criteria 2
+(labeling time) and 4 (prior work) are unchanged.
+
+**Criterion 1 (Corpus), new wording:**
+
+- **1a, the count.** The snope count for r/politics, September–December 2016, is compared with
+  Parekh's r/politics count. Each difference between my counting rules and theirs that their
+  paper lets me identify is named: what is counted (comments, links, or pairs), which fact-check
+  sites, how duplicates are handled, which months, and comments deleted or removed since their
+  collection. Where the corpus allows, I recount under their rule to show how much of the gap that
+  difference accounts for. **The criterion is met if the part of the gap that no named difference
+  accounts for is more than 20% of Parekh's count.** The size of the raw gap no longer decides it.
+- **1b, recoverability.** Unchanged: met if fewer than 80% of the ~100 sampled snopes have a
+  recoverable target.
+
+**Criterion 3 (Ceiling), new wording:** At least three days after labeling the 100 Pilot pairs, I
+relabel 30 of them, chosen with a fixed seed and shown in a new shuffled order, without seeing my
+first labels. My **self-agreement** is κ between my two passes on those 30. The zero-shot model's
+agreement is κ between its labels and my first-pass labels on **the same 30**. **The criterion is
+met if the model's κ is at least my self-agreement κ minus 0.10.** The model's κ on all 100 items
+is reported too, but it does not decide the test. Meeting the criterion means the Stage 4 plan
+changes: the zero-shot model has to be treated as a serious candidate for the instrument, not
+only as one row in the comparison table.
+
+**Why:**
+
+- **Criterion 1's 20% bar tested the wrong thing.** It was meant to check that Parekh's data can
+  be rebuilt. A gap caused by counting comments where they counted pairs, or by comments deleted
+  since their collection, says nothing about that, and the 2026-11-09 rough check suggests the count may differ
+  for those reasons. An explained gap is a description of the data. An unexplained one is the
+  warning the criterion was written for, so the 20% bar now applies to that part only.
+- **Criterion 3 lost its number on 2026-11-26** (κ = 0.62 is a reference, not a ceiling). The
+  real ceiling, my agreement with a second labeler, does not exist until Stage 3. Self-agreement
+  is the only ceiling available in the Pilot: a model cannot be expected to agree with me more
+  than I agree with myself.
+- **The same 30 items for both numbers.** κ moves with the category mix (2026-11-26 entry, reason
+  3). Scoring both on the same items keeps that from deciding the comparison.
+- **The 0.10 margin.** On 30 items, either κ can move by about that much by chance. Decision D's
+  "about as well as you match yourself" means within that noise. Both numbers are signals, not
+  measurements.
+
+**Alternatives considered:**
+
+1. *Keep 1a's 20% bar on the raw count.* It would likely fail on a counting difference, forcing a
+   reopening that tests nothing.
+2. *Drop 1a.* Loses the only check that this corpus looks like theirs.
+3. *Give criterion 3 a new fixed κ number.* No number has a basis now that 0.62 is only a
+   reference.
+4. *Leave criterion 3 until Stage 3's second labeler.* Stage 1 would end without testing it, which
+   defeats testing before Stage 2.
+5. *Relabel all 100.* A tighter self-agreement number, at about three times the relabeling time.
+   Thirty is enough for a signal.
+
+**What this supersedes, in part.** The 2026-09-27 direction entry is left as written. Its
+criteria 1 and 3 now read as above. The rest of that entry stands, including the rule that meeting
+any criterion requires a new log entry before Stage 2 work, rather than ending the direction.
+
+**Consequences:**
+
+- Pilot Block 5 gains a relabel sitting of about 15 minutes, at least three days after the first
+  pass, written to a separate file so the first labels are not visible. Block 6 computes both κ
+  values on the 30. The Block 7 results table changes rows 1a and 3.
+- The results note records the reconciliation for 1a: each named difference, the recount where
+  possible, and the unexplained remainder.
+- The 0.10 margin and the 20%-of-remainder bar are Claude's proposed numbers and are part of
+  this entry's review.
