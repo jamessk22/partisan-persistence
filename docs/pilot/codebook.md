@@ -12,10 +12,11 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
 | Term | Definition|
 | --- | --- |
 | Submission | Main user post within community discussion thread (top level). Contains title (URL/question/claim) and text body |
-| Comment | Children node to submissions. Only contains text body |
-| Post | Both Submissions and Comments; found the combination to have no affect |
+| Comment | Child node of a submission or another comment. Only contains text body |
+| Post | Both Submissions and Comments; found the combination to have no effect |
 | Snope | Post that contains fact-checking URL |
-| Target      | Parent of snope                                      |
+| Target | Parent of snope |
+
 ---
 
 ## 1. What counts as a snope
@@ -34,7 +35,7 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
 | Does a link inside quoted text (`> ...`) count? | Not stated | Yes |
 | One comment with two or more fact-check links? | Not stated | Yes: sort if both point at same argument, unspecified if not |
 | The same comment or link posted repeatedly? | Not stated | Yes |
-| Comments by bots? | Not stated | No |
+| Comments by bots? | Not stated | Yes for the Pilot; decide again for the later analysis |
 
 ## 2. What counts as its target
 
@@ -45,7 +46,7 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
 | Always the direct parent, or can it be something else? | Always direct parent | Same |
 | Target is a post with text: title, body, or both? | Any post with a snope reply | Same |
 | Target is a post that is only a link? | Not stated | Title plus URL (Pilot plan, Block 4) |
-| Target is deleted or removed? | Treat as missing **NB:** moderator bots on The_Donald frequently remove main posts that point to Politifact.com | Same for pilot, possible deviation for later analysis |
+| Target is deleted or removed? | Label them, then leave them out of the analysis as missing data (146, 149) **NB:** moderator bots on The_Donald frequently remove main posts that point to Politifact.com | Same for pilot, possible deviation for later analysis |
 | Target was written by the same person as the snope? | Not stated | Keep |
 
 ---
@@ -58,13 +59,13 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
 1. Was the target deleted by an administrator? → **Deleted-Admin**
 2. Was the target deleted by the user? → **Deleted-User**
 3. Is the snope unrelated to the target? → **Off-target**
-4. Did the target request more information about a claim, which was addressed by the snope? → **Target-Induced**
+4. Did the target request more information about a claim, which was addressed by the snope? → **Target-induced**
 5. Does the snope refute a claim by the target? → **Correction**
 6. Does the snope relate to the target? → **Unspecified**
 
-**When I can't decide between two:** Unspecified, or Deleted-Admin
+**When I can't decide between two:** Unspecified, the paper's default label (148)
 
-**What I may look at while labeling** (only the pair, the rest of the thread, the linked article): Only the pair, as they did in the study (part of the reason for such an vast *Unspecified* category), and the fact-check URL
+**What I may look at while labeling** (only the pair, the rest of the thread, the linked article): Only the pair, as they did in the study (part of the reason for such a vast *Unspecified* category), and the article the fact-check link opens (the paper doesn't say whether they opened it)
 
 ---
 
@@ -81,44 +82,44 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
 ### 1. Deleted-Admin
 
 - **Definition:** The target was deleted by the administrator
-- **Choose it when:** ^
+- **Choose it when:** The target's text is `[removed]` (my rule; the paper doesn't say how they told the two apart)
 - **Page:** 147
 
 ### 2. Deleted-User
 
 - **Definition:** The target was deleted by the user
-- **Choose it when:** ^
+- **Choose it when:** The target's text is `[deleted]` (my rule; the paper doesn't say how they told the two apart)
 - **Page:** 147
 
 ### 3. Off-target
 
-- **Definition:** The snope is non sequitur to the target
+- **Definition:** The snope is a non sequitur to the target
 - **Choose it when:** ^
 - **Page:** 147
 
-### 4. Target-Induced
+### 4. Target-induced
 
 - **Definition:** The target requested specific information or evidence regarding a claim, which was provided by the snope, with a link
-- **Choose it when:** "Target (a) explicitly asked for a source or reference, (b) asked for proof of a claim made earlier (potentially by the snoper), or (c) emphasizes lack of evidence or proof in a previous comment (potentially made by snoper). Target's motivation behind soliciting facts appears to be: (i) target is searching for truth, shows curiosity for facts, and (ii) target wants to win an argument and challenges their opponent for evidence or proof"
-- **Don't choose it when** (and what to choose instead): The snope doesn't clearly relate to or reply to the target: **Unspecified**
-- **Example:** Target Post: "Surely you've got a source to back up this claim that immigration restrictions are unconstitutional. I'll wait." Snope Post: "https://politifact.com/georgia/article%20/2015/dec/11/donald-trump-proposes-%20banning-muslims-coming-us-di/ [URL no longer live] If you want proof that it's unconstitutional, look at the first amendment."
+- **Choose it when:** "Target (a) explicitly asked for a source or reference, (b) asked for proof of a claim made earlier (potentially by the snoper), or (c) emphasizes lack of evidence or proof in a previous comment (potentially made by the snoper). Target's motivation behind soliciting facts appears to be: (i) target is searching for truth, shows curiosity for facts, and (ii) target wants to win an argument and challenges their opponent for evidence or proof"
+- **Don't choose it when** (and what to choose instead): The snope doesn't clearly relate to or reply to the target: **Off-target**
+- **Example:** Target Post: "Surely you've got a source to back up this claim that immigration restrictions are unconstitutional. I'll wait." Snope Post: "http://www.politifact.com/truth-o-meter/article/2015/nov/24/donald-trumps-comments-database-american-muslims/ http://www.politifact.com/georgia/article/2015/dec/11/donald-trump-proposes-banning-muslims-coming-us-di/ If you want proof that it's unconstitutional, look at the first amendment."
 - **Page:** 147
 
 ### 5. Correction
 
 - **Definition:** The snope refutes a claim in the target
-- **Choose it when:** The snope's website refutes the target's claim, either by explicitely saying it is false, or pointing out nuances in the argument. May include cases of only a link in reply, if it is clearly a rebuttal.
+- **Choose it when:** The snope uses the website to refute the target's claim, either by explicitly saying that the claim is false or the target is wrong, or by pointing out that the claim has been debunked. May include cases of only a link in reply, if the link clearly makes the target's claim look false.
 - **Don't choose it when** (and what to choose instead): The snope refutes a claim, but not the one by the target; **Unspecified**
 - **Example:** *Target Post*: "Why do the Kahns look so doom and gloom all the time? Is it because of the guilt of using their son as a weapon against Trump for a cool $375,000?" *Snope Post*: "Wrong. http://www.snopes.com/khizr-khan-375000-clinton-foundation/"
 - **Page:** 147
 
 ### 6. Unspecified
 
-* Definition: Default category; "The snope uses the URL to provide factual evidence or information as a part of an argument or ongoing discussion, however, no such information was requested, and the URL does not correct or dispute information in the target."
-* Choose it when: It is difficult to discern between the prior two categories.
-* Don't choose it when (and what to choose instead):
-* Example: "(a) snoper cites the fact-checling websites to support their argument, (b) snoper agrees with the target's claim and share more facts (although the target did not ask for them, as in Target-induced), (c) snoper researches facts and shares link to fact-checking websites."
-* Page: 147
+* Definition: Default category; "The snope uses the URL to provide factual evidence or information as part of an argument or ongoing discussion, however, no such information was requested, and the URL does not correct or dispute information in the target."
+* Choose it when: The snope link relates to the target, but doesn't respond to a request for information or evidence from the target's author and doesn't refute the target's claim
+* Don't choose it when (and what to choose instead): The snope is clearly either *Target-induced* or *Correction*
+* Example: "(a) snoper cites the fact-checking websites to support their arguments, (b) snoper agrees with the target's claim and share more facts (though the target did not ask for them, as in Target-induced), (c) snoper researches facts and shares link to fact-checking websites."
+* Page: 147–148
 
 ---
 
@@ -132,9 +133,9 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
 | 1,044 | r/The_Donald |
 | 225 | r/hillaryclinton |
 
-**How the 100 double-coded items were chosen** (κ = 0.62 comes from these): Random Sample (method not stated) from r/politics
+**How the 100 double-coded items were chosen** (κ = 0.62 comes from these): Not stated; the paper only says "another set of 100 posts" (147). The first 100, used to develop the categories, were a random sample from r/politics (147, 154)
 
-**The merge from seven categories to six:** which were merged, and why: **Supporting arguments**: snoper presents unique argument without refuting original claim; **Sharing facts**: "Snoper uses fact-checking websites to share factual information. This includes instances where (a) snoper may agree with target's claim and shares more facts, (b) snoper researches facts online and shares them, (c) snoper does not say anything except posting a link to a fact-checking website."  Merged due to it being difficult to distinguish the two, which led to low inter-rater agreement. Merged into *Unspecified*
+**The merge from seven categories to six:** which were merged, and why: **Supporting arguments**: snoper presents unique argument without refuting original claim; **Sharing facts**: "[T]he snoper uses fact-checking websites to share factual information. This includes instances where (a) snoper may agree with target's claim and shares more facts, (b) snoper researches facts online and shares them, (c) snoper does not say anything except posting a link to fact-checking website."  Merged due to it being difficult to distinguish the two, which led to low inter-rater agreement. Merged into *Unspecified*
 
 ## 6. Is the link about the post, or does it support the post?
 
@@ -142,5 +143,5 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
      "Supports the post": its verdict agrees with the target. -->
 
 - **Do the six categories separate these two?** No, reason for the *Unspecified* category
-- **Which categories tell me the link is about the post, and which leave it unclear?** Clear: *Target-induced* & *Correction*. Unclear: *Unspecified*. Unrelated: *Off-target*, *Deleted-Admin*, & *Deleted-User*
+- **Which categories tell me the link is about the post, and which leave it unclear?** Clear: *Target-induced* & *Correction*. Unclear: *Unspecified*, *Deleted-Admin*, & *Deleted-User*. Unrelated: *Off-target*
 - **Does labeling need an extra question for this?** No, keep as *Unspecified*
