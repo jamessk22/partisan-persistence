@@ -83,7 +83,7 @@ library access or email the author — authors send PDFs on request and almost a
 
 ## 1 — Now: R1
 
-Week-03 Block 2. These decide kill criterion 4 and produce `docs/r1/codebook.md`, which every
+Week-03 Block 2. These decide kill criterion 4 and produce `docs/pilot/codebook.md`, which every
 later R1 block depends on. **Stop R1 early** if either of the first two papers already classifies
 fact-check-citation function at scale (week-03, "How to use this plan").
 
@@ -93,7 +93,7 @@ fact-check-citation function at scale (week-03, "How to use this plan").
 **The base paper.** `direction.md` has the key numbers. Read 2026-08 for the findings; read it
 again now for the codebook (Block 2.3).
 
-Extract, in your own words, into `docs/r1/codebook.md`: the six categories; the cascade order
+Extract, in your own words, into `docs/pilot/codebook.md`: the six categories; the cascade order
 (which label wins when two apply); the exact definition of a snope and of its target; whether
 top-level link posts count; and **which of 8,084 / 1,044 / 225 is r/politics**. Also note how the
 100 double-coded items were chosen, since the 0.62 κ that the whole instrument is measured

@@ -39,6 +39,7 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-11-28 | DECIDED | The corpus is what Arctic Shift served at collection; 78 comments removed from the source since the browser download are not restored |
 | 2026-12-18 | DECIDED | The Pilot runs on the Arctic Shift corpus, not the browser-tool files (decision C) |
 | 2026-12-18 | DECIDED | Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry |
+| 2026-12-26 | DECIDED | The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis |
 
 ## Paths in older entries
 
@@ -1500,3 +1501,32 @@ any criterion requires a new log entry before Stage 2 work, rather than ending t
   possible, and the unexplained remainder.
 - The 0.10 margin and the 20%-of-remainder bar are Claude's proposed numbers and are part of
   this entry's review.
+
+## 2026-12-26 — DECIDED: The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis
+
+*Drafted by Claude from my messages in the 2026-12-26 session. **Review status: not yet reviewed.***
+
+**Decision:** In the Pilot, a snope is a reply that links to snopes.com or politifact.com, the same
+two sites Parekh, Margolin & Ruths used. For the analysis after the Pilot, replies that link to
+.gov websites are included too.
+
+**Why:** A .gov site does not publish fact-checks, but it is a concrete source of information, and
+people use it to refute claims. Counting only fact-checking sites misses those corrections. The
+Pilot leaves them out so its count and labels can be compared with Parekh's.
+
+**Alternatives considered:**
+
+1. *Include .gov in the Pilot.* About 12,200 r/politics comments from September–December 2016 link
+   to .gov and to neither fact-checking site, against about 10,300 that link to Snopes or
+   PolitiFact (a quick count by Claude, not a result). Most of the Pilot would be pairs Parekh
+   never counted.
+2. *Leave .gov out entirely.* Simpler, but it misses the corrections described above.
+
+**Consequences:**
+
+- The link matcher (Pilot Block 3) looks for the two fact-checking sites only.
+- Some hand-labeled pairs have to be .gov pairs before the classifier is used on them. Otherwise
+  its score says nothing about them.
+- **Not decided:** whether .gov replies are called snopes or get their own name, and whether their
+  results are reported separately. Bond & Garrett (2023) did not study .gov links, so a test of
+  their result (decision E) needs the fact-checking sites on their own.

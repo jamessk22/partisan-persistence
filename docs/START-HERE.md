@@ -2,19 +2,17 @@
 
 The one place to see where this project stands and what to do next.
 
-**Last updated: 2026-12-23.** Status is written here and nowhere else. If another file disagrees
+**Last updated: 2026-12-26.** Status is written here and nowhere else. If another file disagrees
 with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
 
 ## Your next step
 
-1. **Write the codebook** (about 1 hour). Open the Parekh paper and write the labeling rules in
-   your own words in `docs/pilot/codebook.md`: the six categories, which one wins when two fit,
-   and exactly what counts as a snope and its target. Also note which of the three counts
-   (8,084 / 1,044 / 225) belongs to r/politics. Everything in Stage 1 depends on this file.
-   While you are in the paper, note whether the categories separate "the link is about the post"
-   from "the link supports the post." Decision E depends on it.
+1. **Write the link matcher** (Pilot Block 3.1, about 45 minutes). Tests first, then the function
+   that finds Snopes and PolitiFact links. It follows the "My rule" column in
+   `docs/pilot/codebook.md`, which was finished 2026-12-26. The Pilot leaves .gov links out (log
+   2026-12-26).
 2. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
@@ -55,7 +53,7 @@ Older documents call these R1–R4. The names below replace those labels.
 
 | Stage | What it is | Who | Done when | Status |
 |---|---|---|---|---|
-| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; data ready (Block 1 done), codebook next** |
+| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; data ready (Block 1) and codebook written (Block 2.3); link matcher next** |
 | **2. Data set** (was R2) | Download the Reddit data, find every fact-check link, and pair it with what it replied to | Claude builds the pipeline; you decide what counts | A documented data set with counts by community and month | Planned, not built |
 | **3. Labels** | Label enough pairs by hand to train and test a program, with a second person labeling some of them | You, plus a second labeler | Labeled set finished, and agreement between the two labelers measured | Not started |
 | **4. Classifier** (was R3) | Train programs to do the labeling and compare them: a simple baseline, a fine-tuned model, and a large AI model given only the rules | You write this code | One table comparing all of them against the human labels | Not started |
@@ -129,7 +127,7 @@ stage named.
 | **H** | Where to submit, and who in the field reads the draft | Pick a venue early. Its deadline replaces the soft deadlines | Stage 3 |
 | **I** | Does sending comment text to an AI company's model (the Pilot's zero-shot run, Block 6) count as releasing it? Left open by the 2026-11-26 entry on usernames in comment text | Not a release if the provider's terms say API inputs are not used for training; log which provider and its terms. Otherwise, run an open model on your own machine | Stage 1, Block 6 |
 
-**Review backlog:** cleared 2026-12-23. Every log entry has been reviewed.
+**Review backlog:** one entry, 2026-12-26 (.gov links).
 
 ---
 
@@ -249,6 +247,7 @@ Decided 2026-11-09 (see the log entry of that date).
 | `docs/START-HERE.md` | This file: status, next step, stages, word list |
 | `docs/decisions-log.md` | Dated record of every decision. Outranks everything else |
 | `docs/direction.md` | The research design and the reasoning behind it |
+| `docs/pilot/codebook.md` | The labeling rules |
 | `docs/plans/week-03-r1-pilot.md` | Detailed steps for Stage 1 |
 | `docs/plans/r1-arctic-fetch.md` | The specification for the data pipeline, which Claude builds from |
 | `docs/reading-list.md` | What to read, in order, with notes |

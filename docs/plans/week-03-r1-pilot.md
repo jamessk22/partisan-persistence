@@ -3,7 +3,7 @@
 > of date. Who writes the code changed (decisions log 2026-11-09): "The code is yours" now means the
 > research code in Blocks 3–7, and Claude may build helper tools. The fetch plan that replaced
 > Block 1 is now Stage 2 work that Claude builds. Stage 1 runs on the corpus it produced
-> (decision C, log 2026-12-18). Files this plan puts in `docs/r1/` now go in `docs/pilot/`.
+> (decision C, log 2026-12-18).
 
 > **DRAFT — pending confirmation.** Generated 2026-09-27 by weekly-plan-builder.
 > Confirm before working from it: (1) the **12.5-hour** size, against a school-term week that also
@@ -121,7 +121,7 @@ plan's Step 11 needs two nights with the laptop awake; put Block 2's reading on 
 - [ ] Target-recoverability rate for all snopes and for the sample
 - [ ] ~100 labeled pairs with a time for each item
 - [ ] Zero-shot κ against my labels, with the model, date, and prompt recorded
-- [ ] `docs/r1/results.md` with all four criteria marked met or not met
+- [ ] `docs/pilot/results.md` with all four criteria marked met or not met
 - [ ] A dated log entry: the direction stands, or it is reopened
 
 ---
@@ -162,7 +162,7 @@ Margolin & Ruths (2020), DOI 10.1145/3394231.3397904. Save them to
 
 End each file with one line: **Criterion 4: met / not met**, and a sentence why.
 
-**2.3 Parekh's codebook (0.75 h).** From the paper, write `docs/r1/codebook.md` in your own words:
+**2.3 Parekh's codebook (0.75 h).** From the paper, write `docs/pilot/codebook.md` in your own words:
 the six categories, the cascade order (which label wins when two apply), the exact definition of
 a snope and of its target, and whether top-level link posts count. Also note **which of the three
 counts (8,084 / 1,044 / 225) is r/politics**. `direction.md` gives the numbers but not which
@@ -204,7 +204,7 @@ parent (`> ...`), which decide per `codebook.md` whether it counts.
 `data/interim/r1/snopes.jsonl`.
 
 **3.3 Replication count (0.75 h).** Count snopes by domain and compare against Parekh's r/politics
-figure. Put the numbers in `docs/r1/results.md` under criterion 1. Criterion 1a was reworded on
+figure. Put the numbers in `docs/pilot/results.md` under criterion 1. Criterion 1a was reworded on
 2026-12-18 (log): name each difference between your counting rules and theirs (comments, links,
 or pairs; which sites; dedup; months; comments deleted or removed since their collection), recount
 under their rule where the corpus allows, and report what is left unexplained. It passes if the
@@ -314,7 +314,7 @@ model details are in the results note.
 
 ## Block 7 — Verdict and log entry (1.0 h)
 
-**7.1 Fill in the results table (0.25 h)** in `docs/r1/results.md`:
+**7.1 Fill in the results table (0.25 h)** in `docs/pilot/results.md`:
 
 | # | Kill criterion | Passes if | Result | Pass? |
 |---|---|---|---|---|
