@@ -1504,11 +1504,11 @@ any criterion requires a new log entry before Stage 2 work, rather than ending t
 
 ## 2026-12-26 — DECIDED: The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis
 
-*Drafted by Claude from my messages in the 2026-12-26 session. **Review status: not yet reviewed.***
+*Drafted by Claude from my messages in the 2026-12-26 session. **Review status: Reviewed by me 2026-12-26; added potential for future cites to be added.***
 
 **Decision:** In the Pilot, a snope is a reply that links to snopes.com or politifact.com, the same
 two sites Parekh, Margolin & Ruths used. For the analysis after the Pilot, replies that link to
-.gov websites are included too.
+.gov websites are included too. Any other potential concrete-evidence cites may be included in the future, as well.
 
 **Why:** A .gov site does not publish fact-checks, but it is a concrete source of information, and
 people use it to refute claims. Counting only fact-checking sites misses those corrections. The
