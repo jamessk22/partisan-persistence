@@ -1,8 +1,8 @@
-from itertools import islice
 from pathlib import Path
 from collections.abc import Iterator
 import pandas as pd
 import re
+import json
 
 FACT_CHECK_DOMAINS: tuple[str, ...] = ("snopes.com", "politifact.com")
 
@@ -42,7 +42,11 @@ def extract_snopes(subreddit_dir: Path) -> Iterator[dict]:
 
 
 if __name__ == "__main__":
-    # first three hits only
-    test_month = Path("data/corpus/arctic_shift/comments/subreddit=politics")
-    for row in islice(extract_snopes(test_month), 3):
-        print({**row, "body": row["body"][:100]})
+    # write snopes.jsonl
+    data_path = Path("data/corpus/arctic_shift/comments/subreddit=politics")
+
+    output = Path("data/interim/r1/snopes.jsonl")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with open(output, "w", encoding="utf-8") as out:
+        for row in extract_snopes(data_path):
+            out.write(json.dumps(row) + "\n")
