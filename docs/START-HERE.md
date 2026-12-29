@@ -2,23 +2,24 @@
 
 The one place to see where this project stands and what to do next.
 
-**Last updated: 2026-12-26.** Status is written here and nowhere else. If another file disagrees
+**Last updated: 2026-12-29.** Status is written here and nowhere else. If another file disagrees
 with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
 
 ## Your next step
 
-1. **Write the link matcher** (Pilot Block 3.1, about 45 minutes). Tests first, then the function
-   that finds Snopes and PolitiFact links. It follows the "My rule" column in
-   `docs/pilot/codebook.md`, which was finished 2026-12-26. The Pilot leaves .gov links out (log
-   2026-12-26).
+1. **Pilot Block 4** (about 1.5 hours): find each snope's target, measure how many targets are
+   still readable (stop condition 1b), and sample the 100 pairs. Decision J below comes first.
 2. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
    methods closely: it is the study this project would test (see "Why it matters" below).
+3. **Optional: a narrower question to the authors.** Ask Ruths how links were matched and whether
+   repeated comments were dropped, or for the snope IDs alone. It is a smaller ask than the
+   labels. Not decided (log 2026-12-29).
 
-**Claude's next step:** nothing pending on the pipeline. Review the link matcher (Stage 1, Block 3.1) when you write it.
+**Claude's next step:** nothing pending on the pipeline. Review the target lookup and sampling code (Stage 1, Block 4) when you write it.
 
 ---
 
@@ -53,7 +54,7 @@ Older documents call these R1–R4. The names below replace those labels.
 
 | Stage | What it is | Who | Done when | Status |
 |---|---|---|---|---|
-| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; data ready (Block 1) and codebook written (Block 2.3); link matcher next** |
+| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; Blocks 1–3 done. Stop condition 1a failed and the log says continue (2026-12-29). Target lookup and the sample (Block 4) next** |
 | **2. Data set** (was R2) | Download the Reddit data, find every fact-check link, and pair it with what it replied to | Claude builds the pipeline; you decide what counts | A documented data set with counts by community and month | Planned, not built |
 | **3. Labels** | Label enough pairs by hand to train and test a program, with a second person labeling some of them | You, plus a second labeler | Labeled set finished, and agreement between the two labelers measured | Not started |
 | **4. Classifier** (was R3) | Train programs to do the labeling and compare them: a simple baseline, a fine-tuned model, and a large AI model given only the rules | You write this code | One table comparing all of them against the human labels | Not started |
@@ -75,6 +76,10 @@ fails, the direction gets reconsidered before Stage 2.
    within 0.10 of your agreement with yourself, or above it, the plan for Stage 4 changes.
 4. **Has someone already done it?** Checked by reading the two papers in next step 2.
 
+**Results so far.** 1a failed on 2026-12-29: 10,120 snopes against Parekh's 8,084, and none of the
+gap could be explained from their paper. The log entry of that date continues the direction and
+says why. 1b, 2, 3 and 4 are not tested yet. Numbers: `pilot/results.md`.
+
 Detailed steps: `plans/week-03-r1-pilot.md`, Blocks 2–7.
 
 ### Target dates
@@ -93,16 +98,23 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
 
 - **Code:** the Stage 2 pipeline is built and tested (`src/pp/arctic_fetch.py`, `arctic_clean.py`,
   `corpus_report.py`; 285 tests). It passed the match test on 2026-11-26 (log entry of that date).
+  Your Pilot code so far: the link matcher and snope extraction (`src/pp/snopes.py`, tests in
+  `tests/test_snopes.py`) and two counting scripts in `scripts/`.
 - **Data on your Mac:** the full r/politics corpus for September–December 2016: 8,498,478 comments
   and 159,399 posts, collected 2026-11-26 to 2026-11-28 and verified on this Mac. It is in
   `data/corpus/arctic_shift/`, with the author-hashed archive (809 MB) in `data/archive/`. Its
   manifest was reviewed by you on 2026-12-18. The old browser-tool files, superseded by
   decision C, have been deleted from `data/raw/`; only the Community Notes snapshot is left.
-- **A rough check on the old files** (Claude, 2026-11-09, not a result; Pilot Blocks 3–4
-  replace it with counts from the corpus): about 3,800 comments link to
-  Snopes or PolitiFact, and 94% of the comments they reply to are readable. Stop condition 1 looks
-  likely to pass on readability. The count may come out well above Parekh's 8,084 for definition
-  reasons, which is why stop condition 1 was reworded (decision D, 2026-12-18).
+- **The snope count (stop condition 1a, 2026-12-29):** your rule finds 10,120 snopes against
+  Parekh's 8,084, a gap of 25.2%. Their paper does not say how they counted, so none of the gap
+  is explained and 1a failed. The number of posts matches theirs to within 0.02%. A rough check by
+  Claude (not a result) found that your link rule being loose explains at most 189 of the 2,036.
+  Parekh's method may have missed links that yours finds, but that can't be checked. The cause is
+  unknown. The log says continue. Your snopes and theirs are different sets of comments, so any
+  comparison with their numbers carries that caveat.
+- **Readable targets (stop condition 1b):** not measured yet. A rough check on the old files
+  (Claude, 2026-11-09, not a result) put it at 94%. Your copy has about twice the deleted text
+  Parekh's had, so expect it lower. Block 4 gives the real number.
 - **Labels from the original authors:** asked on 2026-09-25, followed up, no reply. Plan on
   labeling everything yourself.
 - **Who writes what:** decided 2026-11-09. Claude builds the data pipelines. You write the code
@@ -126,8 +138,7 @@ stage named.
 | **G** | The pass bar the classifier must clear before any analysis (hard rule 1) | Decided 2026-11-26: it is set against your own two-labeler agreement, not 0.62. Still open: the actual numbers, an agreement bar plus how accurately it finds Corrections, set once Stage 3 measures your agreement | Stage 4 |
 | **H** | Where to submit, and who in the field reads the draft | Pick a venue early. Its deadline replaces the soft deadlines | Stage 3 |
 | **I** | Does sending comment text to an AI company's model (the Pilot's zero-shot run, Block 6) count as releasing it? Left open by the 2026-11-26 entry on usernames in comment text | Not a release if the provider's terms say API inputs are not used for training; log which provider and its terms. Otherwise, run an open model on your own machine | Stage 1, Block 6 |
-
-**Review backlog:** one entry, 2026-12-26 (.gov links).
+| **J** | Are repeated comments counted once when the 100 Pilot pairs are sampled? 813 of the 10,120 snopes are 199 repeated texts, and one text appears 117 times. The codebook keeps them all | Keep them all for the Pilot: a pair is a snope plus its target, and the targets differ. Write down how many repeats land in the sample, and decide again for Stage 2. Logged NOT DECIDED 2026-12-29 | Stage 1, Block 4 |
 
 ---
 

@@ -21,7 +21,7 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-09-25 | RESOLVED 2026-09-27 | Public Reddit archives: reopening the 2026-07-26 rejection |
 | 2026-09-25 | DECIDED | Documentation audit: corrections to the ledger and supporting docs |
 | 2026-09-27 | DECIDED | Arctic Shift public archives approved; supersedes the 2026-07-26 rejection |
-| 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback *(kill criterion 3's 0.62 threshold superseded 2026-11-26; criteria 1 and 3 reworded 2026-12-18)* |
+| 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback *(kill criterion 3's 0.62 threshold superseded 2026-11-26; criteria 1 and 3 reworded 2026-12-18; criterion 1a met 2026-12-29 and the direction continued)* |
 | 2026-09-27 | DECIDED | The primary contribution is the instrument, not a finding |
 | 2026-09-27 | RESOLVED 2026-09-29 | Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7 *(option 2, extended: only cleaned data is kept)* |
 | 2026-09-28 | PENDING | Hard rule 1 (validation gate) rewritten for classification: κ gate plus a Correction-class floor *(κ threshold now set against my own measured agreement, 2026-11-26; numbers still blank)* |
@@ -40,7 +40,8 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-12-18 | DECIDED | The Pilot runs on the Arctic Shift corpus, not the browser-tool files (decision C) |
 | 2026-12-18 | DECIDED | Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry |
 | 2026-12-26 | DECIDED | The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis |
-| 2026-12-28 | DECIDED | What counts as a link to a fact-checking site |
+| 2026-12-28 | DECIDED | What counts as a link to a fact-checking site *(a rough check on 2026-12-29 found that this rule being loose accounts for at most 189 of the gap with Parekh's count)* |
+| 2026-12-29 | DECIDED | Kill criterion 1a is met; the direction continues, and comparisons with Parekh's counts carry a caveat |
 
 ## Paths in older entries
 
@@ -1562,3 +1563,85 @@ target. An archived copy still points readers to the fact-check.
 - Links that hide the site's name, such as shortened or short-form archive addresses, are not
   counted.
 - Known false positive: "snopes.com/PolitiFact", with `/` meaning "or", counts.
+
+## 2026-12-29 — DECIDED: Kill criterion 1a is met; the direction continues, and comparisons with Parekh's counts carry a caveat
+
+*Drafted by Claude from my instruction in the 2026-12-29 session. **Review status: Reviewed by me 2026-12-29; minor rewordings. Claude
+then reworded the post-count and link-rule bullets the same day; both reviewed by me same day.***
+
+**Decision:** Kill criterion 1a (2026-12-18 wording) is met. My rule finds 10,120 snopes in
+r/politics, September–December 2016. Parekh reports 8,084. The gap is 2,036 snopes, 25.2% of their
+count. No difference that their paper lets me identify accounts for any of it, so the whole gap
+is unexplained, and that is over the 20% limit. The 2026-09-27 entry says that meeting a criterion
+means the direction is chosen again on the record. I choose to continue with the adopted
+direction. The criterion is not reworded, and the result stays recorded as a fail in
+`docs/pilot/results.md`.
+
+**What is known about the gap:**
+
+- **The post counts match.** I have 159,399 submissions against their 159,403, and 8,498,478
+  comments against their 8,499,965 (their Table 1). The text does not fully match: see the bullet
+  on deleted text.
+- **The paper does not say how snopes were counted.** It gives one sentence: posts that "contain
+  a URL that points to" either site (p. 146). It does not state how a link was matched, what
+  happened to repeated comments, bot comments or links inside quoted text, or when the data was
+  collected.
+- **My link rule being loose explains little.** A rough check by Claude on 2026-12-29 (not a result) recounted
+  `snopes.jsonl` under the strictest link rule I could defend: the address must start with
+  `http://` or `https://`, the host must be exactly `snopes.com`, `www.snopes.com`,
+  `politifact.com` or `www.politifact.com`, and the link must sit outside quoted lines. That
+  leaves 9,931 snopes. It removes 189 of the 2,036, and the gap is still 22.8%. This does not
+  rule out Parekh's method missing links that mine finds. For example, 3,950 of my snopes have
+  their link only in Reddit's `[text](url)` format, which a simpler matcher could miss (also a
+  rough check). Nothing in the paper shows that this happened.
+- **Repeated comments are a guess.** Counting repeated text once and one snope per target removes
+  924 and leaves 9,196. The paper does not say Parekh did either.
+- **Deleted text pushes the other way.** My copy has 700,822 posts and comments whose text was
+  deleted or removed. Theirs had 334,878. A snope whose text is gone cannot be found, so my rule
+  run on their copy would likely have found more than 10,120.
+- **Dropping deleted targets does not explain it.** Their Table 6 labels 112 of the 1,600
+  r/politics pairs as having a deleted target. If that sample was drawn from the 8,084, the 8,084
+  still includes snopes whose target was deleted.
+- The cause of the gap is unknown.
+
+**Why I continue:**
+
+- Criterion 1 was written to check that Parekh's data can be rebuilt. The corpus can: the post counts
+  match theirs to within 0.02%. What cannot be rebuilt is their list of snopes, and the reason is that
+  the paper does not give the rule, not that data is missing.
+- The paper's main result does not use their count. It is how closely a program agrees with my
+  labels, on snopes found by my rule, and that rule is written down (2026-12-28). Their κ = 0.62
+  is already only a reference (2026-11-26).
+- The 2026-09-27 entry lists three options for a reopening: reshape within this direction, the X
+  fallback, or another question. None of them would explain the gap or remove it.
+
+**Alternatives considered:**
+
+1. *Reopen the direction.* Rejected for the three reasons above.
+2. *Reword criterion 1a so the result passes*, for example by treating the repeated-comment
+   recounts as an explained difference, which would bring the remainder to 13.8%. Rejected: the
+   paper does not support those recounts, and changing a bar after seeing the result is what
+   setting it in advance was meant to prevent.
+3. *Pause the Pilot until the authors answer.* Rejected: they have not replied since 2026-09-25,
+   and Pilot Blocks 4–7 do not depend on their answer.
+
+**Consequences:**
+
+- The paper cannot say it rebuilt Parekh's set of snopes. It builds on their typology. It does not
+  replicate their data set.
+- Every comparison with their numbers carries this caveat: my snopes and theirs are different
+  sets of comments. Mine is about 25% larger, and I cannot tell which comments are the extra ones.
+  If my category shares differ from their Table 6, the cause could be which comments were counted
+  and not the labeling.
+- Criterion 1a could not tell "their method is not written down" from "my data differs." The
+  first could have been seen in the paper before the count was run. Future checks against a
+  published number should first confirm that the paper states how the number was made.
+- `docs/pilot/results.md` is corrected: its link-matching row said "Likely, but not verifiable."
+- The link recount stays a rough check until I add it to `scripts/count_snopes.py` myself.
+- This entry covers criterion 1a only. Criteria 1b, 2, 3 and 4 are still to be tested, and Stage 2
+  work still waits on the rest of the Pilot.
+- **Not decided:** whether repeated comments are counted once when the Pilot pairs are sampled.
+  813 of the 10,120 rows are 199 repeated texts, and one text appears 117 times. The codebook
+  currently keeps them all.
+- **Not decided:** whether to send the authors a narrower question (how links were matched,
+  whether repeats were dropped, or the snope IDs alone).

@@ -3,9 +3,6 @@
 The numbers and the verdict for each Stage 1 stop condition. Terms are defined in the word list in
 `../START-HERE.md`. The conditions are worded in the log (2026-09-27; 1 and 3 reworded 2026-12-18).
 
-<!-- Every blank is marked TODO. Numbers already filled in come from the source named beside them.
-     Delete each comment once its section is done. -->
-
 ## Summary
 
 | # | Stop condition | Passes if | Result | Pass? |
@@ -56,27 +53,21 @@ The paper omitted the specific details for deciding what is or is not a snope, o
 
 ### Differences in counting rules
 
-<!-- The log lists these five to check. A difference is "named" only if the paper lets you
-     identify it (log 2026-12-18). For the last column, write: "same rule", "named, explains N",
-     or "can't tell, because ...". -->
-
 | What to compare | Parekh | Mine | Does it explain any of the gap? |
 |---|---|---|---|
 | What is counted | Posts that reply to a target and contain a fact-check link (146) | Same | No |
 | Which sites | Snopes and PolitiFact (146) | Same | No |
-| Duplicates | Not stated | All kept | Not discernable |
+| Duplicates | Not stated | All kept | Can't tell, because the paper doesn't say. Dropping repeats would remove 924, but nothing shows Parekh did that |
 | Months | September–December 2016 (146) | Same | No |
 | Deleted or removed since their collection | Collected from Pushshift, date not stated | Collected November 2026 | No; my copy is missing more text, so I should have found fewer snopes |
-| How a link is matched | "contain a URL that points to" either site; method not stated (146) | Log 2026-12-28 | Likely, but not verifiable |
+| How a link is matched | "contain a URL that points to" either site; method not stated (146) | Log 2026-12-28 | Can't tell, because the paper doesn't give its method. Rough check (Claude, 2026-12-29, not a result): the strictest link rule I could defend still leaves 9,931, so the loose link rule explains at most 189. Parekh's method may have missed links that mine finds |
 
 ### Verdict
 
 - **Gap explained by named differences:** 0
 - **Unexplained remainder:** 2,036 snopes, 25.186% of 8,084 (limit: 20%, which is 1,616 snopes)
 - **Pass or fail:** Fail
-- **What I think caused the gap, marked as a guess:** The largest gap likely comes from differences in how snopes were counted. Much of that specific information was omitted from the paper, thus the conventions came from me. I took a loose approach to counting snopes, trying to make sure everything possible was included. Parekh may not have done this. Counting only unique snopes accounts for 924 of the differences, which leaves 1,112 snopes ambiguous
-- **What this means for comparing my results with Parekh's:** TODO
+- **What I think caused the gap, marked as a guess:** I don't know. Much of the specific information on how snopes were counted was omitted from the paper, thus the conventions came from me. I took a loose approach to matching links, but that explains little: a rough check with the strictest link rule I could defend still leaves 9,931 snopes (Claude, 2026-12-29, not a result), so the loose link rule explains at most 189 of the 2,036. Parekh's method may have missed links that mine finds, but the paper gives no way to check. Counting only unique snopes would account for 924, but the paper does not say Parekh did that, so it is a guess and not an explanation. Even then 1,112 snopes are left with no cause I can name
+- **What this means for comparing my results with Parekh's:** The results can not be directly compared, so a decision should not rest on meeting their κ = 0.62 number. The main place where the comparison matters is in the percentage of snopes that fit into each labelling category. If there is a gap, it can not be directly explained by labelling, as their set of snopes will be different from mine. 
 
-<!-- If 1a fails, the log needs a new entry before any Stage 2 work: continue or not, and why.
-     Copy the result and pass/fail into the Summary table too. -->
-**Log entry:** TODO (date and title, or "not needed")
+**Log entry:** 2026-12-29 — Kill criterion 1a is met; the direction continues, and comparisons with Parekh's counts carry a caveat
