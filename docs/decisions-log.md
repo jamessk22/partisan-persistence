@@ -40,6 +40,7 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-12-18 | DECIDED | The Pilot runs on the Arctic Shift corpus, not the browser-tool files (decision C) |
 | 2026-12-18 | DECIDED | Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry |
 | 2026-12-26 | DECIDED | The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis |
+| 2026-12-28 | DECIDED | What counts as a link to a fact-checking site |
 
 ## Paths in older entries
 
@@ -1530,3 +1531,34 @@ Pilot leaves them out so its count and labels can be compared with Parekh's.
 - **Not decided:** whether .gov replies are called snopes or get their own name, and whether their
   results are reported separately. Bond & Garrett (2023) did not study .gov links, so a test of
   their result (decision E) needs the fact-checking sites on their own.
+
+## 2026-12-28 — DECIDED: What counts as a link to a fact-checking site
+
+*Drafted by Claude from the 2026-12-28 session. **Review status: not yet reviewed by me.***
+
+**Decision:** A comment counts as linking to snopes.com or politifact.com if it contains a web
+address whose host is one of those sites or a subdomain of one, and the address either starts with
+`http://`, `https://` or `www.`, or has a `/` after the host. So `snopes.com/x` counts and
+`snopes.com` alone does not. An archive address that contains a full `http` link to either site
+counts.
+
+**Why:** An address with a path points at a particular page even when `http` is left off. A bare
+site name talks about the site and cites nothing, so there is no fact-check to label against the
+target. An archived copy still points readers to the fact-check.
+
+**Alternatives considered:**
+
+1. *Require `http` or `www.`* Simpler, but it misses links typed without them.
+2. *Count any mention of the domain.* Counts comments about the sites themselves.
+3. *Count any address that contains the domain as text.* Also counts lookalike hosts such as
+   notsnopes.com and searches such as `google.com/search?q=snopes.com`.
+
+**Consequences:**
+
+- Implemented in `has_fact_check_link` (`src/pp/snopes.py`), which returns yes or no and not which
+  site, since Parekh reports only a total for each community.
+- Parekh does not state how links were matched, so this may account for part of any gap between
+  the two counts (stop condition 1).
+- Links that hide the site's name, such as shortened or short-form archive addresses, are not
+  counted.
+- Known false positive: "snopes.com/PolitiFact", with `/` meaning "or", counts.

@@ -33,6 +33,7 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
 | What does the snope count (e.g. 8,084) add up: comments, links, or snope–target pairs? | Posts containing fact-check links; parent/child snoping pair collected  | Same |
 | Do posts that link to a fact-check count, or only comments? | Only replies: a snope replies to a submission or to a comment anywhere in the thread. Replies to the snope are not collected | Same |
 | Does a link inside quoted text (`> ...`) count? | Not stated | Yes |
+| What counts as a link? | "contain a URL that points to" either site; matching method not stated | `http(s)://`, `www.`, or domain + `/path`; subdomains and archive URLs with the full `http` link inside count; a bare `snopes.com` doesn't |
 | One comment with two or more fact-check links? | Not stated | Yes: sort if both point at same argument, unspecified if not |
 | The same comment or link posted repeatedly? | Not stated | Yes |
 | Comments by bots? | Not stated | Yes for the Pilot; decide again for the later analysis |
