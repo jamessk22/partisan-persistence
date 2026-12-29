@@ -45,23 +45,31 @@ def comment(id, body):
             "created_utc": pd.Timestamp("2016-09-15", tz="UTC"), "author_hash": "0" * 16}
 
 
-def write_month(corpus, month, rows):
-    folder = corpus / "comments" / "subreddit=politics"
-    folder.mkdir(parents=True, exist_ok=True)
+def write_month(folder, month, rows):
     pd.DataFrame(rows).to_parquet(folder / f"{month}.parquet")
 
 
 @pytest.fixture
-def corpus(tmp_path):
+def subreddit_dir(tmp_path):
     write_month(tmp_path, "2016-09", [comment("a", "http://snopes.com/x"), comment("b", "no link")])
     write_month(tmp_path, "2016-10", [comment("c", "http://politifact.com/y")])
     return tmp_path
 
 
-def test_yields_only_snopes_from_every_month(corpus):
-    assert sorted(row["id"] for row in extract_snopes(corpus)) == ["a", "c"]
+def test_yields_only_snopes_from_every_month(subreddit_dir):
+    assert [row["id"] for row in extract_snopes(subreddit_dir)] == ["a", "c"]
 
 
-def test_record_fields(corpus):
-    for row in extract_snopes(corpus):
+def test_record_fields(subreddit_dir):
+    for row in extract_snopes(subreddit_dir):
         assert set(row) == {"id", "body", "parent_id", "link_id", "created_utc"}
+
+
+def test_single_file_raises(subreddit_dir):
+    with pytest.raises(FileNotFoundError):
+        list(extract_snopes(subreddit_dir / "2016-09.parquet"))
+
+
+def test_folder_without_parquet_raises(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        list(extract_snopes(tmp_path))
