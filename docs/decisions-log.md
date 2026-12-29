@@ -1534,7 +1534,7 @@ Pilot leaves them out so its count and labels can be compared with Parekh's.
 
 ## 2026-12-28 — DECIDED: What counts as a link to a fact-checking site
 
-*Drafted by Claude from the 2026-12-28 session. **Review status: not yet reviewed by me.***
+*Drafted by Claude from the 2026-12-28 session. **Review status: Reviewed by me 2026-12-29.***
 
 **Decision:** A comment counts as linking to snopes.com or politifact.com if it contains a web
 address whose host is one of those sites or a subdomain of one, and the address either starts with
