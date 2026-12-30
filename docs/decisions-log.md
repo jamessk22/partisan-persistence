@@ -42,6 +42,7 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-12-26 | DECIDED | The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis |
 | 2026-12-28 | DECIDED | What counts as a link to a fact-checking site *(a rough check on 2026-12-29 found that this rule being loose accounts for at most 189 of the gap with Parekh's count)* |
 | 2026-12-29 | DECIDED | Kill criterion 1a is met; the direction continues, and comparisons with Parekh's counts carry a caveat |
+| 2026-12-30 | DECIDED | Repeated comments are all kept when the Pilot pairs are sampled (decision J) |
 
 ## Paths in older entries
 
@@ -1645,3 +1646,37 @@ direction. The criterion is not reworded, and the result stays recorded as a fai
   currently keeps them all.
 - **Not decided:** whether to send the authors a narrower question (how links were matched,
   whether repeats were dropped, or the snope IDs alone).
+
+## 2026-12-30 — DECIDED: Repeated comments are all kept when the Pilot pairs are sampled (decision J)
+
+*Drafted by Claude from my messages in the 2026-12-30 session. **Review status: Reviewed by me 2026-12-30.***
+
+**Decision:** The 100 Pilot pairs are sampled from all 10,120 snopes. A comment whose text repeats
+another comment's text is not dropped. This settles the first "Not decided" item in the 2026-12-29
+entry. It covers the Pilot only.
+
+**Why:** 813 of the 10,120 snopes are 199 repeated texts, and one text appears 117 times. I first
+wanted to keep only the earliest copy of each. Claude's check of `snopes.jsonl` on 2026-12-30
+changed my mind:
+
+- **Dropping repeats would skew the sample.** 584 of the 813 are nothing but a link. Counting each
+  text once would cut link-only comments from 8.6% of the snopes (874 of 10,120) to 4.2% (404 of
+  9,506).
+- **Most copies answer different targets.** In 189 of the 199 repeated texts, every copy replies to
+  a different target. A pair is a snope plus its target, so the same text can get a different label
+  each time.
+- **Few repeats should land in the sample.** There is a 45% chance that some text appears twice or
+  more in the 100, but the average is about 0.7 extra copies (simulated).
+
+**Alternatives considered:**
+
+1. *Count each text once, keeping the earliest copy.* Rejected for the reasons above.
+2. *Count a text once per author.* This leaves 9,775 snopes, and link-only comments fall to 6.9%.
+   Rejected: it still skews the sample, by less.
+
+**Consequences:**
+
+- The codebook's rule on repeats stands as written.
+- I write down in `docs/pilot/results.md` how many repeated texts land in the sample. A text I have
+  already read may be faster to label, which matters for the time per item in criterion 2.
+- **Not decided:** how repeats are handled in the Stage 2 data set.

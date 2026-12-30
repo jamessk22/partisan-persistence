@@ -2,7 +2,7 @@
 
 The one place to see where this project stands and what to do next.
 
-**Last updated: 2026-12-29.** Status is written here and nowhere else. If another file disagrees
+**Last updated: 2026-12-30.** Status is written here and nowhere else. If another file disagrees
 with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
@@ -10,7 +10,7 @@ with this one about status, this file is right. For decisions, `decisions-log.md
 ## Your next step
 
 1. **Pilot Block 4** (about 1.5 hours): find each snope's target, measure how many targets are
-   still readable (stop condition 1b), and sample the 100 pairs. Decision J below comes first.
+   still readable (stop condition 1b), and sample the 100 pairs. Repeated comments stay in (log 2026-12-30).
 2. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
@@ -124,7 +124,7 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
 
 ## Decisions waiting on you
 
-Each has a recommended answer from the audit. A–D are decided. The rest can wait until the
+Each has a recommended answer from the audit. A–D and J are decided. The rest can wait until the
 stage named.
 
 | | Question | Recommended | Needed before |
@@ -138,7 +138,7 @@ stage named.
 | **G** | The pass bar the classifier must clear before any analysis (hard rule 1) | Decided 2026-11-26: it is set against your own two-labeler agreement, not 0.62. Still open: the actual numbers, an agreement bar plus how accurately it finds Corrections, set once Stage 3 measures your agreement | Stage 4 |
 | **H** | Where to submit, and who in the field reads the draft | Pick a venue early. Its deadline replaces the soft deadlines | Stage 3 |
 | **I** | Does sending comment text to an AI company's model (the Pilot's zero-shot run, Block 6) count as releasing it? Left open by the 2026-11-26 entry on usernames in comment text | Not a release if the provider's terms say API inputs are not used for training; log which provider and its terms. Otherwise, run an open model on your own machine | Stage 1, Block 6 |
-| **J** | Are repeated comments counted once when the 100 Pilot pairs are sampled? 813 of the 10,120 snopes are 199 repeated texts, and one text appears 117 times. The codebook keeps them all | Keep them all for the Pilot: a pair is a snope plus its target, and the targets differ. Write down how many repeats land in the sample, and decide again for Stage 2. Logged NOT DECIDED 2026-12-29 | Stage 1, Block 4 |
+| ~~J~~ | ~~Are repeated comments counted once when the 100 Pilot pairs are sampled?~~ | **Decided 2026-12-30:** all kept for the Pilot; write down how many repeats land in the sample. Stage 2 is decided separately | — |
 
 ---
 
