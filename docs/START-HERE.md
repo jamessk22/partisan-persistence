@@ -10,7 +10,9 @@ with this one about status, this file is right. For decisions, `decisions-log.md
 ## Your next step
 
 1. **Pilot Block 5** (about 1.5 hours): label the 100 pairs in 30–45 minute sittings with
-   `.venv/bin/python scripts/r1_label.py`, and back up the labels after each one.
+   `.venv/bin/python scripts/r1_label.py`, and back up the labels after each one. Then, at least
+   three days after the last sitting, relabel all 100 in a new order (about 1.5 hours more; log
+   2026-12-31).
 2. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
    project does. You should be able to say why in your own words. In Bond & Garrett, read the
@@ -63,16 +65,16 @@ Older documents call these R1–R4. The names below replace those labels.
 
 ### Stage 1's four stop conditions
 
-Written into the log on 2026-09-27 as "kill criteria"; 1 and 3 reworded 2026-12-18. If any one
-fails, the direction gets reconsidered before Stage 2.
+Written into the log on 2026-09-27 as "kill criteria"; 1 and 3 reworded 2026-12-18,
+3 amended 2026-12-31. If any one fails, the direction gets reconsidered before Stage 2.
 
 1. **Can their data be rebuilt?** The gap between your snope count and Parekh's r/politics
    count must be explained: name each difference in counting rules, and the part no named
    difference accounts for must be no more than 20% of their count. At least 80% of the comments
    being replied to should still be readable.
 2. **Can you label fast enough?** Three minutes or less per item, after the first 25.
-3. **Does an AI model already do this with no training?** You relabel 30 Pilot items a few days
-   later without seeing your first labels. If the model's agreement with you on those 30 is
+3. **Does an AI model already do this with no training?** You relabel all 100 Pilot items at
+   least three days later without seeing your first labels. If the model's agreement with you is
    within 0.10 of your agreement with yourself, or above it, the plan for Stage 4 changes.
 4. **Has someone already done it?** Checked by reading the two papers in next step 2.
 

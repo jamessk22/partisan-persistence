@@ -38,11 +38,12 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 | 2026-11-26 | DECIDED | [κ = 0.62 is a reference point, not the ceiling; the ceiling is the agreement I measure with a second labeler](#2026-11-26--decided-κ--062-is-a-reference-point-not-the-ceiling-the-ceiling-is-the-agreement-i-measure-with-a-second-labeler) |
 | 2026-11-28 | DECIDED | [The corpus is what Arctic Shift served at collection; 78 comments removed from the source since the browser download are not restored](#2026-11-28--decided-the-corpus-is-what-arctic-shift-served-at-collection-78-comments-removed-from-the-source-since-the-browser-download-are-not-restored) |
 | 2026-12-18 | DECIDED | [The Pilot runs on the Arctic Shift corpus, not the browser-tool files (decision C)](#2026-12-18--decided-the-pilot-runs-on-the-arctic-shift-corpus-not-the-browser-tool-files-decision-c) |
-| 2026-12-18 | DECIDED | [Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry](#2026-12-18--decided-kill-criteria-1-and-3-reworded-decision-d-amends-the-2026-09-27-direction-entry) |
+| 2026-12-18 | DECIDED | [Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry](#2026-12-18--decided-kill-criteria-1-and-3-reworded-decision-d-amends-the-2026-09-27-direction-entry) *(criterion 3 amended 2026-12-31: all 100 pairs are relabeled, not 30)* |
 | 2026-12-26 | DECIDED | [The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis](#2026-12-26--decided-the-pilot-counts-only-snopes-and-politifact-links-gov-links-join-in-the-later-analysis) |
 | 2026-12-28 | DECIDED | [What counts as a link to a fact-checking site](#2026-12-28--decided-what-counts-as-a-link-to-a-fact-checking-site) *(a rough check on 2026-12-29 found that this rule being loose accounts for at most 189 of the gap with Parekh's count)* |
 | 2026-12-29 | DECIDED | [Kill criterion 1a is met; the direction continues, and comparisons with Parekh's counts carry a caveat](#2026-12-29--decided-kill-criterion-1a-is-met-the-direction-continues-and-comparisons-with-parekhs-counts-carry-a-caveat) |
 | 2026-12-30 | DECIDED | [Repeated comments are all kept when the Pilot pairs are sampled (decision J)](#2026-12-30--decided-repeated-comments-are-all-kept-when-the-pilot-pairs-are-sampled-decision-j) |
+| 2026-12-31 | DECIDED | [Kill criterion 3 uses a relabel of all 100 Pilot pairs, not 30; amends the 2026-12-18 entry](#2026-12-31--decided-kill-criterion-3-uses-a-relabel-of-all-100-pilot-pairs-not-30-amends-the-2026-12-18-entry) |
 
 ## Paths in older entries
 
@@ -1680,3 +1681,54 @@ changed my mind:
 - I write down in `docs/pilot/results.md` how many repeated texts land in the sample. A text I have
   already read may be faster to label, which matters for the time per item in criterion 2.
 - **Not decided:** how repeats are handled in the Stage 2 data set.
+
+## 2026-12-31 — DECIDED: Kill criterion 3 uses a relabel of all 100 Pilot pairs, not 30; amends the 2026-12-18 entry
+
+*Drafted by Claude from my messages in the 2026-12-31 session. **Review status: Reviewed by me 2026-12-31.***
+
+**Decision:** I relabel all 100 Pilot pairs, not 30 of them. Criterion 3 now reads:
+
+At least three days after my last first-pass labeling sitting, I relabel all 100 Pilot pairs, shown
+in a new order shuffled with a fixed seed, without seeing my first labels. My **self-agreement** is
+κ between my two passes. The zero-shot model's agreement is κ between its labels and my first-pass
+labels on the same 100. **The criterion is met if the model's κ is at least my self-agreement κ
+minus 0.10.**
+
+The 0.10 margin, and what happens if the criterion is met, are unchanged from 2026-12-18.
+
+**When this was decided:** 41 of the 100 first-pass labels were done. No pair had been relabeled and
+no model had been run, so the test is still set before either number in it exists.
+
+**Why:**
+
+- **Thirty items is noisier than the 2026-12-18 entry said.** It said κ on 30 items moves by about
+  0.10 by chance. Claude simulated it on 2026-12-31, assuming a true self-agreement of 0.75 and six
+  categories of uneven size. The exact figures depend on those assumptions.
+
+| | 30 items | 100 items |
+|---|---|---|
+| Range holding 95% of measured self-agreement κ | 0.55–0.91 | 0.64–0.84 |
+| Model truly 0.25 below me, but the criterion is met by chance | 13% | 1% |
+| Model truly as good as me, but the criterion is not met by chance | 15% | 3% |
+
+- **Thirty items hold too few of the rare categories.** The first 41 labels include 4
+  Target-induced and 2 Off-target. A draw of 30 at that rate has about 3 and 1 or 2, too few to show
+  which codebook rules I apply inconsistently.
+- **The cost is about an extra hour.** At my median pace so far (64 seconds per item, 44 after item
+  25), 100 items take about 75–105 minutes and 30 take about 22–32.
+
+**Alternatives considered:**
+
+1. *Keep 30.* Rejected for the reasons above. The 2026-12-18 entry chose it to save time.
+2. *Relabel 50.* Rejected: in the same simulation, a model truly 0.25 below me still meets the
+   criterion 6% of the time, and one truly as good as me misses it 11% of the time.
+
+**Consequences:**
+
+- A model whose true gap is close to 0.10 is still about a coin flip, even with 100 items. The
+  0.10 line still decides the test; the results note says how close the result was.
+- Self-agreement is not agreement between two people. I may remember some pairs, which would raise
+  it. It does not replace the second labeler in Stage 3.
+- The separate "model κ on all 100" number goes away, because both κ values now use all 100.
+- `docs/plans/week-03-r1-pilot.md` (Blocks 5 and 6, and the Block 7 table), `docs/START-HERE.md`
+  and the summary table in `docs/pilot/results.md` are updated to match.

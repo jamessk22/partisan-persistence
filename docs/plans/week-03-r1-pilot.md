@@ -89,12 +89,12 @@ none of that work is in the queue.
 | 2 | Read pgad018, "Why They Link", and Parekh's codebook section (kill criterion 4) | 3.0 |
 | 3 | Snope extraction and replication count (criterion 1, first half) | 2.0 |
 | 4 | Target reconstruction and the ~100-pair sample (criterion 1, second half) | 1.5 |
-| 5 | Label ~100 pairs, timed (criterion 2) | 2.0 |
+| 5 | Label ~100 pairs, timed (criterion 2), then relabel them (criterion 3) | 3.5 |
 | 6 | Zero-shot LLM on the same items, κ (criterion 3) | 1.5 |
 | 7 | Verdict, results note, log entry | 1.0 |
-| | **Total** | **22.0** |
+| | **Total** | **23.5** |
 | | Carryover | 0.0 |
-| | New work | 22.0 |
+| | New work | 23.5 |
 
 **This is no longer one week.** At 4–5 h a week it runs about five weeks: roughly two and a half
 for the fetch plan, then two and a half for Blocks 2–7. If time runs short, cut from the end:
@@ -258,7 +258,7 @@ empty label columns.
 
 ---
 
-## Block 5 — Label the pairs, timed (2.0 h)
+## Block 5 — Label the pairs, timed, then relabel them (3.5 h)
 
 **5.1 A small labeling script (0.5 h).** `scripts/r1_label.py`: shows target and snope, takes a
 1–6 key, writes the label and the seconds taken to the CSV, and resumes where it stopped. Per-item
@@ -272,12 +272,12 @@ file has no author fields, but its text columns can contain `/u/name` mentions, 
 file can go depends on the 2026-09-29 PENDING. Until that is decided, back up `snope_id, parent_id,
 label, seconds, notes` alone. The text can be re-read from the corpus.
 
-**5.4 Relabel 30 items, at least three days later (0.25 h).** For criterion 3 (reworded 2026-12-18).
-Pick 30 `snope_id`s with a fixed seed, shuffle them into a new order, and write
+**5.4 Relabel all 100 items, at least three days after the last 5.2 sitting (1.5 h).** For criterion 3
+(changed from 30 items 2026-12-31, log). Shuffle the 100 rows into a new order with a fixed seed, and write
 `data/labels/r1_relabel.csv` with empty label columns, so the first labels are not on screen. Label
 them with the same script and `codebook.md`. Back it up the same way as 5.3.
 
-**Done when:** 100 labels, a time for each, the 30 relabels, and in the results note: the median
+**Done when:** 100 labels, a time for each, the 100 relabels, and in the results note: the median
 seconds after item 25, and the label distribution next to Parekh's r/politics mix.
 
 | Failure mode | What it looks like | Response |
@@ -302,13 +302,14 @@ response is recorded as unparseable, not silently turned into Unspecified.
 
 **6.3 κ and the confusion matrix (0.75 h).** Cohen's κ between the model and your labels
 (`sklearn.metrics.cohen_kappa_score`, a new dependency), a confusion matrix, and per-class counts.
-Criterion 3 (reworded 2026-12-18, log): on the 30 relabeled items, compute κ between your two
+Criterion 3 (amended 2026-12-31, log): on all 100 items, compute κ between your two
 passes (self-agreement) and κ between the model and your first pass. It is met if the model's κ is
-at least your self-agreement κ minus 0.10. Report the model's κ on all 100 too; it does not decide
-the test. These are signals, not measurements, so also note which classes the model confuses.
+at least your self-agreement κ minus 0.10. The 0.10 line decides the
+test; note how close the result was. These are signals, not measurements, so also note which classes
+the model confuses.
 That is what R3 will fight with.
 
-**Done when:** both κ values on the 30, the model's κ on all 100, the confusion matrix, and the
+**Done when:** both κ values on the 100, the confusion matrix, and the
 model details are in the results note.
 
 ---
@@ -322,7 +323,7 @@ model details are in the results note.
 | 1a | Snope count vs Parekh r/politics | unexplained gap ≤ 20% of Parekh's count | | |
 | 1b | Target recoverable, sample | ≥ 80% | | |
 | 2 | Median seconds per item after item 25 | ≤ 180 s | | |
-| 3 | Zero-shot κ vs my self-agreement κ, same 30 items | model κ < self κ − 0.10 | | |
+| 3 | Zero-shot κ vs my self-agreement κ, same 100 items | model κ < self κ − 0.10 | | |
 | 4 | Prior work already does it | no | | |
 
 **7.2 What R1 says about the stack (0.25 h).** A few lines for the open stack question: what the

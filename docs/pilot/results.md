@@ -1,7 +1,8 @@
 # Pilot results
 
 The numbers and the verdict for each Stage 1 stop condition. Terms are defined in the word list in
-`../START-HERE.md`. The conditions are worded in the log (2026-09-27; 1 and 3 reworded 2026-12-18).
+`../START-HERE.md`. The conditions are worded in the log (2026-09-27; 1 and 3 reworded 2026-12-18;
+3 amended 2026-12-31).
 
 ## Summary
 
@@ -10,7 +11,7 @@ The numbers and the verdict for each Stage 1 stop condition. Terms are defined i
 | 1a | Snope count vs Parekh, r/politics | Unexplained gap is 20% or less of Parekh's count | Gap: +25.186% | Fail |
 | 1b | Targets still readable, in the sample | 80% or more | 95% readable | Pass|
 | 2 | Median seconds per item, after item 25 | 180 or less | Block 5 | |
-| 3 | Zero-shot κ vs my self-agreement κ, same 30 items | Model κ is below self κ − 0.10 | Block 6 | |
+| 3 | Zero-shot κ vs my self-agreement κ, same 100 items | Model κ is below self κ − 0.10 | Block 6 | |
 | 4 | Prior work already does it | No | Block 2 | |
 
 <!-- Conditions 2–4 each get a section below when their block is done. -->
