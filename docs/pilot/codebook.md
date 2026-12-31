@@ -96,6 +96,7 @@ The rules for labeling a snope–target pair, in my own words. Source: Parekh, M
 
 - **Definition:** The snope is a non sequitur to the target
 - **Choose it when:** ^
+- **Off-target or Unspecified when the target makes no claim and asks for nothing** (such as a megathread post): Unspecified if the snope fits the target's topic, Off-target if it doesn't (my rule, 2026-12-30)
 - **Page:** 147
 
 ### 4. Target-induced

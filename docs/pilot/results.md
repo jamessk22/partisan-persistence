@@ -13,7 +13,7 @@ The numbers and the verdict for each Stage 1 stop condition. Terms are defined i
 | 3 | Zero-shot κ vs my self-agreement κ, same 30 items | Model κ is below self κ − 0.10 | Block 6 | |
 | 4 | Prior work already does it | No | Block 2 | |
 
-<!-- Conditions 1b–4 each get a section below when their block is done. -->
+<!-- Conditions 2–4 each get a section below when their block is done. -->
 
 ---
 
@@ -71,3 +71,45 @@ The paper omitted the specific details for deciding what is or is not a snope, o
 - **What this means for comparing my results with Parekh's:** The results can not be directly compared, so a decision should not rest on meeting their κ = 0.62 number. The main place where the comparison matters is in the percentage of snopes that fit into each labelling category. If there is a gap, it can not be directly explained by labelling, as their set of snopes will be different from mine. 
 
 **Log entry:** 2026-12-29 — Kill criterion 1a is met; the direction continues, and comparisons with Parekh's counts carry a caveat
+
+---
+
+## 1b. Readable targets
+
+<!-- Fill every TODO from your own run, then the 1b row in the Summary table. Only the sample rate
+     decides the condition. -->
+
+**Date run:** TODO
+
+**Code:** `src/pp/pairs.py`, at commit `0c58f26`; rates counted with TODO
+
+**What counts as readable:** the target is in the corpus, and its text is not `[deleted]` or
+`[removed]`. For a post, "text" is the body, so a deleted post counts as unreadable even though its
+title and URL survive.
+
+### The rates
+
+| | Snopes | Readable | Rate |
+|---|---|---|---|
+| Sample (decides 1b) | 100 | TODO | TODO |
+| All snopes | 10,120 | TODO | TODO |
+
+### Why the rest can't be read
+
+| Reason | Sample | All snopes |
+|---|---|---|
+| `[deleted]` (by the user) | TODO | TODO |
+| `[removed]` (by a moderator) | TODO | TODO |
+| Not in the corpus, posted before 2016-09-01 (boundary cases, counted separately) | TODO | TODO |
+| Not in the corpus, posted September 2016 or later | TODO | TODO |
+
+### About the sample
+
+- **Repeated texts (decision J, log 2026-12-30):** TODO repeated within the 100; TODO of the 100 repeat a text found elsewhere in the 10,120
+- **Most pairs from one thread (same `link_id`):** TODO
+- **Targets that are posts, not comments:** TODO
+
+### Verdict
+
+- **Pass or fail:** TODO (limit: 80% of the sample)
+- **How this compares with the extra deleted text found in 1a:** TODO
