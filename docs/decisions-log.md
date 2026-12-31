@@ -12,37 +12,37 @@ Entry format: `## YYYY-MM-DD — Title`, then **Decision:** / **Alternatives con
 
 | Date | Status | Entry |
 |---|---|---|
-| 2026-07-26 | note | Package version notes *(informal, predates the format; PRAW has since been removed)* |
-| 2026-07-26 | DECIDED | Reddit Data API is closed to this project *(its rejection of third-party archives is superseded — see 2026-09-27)* |
-| 2026-07-26 | DECIDED | Replacement-platform survey: Bluesky, Mastodon, and YouTube rejected |
-| 2026-07-26 | SUPERSEDED | Telegram as replacement venue; intervention-source reordering |
-| 2026-07-26 | SUPERSEDED as the plan; named fallback | X-primary claim-linked design adopted; Telegram deferred *(see 2026-09-27)* |
-| 2026-09-14 | RESOLVED 2026-09-27 | X-primary design left; Reddit snope-function direction proposed |
-| 2026-09-25 | RESOLVED 2026-09-27 | Public Reddit archives: reopening the 2026-07-26 rejection |
-| 2026-09-25 | DECIDED | Documentation audit: corrections to the ledger and supporting docs |
-| 2026-09-27 | DECIDED | Arctic Shift public archives approved; supersedes the 2026-07-26 rejection |
-| 2026-09-27 | DECIDED | Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback *(kill criterion 3's 0.62 threshold superseded 2026-11-26; criteria 1 and 3 reworded 2026-12-18; criterion 1a met 2026-12-29 and the direction continued)* |
-| 2026-09-27 | DECIDED | The primary contribution is the instrument, not a finding |
-| 2026-09-27 | RESOLVED 2026-09-29 | Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7 *(option 2, extended: only cleaned data is kept)* |
-| 2026-09-28 | PENDING | Hard rule 1 (validation gate) rewritten for classification: κ gate plus a Correction-class floor *(κ threshold now set against my own measured agreement, 2026-11-26; numbers still blank)* |
-| 2026-09-29 | DECIDED | R1 collection moves to an API script; all four months re-fetched after the browser tool was found to drop records |
-| 2026-09-29 | DECIDED | Author identifiers pseudonymized: HMAC-SHA256 truncated to 16 hex characters |
-| 2026-09-29 | DECIDED | Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING *(amended 2026-11-26: an author-hashed raw archive is kept for Sep–Dec 2016)* |
-| 2026-09-29 | RESOLVED 2026-11-26 | Usernames inside comment bodies: hard rule 4 cannot be met as written *(text left as written, never released)* |
-| 2026-11-09 | DECIDED | Claude builds the data pipelines; I write the code the paper has to justify |
-| 2026-11-09 | PENDING | The demonstration and the data scope: test the fact-check-link shortcut against Bond & Garrett (2023) |
-| 2026-11-26 | DECIDED | Usernames inside comment text are left as written; resolves the 2026-09-29 PENDING |
-| 2026-11-26 | DECIDED | Keep a compressed raw archive of the Sep–Dec 2016 pull, with `author` hashed; amends the 2026-09-29 cleaned-only entry |
-| 2026-11-26 | DECIDED | Author flair is kept in the cleaned corpus; corrects the evidence in the 2026-09-29 cleaned-only entry |
-| 2026-11-26 | DECIDED | The collection script passes the match test and is cleared for real runs |
-| 2026-11-26 | DECIDED | κ = 0.62 is a reference point, not the ceiling; the ceiling is the agreement I measure with a second labeler |
-| 2026-11-28 | DECIDED | The corpus is what Arctic Shift served at collection; 78 comments removed from the source since the browser download are not restored |
-| 2026-12-18 | DECIDED | The Pilot runs on the Arctic Shift corpus, not the browser-tool files (decision C) |
-| 2026-12-18 | DECIDED | Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry |
-| 2026-12-26 | DECIDED | The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis |
-| 2026-12-28 | DECIDED | What counts as a link to a fact-checking site *(a rough check on 2026-12-29 found that this rule being loose accounts for at most 189 of the gap with Parekh's count)* |
-| 2026-12-29 | DECIDED | Kill criterion 1a is met; the direction continues, and comparisons with Parekh's counts carry a caveat |
-| 2026-12-30 | DECIDED | Repeated comments are all kept when the Pilot pairs are sampled (decision J) |
+| 2026-07-26 | note | [Package version notes](#2026-07-26---package-version-notes) *(informal, predates the format; PRAW has since been removed)* |
+| 2026-07-26 | DECIDED | [Reddit Data API is closed to this project](#2026-07-26--reddit-data-api-is-closed-to-this-project) *(its rejection of third-party archives is superseded — see 2026-09-27)* |
+| 2026-07-26 | DECIDED | [Replacement-platform survey: Bluesky, Mastodon, and YouTube rejected](#2026-07-26--replacement-platform-survey-bluesky-mastodon-and-youtube-rejected) |
+| 2026-07-26 | SUPERSEDED | [Telegram as replacement venue; intervention-source reordering](#2026-07-26--superseded-telegram-as-replacement-venue-intervention-source-reordering) |
+| 2026-07-26 | SUPERSEDED as the plan; named fallback | [X-primary claim-linked design adopted; Telegram deferred](#2026-07-26--decided-x-primary-claim-linked-design-adopted-telegram-deferred) *(see 2026-09-27)* |
+| 2026-09-14 | RESOLVED 2026-09-27 | [X-primary design left; Reddit snope-function direction proposed](#2026-09-14--pending-x-primary-design-left-reddit-snope-function-direction-proposed-not-decided) |
+| 2026-09-25 | RESOLVED 2026-09-27 | [Public Reddit archives: reopening the 2026-07-26 rejection](#2026-09-25--pending-public-reddit-archives--reopening-the-2026-07-26-rejection) |
+| 2026-09-25 | DECIDED | [Documentation audit: corrections to the ledger and supporting docs](#2026-09-25--documentation-audit-corrections-to-the-ledger-and-supporting-docs) |
+| 2026-09-27 | DECIDED | [Arctic Shift public archives approved; supersedes the 2026-07-26 rejection](#2026-09-27--decided-arctic-shift-public-archives-approved-supersedes-the-2026-07-26-rejection) |
+| 2026-09-27 | DECIDED | [Snope-function direction adopted with R1 kill criteria; X-primary becomes the named fallback](#2026-09-27--decided-snope-function-direction-adopted-with-r1-kill-criteria-x-primary-becomes-the-named-fallback) *(kill criterion 3's 0.62 threshold superseded 2026-11-26; criteria 1 and 3 reworded 2026-12-18; criterion 1a met 2026-12-29 and the direction continued)* |
+| 2026-09-27 | DECIDED | [The primary contribution is the instrument, not a finding](#2026-09-27--decided-the-primary-contribution-is-the-instrument-not-a-finding) |
+| 2026-09-27 | RESOLVED 2026-09-29 | [Usernames in raw Arctic Shift files — hard rule 4 against hard rule 7](#2026-09-27--pending-usernames-in-raw-arctic-shift-files--hard-rule-4-against-hard-rule-7) *(option 2, extended: only cleaned data is kept)* |
+| 2026-09-28 | PENDING | [Hard rule 1 (validation gate) rewritten for classification: κ gate plus a Correction-class floor](#2026-09-28--pending-hard-rule-1-validation-gate-rewritten-for-classification) *(κ threshold now set against my own measured agreement, 2026-11-26; numbers still blank)* |
+| 2026-09-29 | DECIDED | [R1 collection moves to an API script; all four months re-fetched after the browser tool was found to drop records](#2026-09-29--decided-r1-collection-moves-to-an-api-script-all-four-months-re-fetched-after-the-browser-tool-was-found-to-drop-records) |
+| 2026-09-29 | DECIDED | [Author identifiers pseudonymized: HMAC-SHA256 truncated to 16 hex characters](#2026-09-29--decided-author-identifiers-pseudonymized-hmac-sha256-truncated-to-16-hex-characters) |
+| 2026-09-29 | DECIDED | [Only a cleaned Parquet corpus is stored; raw pulls are temporary; resolves the 2026-09-27 username PENDING](#2026-09-29--decided-only-a-cleaned-parquet-corpus-is-stored-raw-pulls-are-temporary-resolves-the-2026-09-27-username-pending) *(amended 2026-11-26: an author-hashed raw archive is kept for Sep–Dec 2016)* |
+| 2026-09-29 | RESOLVED 2026-11-26 | [Usernames inside comment bodies: hard rule 4 cannot be met as written](#2026-09-29--pending-usernames-inside-comment-bodies-hard-rule-4-cannot-be-met-as-written) *(text left as written, never released)* |
+| 2026-11-09 | DECIDED | [Claude builds the data pipelines; I write the code the paper has to justify](#2026-11-09--decided-claude-builds-the-data-pipelines-i-write-the-code-the-paper-has-to-justify) |
+| 2026-11-09 | PENDING | [The demonstration and the data scope: test the fact-check-link shortcut against Bond & Garrett (2023)](#2026-11-09--pending-the-demonstration-and-the-data-scope-test-the-fact-check-link-shortcut-against-bond--garrett-2023) |
+| 2026-11-26 | DECIDED | [Usernames inside comment text are left as written; resolves the 2026-09-29 PENDING](#2026-11-26--decided-usernames-inside-comment-text-are-left-as-written-resolves-the-2026-09-29-pending) |
+| 2026-11-26 | DECIDED | [Keep a compressed raw archive of the Sep–Dec 2016 pull, with `author` hashed; amends the 2026-09-29 cleaned-only entry](#2026-11-26--decided-keep-a-compressed-raw-archive-of-the-sepdec-2016-pull-with-author-hashed-amends-the-2026-09-29-cleaned-only-entry) |
+| 2026-11-26 | DECIDED | [Author flair is kept in the cleaned corpus; corrects the evidence in the 2026-09-29 cleaned-only entry](#2026-11-26--decided-author-flair-is-kept-in-the-cleaned-corpus-corrects-the-evidence-in-the-2026-09-29-cleaned-only-entry) |
+| 2026-11-26 | DECIDED | [The collection script passes the match test and is cleared for real runs](#2026-11-26--decided-the-collection-script-passes-the-match-test-and-is-cleared-for-real-runs) |
+| 2026-11-26 | DECIDED | [κ = 0.62 is a reference point, not the ceiling; the ceiling is the agreement I measure with a second labeler](#2026-11-26--decided-κ--062-is-a-reference-point-not-the-ceiling-the-ceiling-is-the-agreement-i-measure-with-a-second-labeler) |
+| 2026-11-28 | DECIDED | [The corpus is what Arctic Shift served at collection; 78 comments removed from the source since the browser download are not restored](#2026-11-28--decided-the-corpus-is-what-arctic-shift-served-at-collection-78-comments-removed-from-the-source-since-the-browser-download-are-not-restored) |
+| 2026-12-18 | DECIDED | [The Pilot runs on the Arctic Shift corpus, not the browser-tool files (decision C)](#2026-12-18--decided-the-pilot-runs-on-the-arctic-shift-corpus-not-the-browser-tool-files-decision-c) |
+| 2026-12-18 | DECIDED | [Kill criteria 1 and 3 reworded (decision D); amends the 2026-09-27 direction entry](#2026-12-18--decided-kill-criteria-1-and-3-reworded-decision-d-amends-the-2026-09-27-direction-entry) |
+| 2026-12-26 | DECIDED | [The Pilot counts only Snopes and PolitiFact links; .gov links join in the later analysis](#2026-12-26--decided-the-pilot-counts-only-snopes-and-politifact-links-gov-links-join-in-the-later-analysis) |
+| 2026-12-28 | DECIDED | [What counts as a link to a fact-checking site](#2026-12-28--decided-what-counts-as-a-link-to-a-fact-checking-site) *(a rough check on 2026-12-29 found that this rule being loose accounts for at most 189 of the gap with Parekh's count)* |
+| 2026-12-29 | DECIDED | [Kill criterion 1a is met; the direction continues, and comparisons with Parekh's counts carry a caveat](#2026-12-29--decided-kill-criterion-1a-is-met-the-direction-continues-and-comparisons-with-parekhs-counts-carry-a-caveat) |
+| 2026-12-30 | DECIDED | [Repeated comments are all kept when the Pilot pairs are sampled (decision J)](#2026-12-30--decided-repeated-comments-are-all-kept-when-the-pilot-pairs-are-sampled-decision-j) |
 
 ## Paths in older entries
 
