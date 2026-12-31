@@ -243,9 +243,10 @@ separately as boundary cases, not as unrecoverable.
 second half needs at least 80% in the sample.
 
 **4.3 Sample and write the labeling file (0.5 h).** Sample 100 pairs with a fixed seed. Write
-`data/labels/r1_pilot.csv` with columns `pair_id, target_text, snope_text, label, seconds,
-notes`, where `pair_id` is built from the snope and target ids so the text can be re-read from the
-corpus. No authors, and shuffled so the order doesn't follow time.
+`data/labels/r1_pilot.csv` with columns `snope_id, parent_id, target_text, snope_text, label,
+seconds, notes`. The two ids let the text be re-read from the corpus. No authors, and shuffled so the order doesn't follow time.
+*Changed 2026-12-30: two id columns, `snope_id` and `parent_id`, replace the combined `pair_id`.
+`snope_id` is already unique, and nothing has to be split to look up text. Also applies to 5.3 and 5.4.*
 
 **Done when:** both recoverability rates are in the results note, and the CSV has 100 rows with
 empty label columns.
@@ -268,11 +269,11 @@ item you hesitate over; those notes are the start of part (b).
 
 **5.3 Back up the labels after each sitting.** Your labels can't be regenerated (hard rule 7). The
 file has no author fields, but its text columns can contain `/u/name` mentions, so where the full
-file can go depends on the 2026-09-29 PENDING. Until that is decided, back up `pair_id, label,
-seconds, notes` alone. The text can be re-read from the corpus.
+file can go depends on the 2026-09-29 PENDING. Until that is decided, back up `snope_id, parent_id,
+label, seconds, notes` alone. The text can be re-read from the corpus.
 
 **5.4 Relabel 30 items, at least three days later (0.25 h).** For criterion 3 (reworded 2026-12-18).
-Pick 30 `pair_id`s with a fixed seed, shuffle them into a new order, and write
+Pick 30 `snope_id`s with a fixed seed, shuffle them into a new order, and write
 `data/labels/r1_relabel.csv` with empty label columns, so the first labels are not on screen. Label
 them with the same script and `codebook.md`. Back it up the same way as 5.3.
 
