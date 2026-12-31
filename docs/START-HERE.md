@@ -2,16 +2,14 @@
 
 The one place to see where this project stands and what to do next.
 
-**Last updated: 2026-12-30.** Status is written here and nowhere else. If another file disagrees
+**Last updated: 2026-12-31.** Status is written here and nowhere else. If another file disagrees
 with this one about status, this file is right. For decisions, `decisions-log.md` is right.
 
 ---
 
 ## Your next step
 
-1. **Finish Pilot Block 4, then start Block 5.** The 100 pairs are sampled and ready to label. Count
-   how many targets are still readable (stop condition 1b) and fill in section 1b of
-   `pilot/results.md`. Then label in 30–45 minute sittings with
+1. **Pilot Block 5** (about 1.5 hours): label the 100 pairs in 30–45 minute sittings with
    `.venv/bin/python scripts/r1_label.py`, and back up the labels after each one.
 2. **Read the two nearest papers** (about 2 hours, any time): PNAS Nexus pgad018 (Bond &
    Garrett) and "Why They Link" (arXiv:2601.17601). Claude's read is that neither does what this
@@ -21,7 +19,7 @@ with this one about status, this file is right. For decisions, `decisions-log.md
    repeated comments were dropped, or for the snope IDs alone. It is a smaller ask than the
    labels. Not decided (log 2026-12-29).
 
-**Claude's next step:** nothing pending on the pipeline. The target lookup and sampling code was reviewed 2026-12-30. Review your 1b count when you write it.
+**Claude's next step:** nothing pending on the pipeline. The target lookup, sampling and 1b count code are reviewed.
 
 ---
 
@@ -56,7 +54,7 @@ Older documents call these R1–R4. The names below replace those labels.
 
 | Stage | What it is | Who | Done when | Status |
 |---|---|---|---|---|
-| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; Blocks 1–3 done. Stop condition 1a failed and the log says continue (2026-12-29). Block 4's lookup and sample are done; the 1b count and labeling (Block 5) are next** |
+| **1. Pilot** (was R1) | A small test of whether the project can work, before spending 100+ hours on it | You, with Claude's help | The four stop conditions below are each marked pass or fail, and the log says go or stop | **Started; Blocks 1, 3 and 4 done. Stop condition 1a failed and the log says continue (2026-12-29); 1b passed (2026-12-30). Labeling (Block 5) next** |
 | **2. Data set** (was R2) | Download the Reddit data, find every fact-check link, and pair it with what it replied to | Claude builds the pipeline; you decide what counts | A documented data set with counts by community and month | Planned, not built |
 | **3. Labels** | Label enough pairs by hand to train and test a program, with a second person labeling some of them | You, plus a second labeler | Labeled set finished, and agreement between the two labelers measured | Not started |
 | **4. Classifier** (was R3) | Train programs to do the labeling and compare them: a simple baseline, a fine-tuned model, and a large AI model given only the rules | You write this code | One table comparing all of them against the human labels | Not started |
@@ -80,7 +78,8 @@ fails, the direction gets reconsidered before Stage 2.
 
 **Results so far.** 1a failed on 2026-12-29: 10,120 snopes against Parekh's 8,084, and none of the
 gap could be explained from their paper. The log entry of that date continues the direction and
-says why. 1b, 2, 3 and 4 are not tested yet. Numbers: `pilot/results.md`.
+says why. 1b passed on 2026-12-30: 95 of the 100 sampled targets are readable. 2, 3 and 4 are not
+tested yet. Numbers: `pilot/results.md`.
 
 Detailed steps: `plans/week-03-r1-pilot.md`, Blocks 2–7.
 
@@ -101,7 +100,7 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
 - **Code:** the Stage 2 pipeline is built and tested (`src/pp/arctic_fetch.py`, `arctic_clean.py`,
   `corpus_report.py`; 285 tests). It passed the match test on 2026-11-26 (log entry of that date).
   Your Pilot code so far: the link matcher and snope extraction (`src/pp/snopes.py`, tests in
-  `tests/test_snopes.py`), the target lookup and sampling (`src/pp/pairs.py`), and two counting
+  `tests/test_snopes.py`), the target lookup and sampling (`src/pp/pairs.py`), and three counting
   scripts in `scripts/`. Claude built the labeling script, `scripts/r1_label.py`.
 - **Data on your Mac:** the full r/politics corpus for September–December 2016: 8,498,478 comments
   and 159,399 posts, collected 2026-11-26 to 2026-11-28 and verified on this Mac. It is in
@@ -115,10 +114,8 @@ Proposed by the 2026-11-09 audit. Targets, not commitments.
   Parekh's method may have missed links that yours finds, but that can't be checked. The cause is
   unknown. The log says continue. Your snopes and theirs are different sets of comments, so any
   comparison with their numbers carries that caveat.
-- **Readable targets (stop condition 1b):** not measured yet. A rough check on the old files
-  (Claude, 2026-11-09, not a result) put it at 94%. Your copy has about twice the deleted text
-  Parekh's had, so expect it lower. Your count for section 1b of `pilot/results.md` gives the real
-  number.
+- **Readable targets (stop condition 1b):** 95% in the sample and 93.6% across all 10,120 snopes
+  (2026-12-30), so 1b passed. Details: section 1b of `pilot/results.md`.
 - **Labels from the original authors:** asked on 2026-09-25, followed up, no reply. Plan on
   labeling everything yourself.
 - **Who writes what:** decided 2026-11-09. Claude builds the data pipelines. You write the code

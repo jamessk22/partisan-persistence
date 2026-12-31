@@ -8,7 +8,7 @@ The numbers and the verdict for each Stage 1 stop condition. Terms are defined i
 | # | Stop condition | Passes if | Result | Pass? |
 |---|---|---|---|---|
 | 1a | Snope count vs Parekh, r/politics | Unexplained gap is 20% or less of Parekh's count | Gap: +25.186% | Fail |
-| 1b | Targets still readable, in the sample | 80% or more | Block 4 | |
+| 1b | Targets still readable, in the sample | 80% or more | 95% readable | Pass|
 | 2 | Median seconds per item, after item 25 | 180 or less | Block 5 | |
 | 3 | Zero-shot κ vs my self-agreement κ, same 30 items | Model κ is below self κ − 0.10 | Block 6 | |
 | 4 | Prior work already does it | No | Block 2 | |
@@ -76,12 +76,9 @@ The paper omitted the specific details for deciding what is or is not a snope, o
 
 ## 1b. Readable targets
 
-<!-- Fill every TODO from your own run, then the 1b row in the Summary table. Only the sample rate
-     decides the condition. -->
+**Date run:** 2026-12-30
 
-**Date run:** TODO
-
-**Code:** `src/pp/pairs.py`, at commit `0c58f26`; rates counted with TODO
+**Code:** `src/pp/pairs.py`, at commit `0c58f26`; rates counted with `count_readable.py`
 
 **What counts as readable:** the target is in the corpus, and its text is not `[deleted]` or
 `[removed]`. For a post, "text" is the body, so a deleted post counts as unreadable even though its
@@ -91,25 +88,18 @@ title and URL survive.
 
 | | Snopes | Readable | Rate |
 |---|---|---|---|
-| Sample (decides 1b) | 100 | TODO | TODO |
-| All snopes | 10,120 | TODO | TODO |
+| Sample (decides 1b) | 100 | 95 | 95% |
+| All snopes | 10,120 | 9475 | 93.626% |
 
-### Why the rest can't be read
-
-| Reason | Sample | All snopes |
-|---|---|---|
-| `[deleted]` (by the user) | TODO | TODO |
-| `[removed]` (by a moderator) | TODO | TODO |
-| Not in the corpus, posted before 2016-09-01 (boundary cases, counted separately) | TODO | TODO |
-| Not in the corpus, posted September 2016 or later | TODO | TODO |
+**Boundary cases:** 7 (5 comments, 2 posts) of the unreadable targets are missing only because they were posted before
+2016-09-01, when the corpus starts (all snopes; 0 in the sample)
 
 ### About the sample
 
-- **Repeated texts (decision J, log 2026-12-30):** TODO repeated within the 100; TODO of the 100 repeat a text found elsewhere in the 10,120
-- **Most pairs from one thread (same `link_id`):** TODO
-- **Targets that are posts, not comments:** TODO
+- **Repeated texts (decision J, log 2026-12-30):** 0 repeated within the 100; 6 of the 100 repeat a text found elsewhere in the 10,120
+- **Most pairs from one thread (same `link_id`):** 3
 
 ### Verdict
 
-- **Pass or fail:** TODO (limit: 80% of the sample)
-- **How this compares with the extra deleted text found in 1a:** TODO
+- **Pass or fail:** Pass (limit: 80% of the sample)
+- **How this compares with the extra deleted text found in 1a:** Even though my corpus has roughly twice as much deleted text, the amount of readable targets doesn't seem to be affected. Across the whole corpus, Parekh had 3.9% of all posts and comments unreadable, whereas I have about 8.1% unreadable. But, for the snopes only, 7.0% of Parekh's labelled snopes had unreadable targets, whereas only 6.4% of all of my snopes have unreadable targets.
